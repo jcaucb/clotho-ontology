@@ -1,0 +1,73 @@
+{
+  "subtree": "sequence",
+  "nodes": [
+    {
+      "id": "sequence",
+      "name": "Sequence",
+      "parents": [
+        "thing"
+      ],
+      "definition": "A string of residues standing for a molecule: DNA, RNA, protein, oligos.",
+      "question": "What kind of molecule?",
+      "includes": "designs and files of molecules",
+      "excludes": "the physical tube holding one (see sample)",
+      "synonyms": [
+        "molecule",
+        "biological sequence"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "dna",
+      "name": "DNA",
+      "parents": [
+        "sequence"
+      ],
+      "definition": "A DNA molecule: a plasmid, a fragment, a genome region, read from GenBank, FASTA or bare sequence.",
+      "question": "What is done with the DNA?",
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "plasmid",
+        "construct",
+        "genbank"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "oligo",
+      "name": "Oligo",
+      "parents": [
+        "sequence"
+      ],
+      "definition": "A short synthetic DNA oligonucleotide as ordered: name, sequence, purpose.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "primer",
+        "oligonucleotide"
+      ],
+      "phrases": [
+        "design primers",
+        "where is this oligo"
+      ]
+    },
+    {
+      "id": "construction-file",
+      "name": "Construction file",
+      "parents": [
+        "sequence"
+      ],
+      "definition": "A written recipe of PCRs, digests and assemblies that builds a DNA construct from named parts.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "CF",
+        "cloning plan"
+      ],
+      "phrases": []
+    }
+  ]
+}

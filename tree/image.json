@@ -1,0 +1,42 @@
+{
+  "subtree": "image",
+  "nodes": [
+    {
+      "id": "image",
+      "name": "Image",
+      "parents": [
+        "thing"
+      ],
+      "definition": "A picture meant for a person to look at or a machine to scan.",
+      "question": "What kind of picture?",
+      "includes": "drawings, codes and photos",
+      "excludes": "a map of a DNA molecule (see dna)",
+      "synonyms": [
+        "picture",
+        "graphic"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "qr-code",
+      "name": "QR code",
+      "parents": [
+        "image"
+      ],
+      "definition": "A square two-dimensional barcode a phone camera reads, usually holding a link.",
+      "question": null,
+      "includes": "QR codes as text or as image files",
+      "excludes": "linear barcodes",
+      "synonyms": [
+        "QR",
+        "qrcode",
+        "2D barcode",
+        "scannable code"
+      ],
+      "phrases": [
+        "make a QR code for a link",
+        "QR code for a poster"
+      ]
+    }
+  ]
+}

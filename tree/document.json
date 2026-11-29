@@ -1,0 +1,21 @@
+{
+  "subtree": "document",
+  "nodes": [
+    {
+      "id": "document",
+      "name": "Document",
+      "parents": [
+        "thing"
+      ],
+      "definition": "Text meant to be read: letters, pages, slides.",
+      "question": "What kind of document?",
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "text",
+        "file"
+      ],
+      "phrases": []
+    }
+  ]
+}

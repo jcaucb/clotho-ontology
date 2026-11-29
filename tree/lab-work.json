@@ -1,0 +1,68 @@
+{
+  "subtree": "lab-work",
+  "nodes": [
+    {
+      "id": "lab-work",
+      "name": "Lab work",
+      "parents": [
+        "thing"
+      ],
+      "definition": "Planned and recorded bench work: experiments, protocols, the sheets a person works from.",
+      "question": "What part of the work?",
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "wet lab",
+        "bench work"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "experiment",
+      "name": "Experiment",
+      "parents": [
+        "lab-work"
+      ],
+      "definition": "One line of bench work with a purpose, its roadmap and sessions.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "project"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "labsheet",
+      "name": "Labsheet",
+      "parents": [
+        "lab-work"
+      ],
+      "definition": "One person, one session, one printable page of what to fetch and do.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "lab packet",
+        "worksheet"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "thermocycler-program",
+      "name": "Thermocycler program",
+      "parents": [
+        "lab-work"
+      ],
+      "definition": "A named PCR program as loaded on a thermocycler.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "PCR program",
+        "cycler program"
+      ],
+      "phrases": []
+    }
+  ]
+}

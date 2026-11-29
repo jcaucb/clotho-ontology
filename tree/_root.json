@@ -1,0 +1,16 @@
+{
+  "subtree": "_root",
+  "nodes": [
+    {
+      "id": "thing",
+      "name": "Thing",
+      "parents": [],
+      "definition": "Everything a capability can be about.",
+      "question": "What kind of thing is it?",
+      "includes": null,
+      "excludes": null,
+      "synonyms": [],
+      "phrases": []
+    }
+  ]
+}

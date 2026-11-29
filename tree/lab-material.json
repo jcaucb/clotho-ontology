@@ -1,0 +1,87 @@
+{
+  "subtree": "lab-material",
+  "nodes": [
+    {
+      "id": "lab-material",
+      "name": "Lab material",
+      "parents": [
+        "thing"
+      ],
+      "definition": "Physical things in a laboratory: samples, solutions, consumables, storage.",
+      "question": "What kind of material?",
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "inventory",
+        "stock"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "sample",
+      "name": "Sample",
+      "parents": [
+        "lab-material"
+      ],
+      "definition": "One physical tube or well that exists.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "tube",
+        "well"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "solution",
+      "name": "Solution",
+      "parents": [
+        "lab-material"
+      ],
+      "definition": "A medium, buffer or stock as the bench makes it.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "buffer",
+        "medium",
+        "stock solution"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "parents": [
+        "lab-material"
+      ],
+      "definition": "Where materials are kept: freezers, fridges, shelves, and what is where.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "freezer",
+        "where is",
+        "location"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "consumable",
+      "name": "Consumable",
+      "parents": [
+        "lab-material"
+      ],
+      "definition": "Things used up and reordered: tips, tubes, plates, reagents.",
+      "question": null,
+      "includes": null,
+      "excludes": null,
+      "synonyms": [
+        "supplies",
+        "reorder"
+      ],
+      "phrases": []
+    }
+  ]
+}

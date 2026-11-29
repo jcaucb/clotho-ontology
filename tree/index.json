@@ -1,0 +1,13 @@
+{
+  "interface": "1.0",
+  "storage": "flat-json-1",
+  "root": "thing",
+  "files": [
+    "_root",
+    "document",
+    "image",
+    "lab-material",
+    "lab-work",
+    "sequence"
+  ]
+}
