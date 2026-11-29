@@ -1,0 +1,26 @@
+{
+  "schema": "clotho.sharable/1",
+  "id": "ontology.node",
+  "type": "schema",
+  "name": "A node of the clotho-ontology tree",
+  "description": "one kind of thing in the shared tree that capabilities hang on: its permanent id, plain name, one-line definition, the question its children answer, what it includes and excludes, its parents and synonyms",
+  "phrases": ["the shape of an ontology node", "what a tree node carries"],
+  "noun": "ontology",
+  "verb": "define",
+  "definition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "an ontology node",
+    "type": "object",
+    "required": ["id", "name", "parents", "definition"],
+    "properties": {
+      "id": {"type": "string"}, "name": {"type": "string"},
+      "parents": {"type": "array", "items": {"type": "string"}},
+      "definition": {"type": "string"}, "question": {"type": ["string", "null"]},
+      "includes": {"type": ["string", "null"]}, "excludes": {"type": ["string", "null"]},
+      "synonyms": {"type": "array", "items": {"type": "string"}},
+      "phrases": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "notes": "This world's only record. The tree is read through the module clotho_ontology, never by opening tree/ or registry/; a kernel finds this world because its connector holds `ontology`.",
+  "created": "2026-11-29"
+}

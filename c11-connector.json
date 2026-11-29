@@ -1,7 +1,10 @@
 {
   "name": "clotho-ontology",
   "what": "One curated tree of the kinds of things that capabilities are about (subject first, type last), with the worlds that have been read and the functions, views, datums and schemas they hang on each node. Read through the Python module clotho_ontology; never by opening the files.",
-  "holds": ["ontology"],
+  "holds": [
+    "ontology"
+  ],
   "docs": "README.md",
-  "module": "clotho_ontology"
+  "module": "clotho_ontology",
+  "sharables": "sharables"
 }
