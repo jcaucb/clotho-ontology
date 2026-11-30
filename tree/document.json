@@ -16,6 +16,26 @@
         "file"
       ],
       "phrases": []
+    },
+    {
+      "id": "pdf-table",
+      "name": "Table in a PDF",
+      "parents": [
+        "document"
+      ],
+      "definition": "A grid of rows and columns printed inside a PDF, such as a paper's supplementary data or an instrument's report.",
+      "question": null,
+      "includes": "ruled tables in PDFs with a text layer",
+      "excludes": "spreadsheets (already tabular) and scanned page images",
+      "synonyms": [
+        "PDF table",
+        "table in a PDF",
+        "supplementary table"
+      ],
+      "phrases": [
+        "get the table out of this PDF",
+        "PDF table to CSV"
+      ]
     }
   ]
 }
