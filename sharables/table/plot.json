@@ -1,0 +1,45 @@
+{
+  "id": "table.plot",
+  "type": "function",
+  "name": "Plot a table as a chart",
+  "description": "draw the columns of a CSV or TSV table (a growth curve, plate-reader assay reads, a class's lab results) as a line, scatter or grouped bar chart and write it as a PNG figure, one command from table to picture",
+  "phrases": [
+    "plot this CSV",
+    "make a figure from the assay table",
+    "bar chart of OD600 for each isolate",
+    "graph the growth curve"
+  ],
+  "noun": "plot",
+  "verb": "draw",
+  "entry": "python3 bin/table_plot.py",
+  "returns": "the path of the PNG written, then the chart kind, the x column and the row count, then one line per series: its column, how many points were drawn and their range",
+  "examples": [
+    {
+      "input": ["examples/growth-curve.csv", "--out", "/tmp/plot-example.png"],
+      "output": "/tmp/plot-example.png\nline: x = Time (min), 13 rows\n  MG1655 OD600: 13 points, 0.05..1.46\n  Nissle OD600: 13 points, 0.05..1.43\n  LB blank OD600: 13 points, 0.04..0.04\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. --x and --y take a column's header exactly and may be repeated: several --x are joined into one bar label (Plasmid + Isolate -> 'pLys22 A'), several --y become several series. With no --y every all-numeric column is drawn, so an ID column of numbers gets drawn too; name --y when that happens. A line or scatter needs one numeric x column; text x refuses and says to use --kind bar. A column holding any non-number (other than blank) refuses with its name, rather than dropping cells silently; blank cells are skipped (line, scatter) or left as gaps (bar). An unknown column name exits non-zero listing the real ones. matplotlib's font cache goes to a temporary folder deleted on exit, so the first call of each run takes a few seconds.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/table_plot.py"
+  },
+  "upstream": {"project": "https://github.com/matplotlib/matplotlib", "package": "matplotlib==3.11.2", "licence": "Matplotlib licence (PSF-based)"},
+  "created": "2026-12-01"
+}

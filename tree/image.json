@@ -37,6 +37,28 @@
         "make a QR code for a link",
         "QR code for a poster"
       ]
+    },
+    {
+      "id": "plot",
+      "name": "Plot",
+      "parents": [
+        "image"
+      ],
+      "definition": "A chart drawn from numbers in a table: points, lines or bars against axes.",
+      "question": null,
+      "includes": "line, scatter and bar charts made from CSV or TSV tables",
+      "excludes": "photographs and drawings, and a map of a DNA molecule (see dna)",
+      "synonyms": [
+        "chart",
+        "graph",
+        "figure",
+        "bar chart",
+        "growth curve"
+      ],
+      "phrases": [
+        "plot this CSV",
+        "make a figure from a table"
+      ]
     }
   ]
 }
