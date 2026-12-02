@@ -1,0 +1,37 @@
+{
+  "id": "docx.text",
+  "type": "function",
+  "name": "Word document as Markdown",
+  "description": "read a Word .docx file (a labsheet, a protocol, a design note, a student's report, an assignment handout) and print its text as Markdown in document order: headings, paragraphs, bulleted and numbered lists, and every table as a Markdown table, optionally also one CSV file per table",
+  "phrases": [
+    "read this Word document",
+    "docx to text",
+    "convert the .docx labsheet to Markdown",
+    "get the table out of this Word file"
+  ],
+  "noun": "word-document",
+  "verb": "read",
+  "entry": "python3 bin/docx_text.py",
+  "returns": "the document as Markdown on stdout: Title and 'Heading N' paragraphs as # headings, list paragraphs as '- ' or '1. ' items, other paragraphs as plain text, tables as Markdown tables with the first row as the header, blocks separated by a blank line; with --csv DIR, each table is also written as DIR/table<N>.csv and its path printed to stderr",
+  "examples": [
+    {
+      "input": ["examples/pcr-labsheet.docx"],
+      "output": "# PCR training labsheet\n\n# Day 1: set up the reaction\n\nThaw the primers and template on ice. Label one PCR tube per reaction.\n\n- Keep the polymerase on ice until the last step.\n\n- Mix by pipetting, not vortexing.\n\n| Component | Volume (uL) | Final |\n|---|---|---|\n| Water | 32.5 |  |\n| 5x buffer | 10 | 1x |\n| dNTPs (10 mM) | 1 | 200 uM |\n| Primer F (10 uM) | 2.5 | 0.5 uM |\n| Primer R (10 uM) | 2.5 | 0.5 uM |\n| Template | 1 | 1 ng |\n| Polymerase | 0.5 | 1 U |\n\n# Day 2: run the gel\n\n1. Load 5 uL of each product beside the ladder and photograph the gel.\n"
+    }
+  ],
+  "notes": "Reads .docx only: an old binary .doc, a .pdf or a Google Doc link fails non-zero with python-docx's error (save it as .docx first). Headings are recognised by Word's built-in style names, so a heading typed as bold body text comes out as a plain paragraph, and Title and Heading 1 both become '#'. Text laid out with tab stops instead of a real table stays as tab-separated lines (many lab labsheets are made this way). Bold, italics, images, text boxes, headers and footers, footnotes, comments and tracked changes are not printed; a table nested inside a table cell is flattened into that cell's text. Merged cells repeat their text in every column they span. A document with no text prints 'docx_text: the document has no text' to stderr with exit 0, which is different from an unreadable file.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "python-docx==1.2.0",
+        "lxml==6.2.1",
+        "typing_extensions==4.16.0"
+      ]
+    },
+    "entry": "python3 bin/docx_text.py"
+  },
+  "upstream": {"project": "https://github.com/python-openxml/python-docx", "package": "python-docx==1.2.0", "licence": "MIT"},
+  "created": "2026-12-02"
+}
