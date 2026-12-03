@@ -1,0 +1,38 @@
+{
+  "id": "ab1.mixed",
+  "type": "function",
+  "name": "Is this Sanger read clean, mixed or weak",
+  "description": "judge a Sanger sequencing trace (.ab1), or a folder of them, by its four dye peaks: CLEAN (one template), MIXED (double peaks under strong signal: two or more templates, a mixed colony or a pool sent as a clone), MIXED FROM base N (one template up to N, then two: an indel or a second plasmid sharing the primer's end), or WEAK (too little signal to judge), so a read graded unreadable says whether to re-streak the colony or re-sequence it",
+  "phrases": [
+    "is this Sanger read mixed",
+    "double peaks in the chromatogram",
+    "was this colony a mixed clone",
+    "why is this ab1 read unreadable",
+    "secondary peaks in a sequencing trace"
+  ],
+  "noun": "sanger-read",
+  "verb": "check",
+  "entry": "python3 bin/ab1_mixed.py",
+  "returns": "one line per read: its file name, the verdict (CLEAN, MIXED, MIXED FROM base N, WEAK or COULD NOT READ), how many bases the sequencer called, and the evidence (which bases were judged, what share of positions carry a second peak at or above the ratio); --windows adds one line per 50-base window with its median peak, that share and whether it is weak, strong or mixed",
+  "examples": [
+    {
+      "input": ["examples/3730.ab1"],
+      "output": "3730.ab1: CLEAN (1165 bases called): strong signal, judged over bases 51-900; second peaks >= the ratio at 0% of positions\n"
+    }
+  ],
+  "notes": "Reads the dye traces (DATA9-12) under the sequencer's own peak positions (PLOC2), so it judges the basecaller's peaks, not a re-call. The first 50 bases are never judged (dye blobs). Windows past base 900 are shown by --windows but never decide a verdict, because capillary resolution fades there in every long read: without that rule clean 1.2 kb reads were called MIXED FROM base 1150. A window is strong relative to the read's own best window (40%), so the verdict does not depend on the instrument's signal units, and a read whose signal fades early is CLEAN over the part judged, which the line names (e.g. 'judged over bases 51-300'): read that range before trusting the rest. WEAK has not yet been seen on a real failed reaction; the thresholds (ratio 0.33, 30% of a window, 40% strength, 900) were set on 36 real reads from one lab (2026-12-03), all called as their traces show. A mixed read cannot tell a mixed colony from a pool from a contaminated template; nor which templates. An unreadable file prints COULD NOT READ for that file, the others are still judged, and the exit status is 1. No alignment is done: this does not say whether the clean template is the right one.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "numpy==2.4.6"
+      ]
+    },
+    "entry": "python3 bin/ab1_mixed.py"
+  },
+  "upstream": {"project": "https://github.com/biopython/biopython", "package": "biopython==1.88", "licence": "BSD-3-Clause (Bio.SeqIO.AbiIO is dual-licensed: Biopython License Agreement or BSD-3-Clause)"},
+  "inspired_by": ["https://github.com/Merck/TraceTrack", "https://bioconductor.org/packages/sangeranalyseR"],
+  "created": "2026-12-03"
+}

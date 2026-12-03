@@ -68,6 +68,28 @@
         "cloning plan"
       ],
       "phrases": []
+    },
+    {
+      "id": "sanger-read",
+      "name": "Sanger read",
+      "parents": [
+        "sequence"
+      ],
+      "definition": "One Sanger sequencing read as the service returns it: the four-dye trace (.ab1) and the bases called from it.",
+      "question": null,
+      "includes": "chromatogram traces (.ab1, .abi), their basecalls and quality, and checks made on the trace itself",
+      "excludes": "the plasmid or construct the read is compared against (see dna), and whole-plasmid or short-read sequencing",
+      "synonyms": [
+        "ab1",
+        "chromatogram",
+        "trace",
+        "sequencing read",
+        "Sanger trace"
+      ],
+      "phrases": [
+        "is this Sanger read mixed",
+        "check the sequencing trace"
+      ]
     }
   ]
 }
