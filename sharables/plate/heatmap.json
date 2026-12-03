@@ -1,0 +1,47 @@
+{
+  "id": "plate.heatmap",
+  "type": "function",
+  "name": "Plate-reader reads drawn as the plate",
+  "description": "draw a plate reader's export (a 96- or 384-well OD600, absorbance, fluorescence or luminescence read, as a Tecan or other reader writes its grid, or a table with a Well column) as a heatmap laid out like the plate, rows A-H by columns 1-12, each well's value printed in it, so an edge effect, an empty well, a blank column or a saturated well shows at a glance; writes a PNG",
+  "phrases": [
+    "draw the plate reader read as a plate",
+    "96-well plate heatmap of OD600",
+    "show the Tecan fluorescence read laid out as the plate",
+    "which wells are empty or saturated on this plate",
+    "plate map of the GFP read"
+  ],
+  "noun": "plate",
+  "verb": "draw",
+  "entry": "python3 bin/plate_heatmap.py",
+  "returns": "the path of the PNG written, then for each read drawn: its name (the line above its grid), the plate size and how many wells were read, the lowest, highest and mean value with the wells they are in, and any cell that is not a number with its well",
+  "examples": [
+    {
+      "input": ["examples/plate-reads.csv", "--out", "/tmp/plate-heatmap-example.png"],
+      "output": "/tmp/plate-heatmap-example.png\nOD600: 96-well plate, 96 wells read\n  min 0.0393 (A12), max 0.6645 (C5), mean 0.5333\nGFP (ex 485 nm / em 520 nm): 96-well plate, 96 wells read\n  min 104 (F12), max 24164 (B3), mean 8683\n  not a number: F9 'OVER'\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Reads CSV or TSV text, not .xls/.xlsx: save the reader's sheet as CSV first. A GRID is a row whose cells after the first are exactly 1..n (the first cell '<>' or blank) followed by rows lettered A, B, C...; every grid in the file is drawn, one panel each, named by the nearest non-blank line above it (a Tecan 'Rawdata (OD)' line, an 'OD600' line), or 'read N' when there is none. A file with no grid is read as LONG: a Well column (A1, B12, a01) and one panel per other column that is at least half numbers. --read N picks reads by position (1-based, repeatable); a number past the last refuses and lists the reads by number and name. A cell that is not a number (OVER, Sat, #N/A) is drawn grey, written in red in the well and named in the summary, never dropped; a blank cell is left grey and not counted. The plate is 96 wells unless a read reaches past row H or column 12 (then 384) or --wells names 6, 12, 24, 48, 96 or 384; a read too big for the plate refuses. Values are printed in the wells for plates of 12 columns or fewer only. The colour scale is per read, from its own minimum to maximum, so two panels' colours are not comparable. Only matplotlib's bundled fonts are used (MPL_IGNORE_SYSTEM_FONTS), because the macOS system-font scan hangs on a machine with nobody logged in; the font cache goes to a temporary folder deleted on exit, so each call takes a few seconds.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/plate_heatmap.py"
+  },
+  "upstream": {"project": "https://github.com/matplotlib/matplotlib", "package": "matplotlib==3.11.2", "licence": "Matplotlib licence (PSF-based)"},
+  "inspired_by": ["https://pypi.org/project/well-plate/", "https://github.com/GWCustom/plotly_plate"],
+  "created": "2026-12-03"
+}

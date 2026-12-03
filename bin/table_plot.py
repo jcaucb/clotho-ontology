@@ -86,6 +86,9 @@ def main():
     # matplotlib keeps a font cache in its config folder; a throwaway one leaves nothing behind.
     cfg = tempfile.mkdtemp(prefix="table-plot-")
     os.environ["MPLCONFIGDIR"] = cfg
+    # Only matplotlib's own fonts: the macOS system-font scan (system_profiler) hangs on a
+    # machine with no one logged in, and other fonts would make the PNG differ by machine.
+    os.environ["MPL_IGNORE_SYSTEM_FONTS"] = "1"
     try:
         import matplotlib
         matplotlib.use("Agg")

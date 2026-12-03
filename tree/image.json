@@ -59,6 +59,28 @@
         "plot this CSV",
         "make a figure from a table"
       ]
+    },
+    {
+      "id": "plate-heatmap",
+      "name": "Plate heatmap",
+      "parents": [
+        "plot"
+      ],
+      "definition": "A multi-well plate's reads drawn as the plate itself: one coloured cell per well, rows by columns.",
+      "question": null,
+      "includes": "96- and 384-well plate-reader reads (OD600, absorbance, fluorescence, luminescence) drawn as a grid of wells",
+      "excludes": "a read plotted against time or against a condition (see plot), and a photograph of a plate or a petri dish",
+      "synonyms": [
+        "plate map",
+        "plate layout",
+        "well heatmap",
+        "96-well heatmap",
+        "microplate heatmap"
+      ],
+      "phrases": [
+        "draw the plate reader read as a plate",
+        "which wells are empty on this plate"
+      ]
     }
   ]
 }
