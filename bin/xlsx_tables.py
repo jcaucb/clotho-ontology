@@ -132,7 +132,7 @@ def main():
         sheets = [s for s in sheets if s[0] in a.sheet]
     if a.csv:
         os.makedirs(a.csv, exist_ok=True)
-    for name, rows, notes in sheets:
+    for k, (name, rows, notes) in enumerate(sheets):
         size = f"{len(rows)} x {len(rows[0]) if rows else 0}"
         head = f"## sheet {name} ({size}" + "".join(f"; {n}" for n in notes) + ")"
         if a.csv:
@@ -141,10 +141,11 @@ def main():
                 csv.writer(f).writerows(rows)
             print(f"{path}\t{head[3:]}")
         else:
+            if k:
+                print()  # a blank line between sheets, none after the last
             print(head)
             for r in rows:
                 print("\t".join(r))
-            print()
 
 
 if __name__ == "__main__":
