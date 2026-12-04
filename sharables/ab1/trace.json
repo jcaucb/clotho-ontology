@@ -1,0 +1,48 @@
+{
+  "id": "ab1.trace",
+  "type": "function",
+  "name": "Sanger read drawn as its chromatogram",
+  "description": "draw a Sanger sequencing trace (.ab1) as its chromatogram: the four dye peaks (A green, C blue, G black, T red) under the called bases, wrapped in rows with base positions and quality bars, every base with a double peak ticked and each stretch ab1.mixed calls mixed shaded, with its CLEAN / MIXED / MIXED FROM base N / WEAK verdict in the title, so a student can see where and why a read went bad; writes a PNG",
+  "phrases": [
+    "show me the chromatogram of this ab1",
+    "draw the Sanger trace",
+    "plot the sequencing peaks under the bases",
+    "where do the double peaks start in this read",
+    "picture of the trace for a student"
+  ],
+  "noun": "sanger-read",
+  "verb": "draw",
+  "entry": "python3 bin/ab1_trace.py",
+  "returns": "the path of the PNG written; then ab1.mixed's line for the read (file name, verdict, bases called, the evidence); then the bases drawn, how many rows, and how many of those bases carry a second peak at or above the ratio",
+  "examples": [
+    {
+      "input": ["examples/3730.ab1", "--from", "51", "--to", "250", "--out", "/tmp/ab1-trace-example.png"],
+      "output": "/tmp/ab1-trace-example.png\n3730.ab1: CLEAN (1165 bases called): strong signal, judged over bases 51-900; second peaks >= the ratio at 0% of positions\ndrawn: bases 51-250, 2 row(s) of about 100 bases; 0 base(s) with a second peak >= 0.33\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. One read per call (ab1.mixed judges folders). The whole read is drawn unless --from/--to name a stretch (1-based, inclusive); a range outside the read, or --per-row below 10, refuses with exit 1, as does a file that cannot be read (COULD NOT READ). A tail of a fifth of a row or less joins the row before it rather than standing alone. The verdict and the shaded windows are ab1.mixed's own code (bin/ab1_mixed.py is imported, not copied), so its limits are this picture's: the first 50 bases and anything past base 900 never decide the verdict, and a tick marks any base whose second dye peak is >= --ratio of the first, which near a read's faded end is ordinary decay, not a second template (read the shading, which only falls on strong signal). The traces are the processed DATA9-12 under the sequencer's own peak positions (PLOC2); nothing is re-called. The y scale is shared by all rows of one picture. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/ab1_trace.py"
+  },
+  "upstream": {"project": "https://github.com/biopython/biopython and https://github.com/matplotlib/matplotlib", "package": "biopython==1.88, matplotlib==3.11.2", "licence": "BSD-3-Clause (Biopython's AbiIO, by its dual licence); Matplotlib licence (PSF-based)"},
+  "inspired_by": ["https://pypi.org/project/SangerTraces/"],
+  "created": "2026-12-04"
+}
