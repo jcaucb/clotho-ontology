@@ -1,0 +1,44 @@
+{
+  "id": "xlsx.tables",
+  "type": "function",
+  "name": "Excel workbook sheets as tables",
+  "description": "read an Excel workbook (.xlsx, .xlsm, or the older .xls a plate reader writes) and print every sheet as a tab-separated table of the values a person sees in Excel, or write one CSV per sheet, saying on each sheet's heading what a plain export hides: a hidden sheet, hidden rows or columns, merged ranges, and formulas whose result was never saved and so read as empty",
+  "phrases": [
+    "read this Excel workbook",
+    "turn the xlsx into CSV",
+    "what is on every sheet of this labsheet",
+    "convert the Tecan .xls export to CSV",
+    "is there a hidden sheet in this workbook"
+  ],
+  "noun": "spreadsheet",
+  "verb": "read",
+  "entry": "python3 bin/xlsx_tables.py",
+  "returns": "for each sheet, a heading line '## sheet <name> (<rows> x <columns>; <what is hidden, merged or unsaved>)' then its rows tab-separated, trimmed to the used range; with --csv DIR, one line per sheet naming the CSV written and that heading",
+  "examples": [
+    {
+      "input": [
+        "examples/colony-counts.xlsx"
+      ],
+      "output": "## sheet counts (8 x 4; hidden rows 6; 1 merged range(s): A1:D1; 1 formula cell(s) with no saved result, read as empty)\nTransformation colony counts\t\t\t\ndate\t2026-11-17\t\t\nplate\tdilution\tcolonies\tnotes\npTlib3D-1\t1\t212\tlawn at edge\npTlib3D-2\t10\t23\t\npTlib3D-3\t100\t3\tcounted twice\nno DNA\t1\t0\tcontrol\ntotal\t\t\t\n\n## sheet key (2 x 2; hidden sheet)\ntag\tmeaning\nD\tpTlib3D library\n\n"
+    }
+  ],
+  "notes": "Values are the SAVED results Excel shows, never the formulas: a formula in a workbook that a script wrote and nobody opened in Excel has no saved result and reads as empty; the heading counts those cells, so an empty total is never mistaken for zero (open and save the file in Excel or LibreOffice to fill them). Hidden sheets and hidden rows are still printed, and named on the heading: the data is there, and a hidden tag sheet in a returned labsheet is often the point. In .xls files hidden rows and columns are not checked (the heading says so). Dates print as ISO dates (2026-11-17), a cell holding only a time as 23:31:50, and the date is whatever the file holds: an instrument with a wrong clock writes a wrong date, faithfully read. Whole numbers stored as floats print without '.0'. A tab or line break inside a cell becomes a space in the tab-separated output; --csv keeps the text as CSV quoting allows. Cell formatting (colours, number formats such as percentages) is not applied: 0.5 formatted as 50% prints 0.5. --sheet NAME picks sheets; a name that does not exist refuses and lists the sheets. A file that is not a workbook refuses with COULD NOT READ and the reader's reason. Charts and images are not read. To draw a plate reader's .xls export, write it with --csv and give the sheet's CSV to plate.heatmap. The example workbook is synthetic, written with openpyxl (so its formula has no saved result, which the heading shows).",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "openpyxl==3.1.5",
+        "et-xmlfile==2.0.0",
+        "xlrd==2.0.2"
+      ]
+    },
+    "entry": "python3 bin/xlsx_tables.py"
+  },
+  "upstream": {
+    "project": "https://foss.heptapod.net/openpyxl/openpyxl and https://github.com/python-excel/xlrd",
+    "package": "openpyxl==3.1.5, xlrd==2.0.2",
+    "licence": "MIT (openpyxl, et-xmlfile); BSD-3-Clause (xlrd)"
+  },
+  "created": "2026-12-04"
+}

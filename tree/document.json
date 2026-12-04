@@ -57,6 +57,29 @@
         "read this Word document",
         "docx to text"
       ]
+    },
+    {
+      "id": "spreadsheet",
+      "name": "Spreadsheet workbook",
+      "parents": [
+        "document"
+      ],
+      "definition": "A file of sheets of cells, as Excel or LibreOffice saves it: .xlsx, .xlsm or the older .xls.",
+      "question": null,
+      "includes": "Excel workbooks and their sheets: returned labsheets, order sheets, counts, plate-reader exports saved as .xls",
+      "excludes": "a Google Sheet (a pointer file, not a workbook), a CSV or TSV text file, and a table printed inside a PDF (see pdf-table)",
+      "synonyms": [
+        "Excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "worksheet",
+        "spreadsheet"
+      ],
+      "phrases": [
+        "read this Excel workbook",
+        "convert the xlsx to CSV"
+      ]
     }
   ]
 }
