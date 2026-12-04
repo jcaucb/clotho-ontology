@@ -1,0 +1,938 @@
+msdata:
+  id: synthetic-example
+  run:
+    spectrumList:
+      spectrum:
+        index: 0
+        id: scanId=1
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 1
+        id: scanId=2
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 2
+        id: scanId=3
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 3
+        id: scanId=4
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 4
+        id: scanId=5
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 5
+        id: scanId=6
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 6
+        id: scanId=7
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 7
+        id: scanId=8
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 8
+        id: scanId=9
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 9
+        id: scanId=10
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 0.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 10
+        id: scanId=11
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 11
+        id: scanId=12
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 12
+        id: scanId=13
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 13
+        id: scanId=14
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 14
+        id: scanId=15
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 15
+        id: scanId=16
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 16
+        id: scanId=17
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.1 0.0 300.0 0.0
+      spectrum:
+        index: 17
+        id: scanId=18
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 813.3 0.0 300.0 0.0
+      spectrum:
+        index: 18
+        id: scanId=19
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 1459.1 0.0 300.0 0.0
+      spectrum:
+        index: 19
+        id: scanId=20
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 1.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 7667.5 0.0 300.0 0.0
+      spectrum:
+        index: 20
+        id: scanId=21
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 15800.0 0.0 300.0 0.0
+      spectrum:
+        index: 21
+        id: scanId=22
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 7667.5 0.0 300.0 0.0
+      spectrum:
+        index: 22
+        id: scanId=23
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 1459.1 0.0 300.0 0.0
+      spectrum:
+        index: 23
+        id: scanId=24
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 813.3 0.0 300.0 0.0
+      spectrum:
+        index: 24
+        id: scanId=25
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.1 0.0 300.0 0.0
+      spectrum:
+        index: 25
+        id: scanId=26
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 26
+        id: scanId=27
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 27
+        id: scanId=28
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 1.9 300.0 0.0
+      spectrum:
+        index: 28
+        id: scanId=29
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 1933.0 300.0 0.0
+      spectrum:
+        index: 29
+        id: scanId=30
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 2.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 124676.1 300.0 0.0
+      spectrum:
+        index: 30
+        id: scanId=31
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 500000.0 300.0 0.0
+      spectrum:
+        index: 31
+        id: scanId=32
+        defaultArrayLength: 2
+        cvParam: negative scan
+        cvParam: ms level, 2
+        scanList:
+          scan:
+            cvParam: scan start time, 3.0100, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [2] 107.050200 150.056100
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [2] 42000.0 9000.0
+      spectrum:
+        index: 32
+        id: scanId=33
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 124676.1 300.0 0.0
+      spectrum:
+        index: 33
+        id: scanId=34
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 1933.0 300.0 0.0
+      spectrum:
+        index: 34
+        id: scanId=35
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 1.9 300.0 0.0
+      spectrum:
+        index: 35
+        id: scanId=36
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 36
+        id: scanId=37
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 37
+        id: scanId=38
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.2
+      spectrum:
+        index: 38
+        id: scanId=39
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 205.4
+      spectrum:
+        index: 39
+        id: scanId=40
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 33759.8
+      spectrum:
+        index: 40
+        id: scanId=41
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 3.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 720895.6
+      spectrum:
+        index: 41
+        id: scanId=42
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 2000000.0
+      spectrum:
+        index: 42
+        id: scanId=43
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 720895.6
+      spectrum:
+        index: 43
+        id: scanId=44
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 33759.8
+      spectrum:
+        index: 44
+        id: scanId=45
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 205.4
+      spectrum:
+        index: 45
+        id: scanId=46
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.2
+      spectrum:
+        index: 46
+        id: scanId=47
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 47
+        id: scanId=48
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 48
+        id: scanId=49
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 49
+        id: scanId=50
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 50
+        id: scanId=51
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 4.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 51
+        id: scanId=52
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 52
+        id: scanId=53
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.1000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 53
+        id: scanId=54
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.2000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 54
+        id: scanId=55
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.3000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 55
+        id: scanId=56
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.4000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 56
+        id: scanId=57
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.5000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 57
+        id: scanId=58
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.6000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 58
+        id: scanId=59
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.7000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 59
+        id: scanId=60
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.8000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 60
+        id: scanId=61
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 5.9000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+      spectrum:
+        index: 61
+        id: scanId=62
+        defaultArrayLength: 5
+        cvParam: negative scan
+        cvParam: ms level, 1
+        scanList:
+          scan:
+            cvParam: scan start time, 6.0000, minute
+        binaryDataArray:
+          cvParam: m/z array, m/z
+          binary: [5] 112.985600 136.040400 150.056100 150.060000 178.051000
+        binaryDataArray:
+          cvParam: intensity array, number of detector counts
+          binary: [5] 50000.0 800.0 0.0 300.0 0.0
+    chromatogramList:
+      chromatogram:
+        index: 0
+        id: TIC

@@ -1,0 +1,47 @@
+{
+  "id": "lcms.chromatogram",
+  "type": "function",
+  "name": "LC-MS run drawn as chromatograms",
+  "description": "draw an LC-MS run (ProteoWizard msconvert text output, as .txt or .txt.gz) as its total-ion chromatogram and one extracted-ion chromatogram (EIC) per m/z asked for, within a ppm window, with each compound's apex retention time, its peak and its area above baseline, and optionally the MS1 spectrum at a chosen time, so a product's peak across a feeding series or a standard is one command; writes a PNG",
+  "phrases": [
+    "draw the extracted ion chromatogram for m/z 150.0561",
+    "plot the TIC of this LC-MS run",
+    "where does acetaminophen elute in this mass spec run",
+    "peak area of a compound in a Q-TOF run",
+    "show the mass spectrum at 8 minutes"
+  ],
+  "noun": "lcms-run",
+  "verb": "draw",
+  "entry": "python3 bin/lcms_chrom.py",
+  "returns": "the path of the PNG written; the run's name, how many MS1 scans of which polarity over what time range, and how many MSn scans were not drawn; the TIC's maximum and when; for each --mz its apex intensity and time, the peak's time span, its area above the trace's baseline (intensity x minutes) and how many scans carry any signal, or 'no peak in any scan'; with --at, the spectrum's peak count and its five largest peaks",
+  "examples": [
+    {
+      "input": ["examples/lcms-run.txt", "--mz", "150.0561", "--mz", "178.0510", "--mz", "136.0404", "--at", "3", "--out", "/tmp/lcms-chromatogram-example.png"],
+      "output": "/tmp/lcms-chromatogram-example.png\nlcms-run.txt: 61 MS1 scans (negative), 0.00-6.00 min; 1 MS2 scans not drawn\n  TIC max 2.051e+06 at 4.00 min\n  m/z 150.0561 ± 20 ppm: apex 5e+05 at 3.00 min, peak 2.90-3.10 min, area 6.247e+04 above baseline 0 (intensity x min); signal in 7 of 61 scans\n  m/z 178.0510 ± 20 ppm: apex 2e+06 at 4.00 min, peak 3.90-4.10 min, area 2.721e+05 above baseline 0 (intensity x min); signal in 9 of 61 scans\n  m/z 136.0404 ± 20 ppm: apex 1.58e+04 at 2.00 min, peak 1.90-2.10 min, area 2187 above baseline 800 (intensity x min); signal in 61 of 61 scans\n  spectrum at 3.000 min: 5 peaks; top 150.0561 (5e+05), 112.9856 (5e+04), 136.0404 (800), 150.0600 (300), 178.0510 (0)\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Reads msconvert's TEXT output (msconvert --text), not mzML, mzXML or a vendor folder (.d, .raw): those are refused as 'no MS1 scans'. mzML would be read through pyteomics (Apache-2.0) when a lab's runs arrive in it; none do yet. A run holding both polarities refuses until --polarity names one. Only MS1 scans are drawn; MS2 scans are counted. An EIC takes, per scan, the most intense peak within +/- --ppm (default 20) of the m/z: centroided data is assumed, as msconvert wrote it. The APEX is the largest point anywhere in the run, so when a compound is absent the apex is whatever else falls in the window, at another time: compare retention times across runs, not only areas (on the 2014 PABA series, m/z 178.0510 peaks at 9.58 min in B2 and B3 but at 11.76 min, 300-fold smaller, in B8, which is a different compound). The baseline is the trace's median; the peak is the run of scans around the apex standing more than 5% of the apex's height above it, and the area is the trapezoid above the baseline over that run. Two co-eluting peaks within that run are one area. Nothing is identified: an m/z is the user's claim about what it is. The example file is SYNTHETIC (61 scans built in msconvert's text layout with Gaussian peaks at known times), not lab data. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in. A 150 MB run takes about 10 s.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/lcms_chrom.py"
+  },
+  "upstream": {"project": "https://github.com/matplotlib/matplotlib", "package": "matplotlib==3.11.2", "licence": "Matplotlib licence (PSF-based)"},
+  "inspired_by": ["https://github.com/levitsky/pyteomics", "https://github.com/OpenMS/OpenMS"],
+  "created": "2026-12-04"
+}

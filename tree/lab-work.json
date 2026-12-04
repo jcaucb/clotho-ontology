@@ -63,6 +63,30 @@
         "cycler program"
       ],
       "phrases": []
+    },
+    {
+      "id": "lcms-run",
+      "name": "LC-MS run",
+      "parents": [
+        "lab-work"
+      ],
+      "definition": "One liquid chromatography-mass spectrometry run as the instrument recorded it: a scan every second or so over the gradient, each scan a list of m/z and intensity.",
+      "question": null,
+      "includes": "LC-MS and LC-MS/MS runs exported as mzML or as msconvert text, their total-ion and extracted-ion chromatograms, and the spectrum at a time",
+      "excludes": "identifying a compound from its spectrum, and a plate-reader read (see plate-heatmap)",
+      "synonyms": [
+        "LC-MS",
+        "mass spec run",
+        "Q-TOF run",
+        "chromatogram",
+        "EIC",
+        "extracted ion chromatogram",
+        "mzML"
+      ],
+      "phrases": [
+        "draw the extracted ion chromatogram",
+        "where does acetaminophen elute in this run"
+      ]
     }
   ]
 }
