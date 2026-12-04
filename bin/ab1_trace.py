@@ -6,7 +6,7 @@ quality bars behind the peaks, a colour-blind palette). No code is taken from it
 read with Biopython's Bio.SeqIO.AbiIO (BSD-3-Clause, by the file's dual licence) and drawn with
 matplotlib (PSF-based), both pinned by the execution block in sharables/ab1/trace.json.
 
-    ab1_trace.py <read.ab1> --out <file.png> [--from N] [--to M] [--per-row K] [--ratio R]
+    ab1_trace.py <read.ab1> --out <file.png> [--start N] [--end M] [--per-row K] [--ratio R]
 
 What it adds to a plain trace plot is the reason a read is bad, shown where it happens: every
 called base whose second-highest dye peak is at least --ratio of the highest (default 0.33,
@@ -46,8 +46,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("read", help="one .ab1 file")
     ap.add_argument("--out", required=True, help="PNG to write (overwritten)")
-    ap.add_argument("--from", dest="first", type=int, default=1, help="first base drawn (1-based)")
-    ap.add_argument("--to", dest="last", type=int, help="last base drawn (default: the read's end)")
+    ap.add_argument("--start", dest="first", type=int, default=1, help="first base drawn (1-based)")
+    ap.add_argument("--end", dest="last", type=int, help="last base drawn (default: the read's end)")
     ap.add_argument("--per-row", type=int, default=100, help="bases per row (default 100)")
     ap.add_argument("--ratio", type=float, default=0.33,
                     help="second peak / first peak that marks a base (default 0.33)")
