@@ -1,0 +1,44 @@
+{
+  "subtree": "molecule",
+  "nodes": [
+    {
+      "id": "molecule",
+      "name": "Molecule",
+      "parents": [
+        "thing"
+      ],
+      "definition": "A chemical substance as a structure: which atoms, how they are bonded, and where they sit.",
+      "question": "What kind of molecule?",
+      "includes": null,
+      "excludes": "a DNA or protein sequence read as letters (see sequence)",
+      "synonyms": [
+        "chemical structure",
+        "compound"
+      ],
+      "phrases": []
+    },
+    {
+      "id": "small-molecule",
+      "name": "Small molecule",
+      "parents": [
+        "molecule"
+      ],
+      "definition": "A metabolite, substrate, product, drug or reagent written as a line notation (SMILES) or a structure file, with its formula and mass.",
+      "question": null,
+      "includes": "SMILES strings and files of them, their 2D structure drawings, formulas, monoisotopic masses and the m/z of their ions",
+      "excludes": "proteins and nucleic acids, and an LC-MS run itself (see lcms-run)",
+      "synonyms": [
+        "SMILES",
+        "metabolite",
+        "chemical",
+        "compound structure",
+        "molecular formula",
+        "exact mass"
+      ],
+      "phrases": [
+        "draw this molecule from its SMILES",
+        "what m/z will this compound show in negative mode"
+      ]
+    }
+  ]
+}

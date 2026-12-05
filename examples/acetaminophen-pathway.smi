@@ -1,0 +1,6 @@
+# The PABA route to acetaminophen in E. coli, and its acetylated side product.
+OC(=O)C(=C)O[C@@H]1C=C(C=C[C@H]1O)C(O)=O	chorismate
+Nc1ccc(cc1)C(O)=O	4-aminobenzoate (PABA)
+Nc1ccc(O)cc1	4-aminophenol
+CC(=O)Nc1ccc(O)cc1	acetaminophen
+CC(=O)Nc1ccc(cc1)C(O)=O	4-acetamidobenzoate

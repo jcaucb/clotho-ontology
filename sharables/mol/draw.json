@@ -1,0 +1,50 @@
+{
+  "id": "mol.draw",
+  "type": "function",
+  "name": "Molecules drawn from SMILES",
+  "description": "draw one or more molecules from SMILES (a substrate and its products, a pathway's intermediates, a lipid or a drug) as their 2D chemical structures in a grid of named panels, optionally highlighting a substructure (a SMARTS pattern) in each, and list each molecule's formula, monoisotopic mass and the [M-H]- and [M+H]+ m/z an LC-MS run would show it at; writes a PNG",
+  "phrases": [
+    "draw this molecule from its SMILES",
+    "show the pathway intermediates as chemical structures",
+    "what is the formula and exact mass of this SMILES",
+    "what m/z does acetaminophen show in negative mode",
+    "highlight the acetyl group in each structure"
+  ],
+  "noun": "small-molecule",
+  "verb": "draw",
+  "entry": "python3 bin/mol_draw.py",
+  "returns": "the path of the PNG written, a line saying how many molecules were drawn in how many rows, then one line per molecule: its name, formula, monoisotopic mass, [M-H]- and [M+H]+ m/z, heavy-atom count, RDKit canonical SMILES, and with --highlight how many times the pattern matched",
+  "examples": [
+    {
+      "input": [
+        "examples/acetaminophen-pathway.smi",
+        "--out",
+        "/tmp/mol-draw-example.png",
+        "--per-row",
+        "5",
+        "--highlight",
+        "CC(=O)N"
+      ],
+      "output": "/tmp/mol-draw-example.png\n5 molecule(s) drawn, 1 row(s) of up to 5; highlighting CC(=O)N\n  chorismate: C10H10O6, monoisotopic 226.0477; [M-H]- 225.0405, [M+H]+ 227.0550; 16 heavy atoms; canonical C=C(O[C@@H]1C=C(C(=O)O)C=C[C@H]1O)C(=O)O; highlight: 0 match(es)\n  4-aminobenzoate (PABA): C7H7NO2, monoisotopic 137.0477; [M-H]- 136.0404, [M+H]+ 138.0550; 10 heavy atoms; canonical Nc1ccc(C(=O)O)cc1; highlight: 0 match(es)\n  4-aminophenol: C6H7NO, monoisotopic 109.0528; [M-H]- 108.0455, [M+H]+ 110.0600; 8 heavy atoms; canonical Nc1ccc(O)cc1; highlight: 0 match(es)\n  acetaminophen: C8H9NO2, monoisotopic 151.0633; [M-H]- 150.0561, [M+H]+ 152.0706; 11 heavy atoms; canonical CC(=O)Nc1ccc(O)cc1; highlight: 1 match(es)\n  4-acetamidobenzoate: C9H9NO3, monoisotopic 179.0582; [M-H]- 178.0510, [M+H]+ 180.0655; 13 heavy atoms; canonical CC(=O)Nc1ccc(C(=O)O)cc1; highlight: 1 match(es)\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Each argument is read as a file when a file exists at that path, otherwise as a SMILES string, so a mistyped file name is drawn as a SMILES and refused as one that did not parse. A .smi file is 'SMILES name' per line ('#' starts a comment); a .csv or .tsv needs a column named SMILES (any case) and may have one named Name; a CSV without it refuses and lists its columns. One SMILES that does not parse refuses the WHOLE run (exit 1, nothing written) and names each bad entry with its file and line: a grid with a molecule silently missing is the failure this prevents. An unnamed molecule is labelled 'molecule N'. The masses are computed from the SMILES as written: a salt or a charged form ([O-]) gives that species' mass, so write the neutral molecule to get the [M-H]- and [M+H]+ an LC-MS run reports; ions are single-protonation only (no adducts, no isotopes). Stereochemistry drawn is what the SMILES states; 2D layout is RDKit's own and a large molecule (a lipid A, a peptide) may draw crowded at the default --size 300. A SMARTS that matches nothing is not an error: the count reads 0 match(es).",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "rdkit==2026.9.3",
+        "numpy==2.5.5",
+        "pillow==13.0.0"
+      ]
+    },
+    "entry": "python3 bin/mol_draw.py"
+  },
+  "upstream": {
+    "project": "https://github.com/rdkit/rdkit",
+    "package": "rdkit==2026.9.3",
+    "licence": "BSD-3-Clause"
+  },
+  "created": "2026-12-05"
+}
