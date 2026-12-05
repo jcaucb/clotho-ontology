@@ -39,6 +39,29 @@
         "draw this molecule from its SMILES",
         "what m/z will this compound show in negative mode"
       ]
+    },
+    {
+      "id": "protein-structure",
+      "name": "Protein structure",
+      "parents": [
+        "molecule"
+      ],
+      "definition": "A protein's atoms in three dimensions, as a deposited structure or a model writes them: chains, residues, coordinates, helices and strands.",
+      "question": null,
+      "includes": "PDB-format structure files, their backbone, secondary structure, residue contacts and chain-chain interfaces",
+      "excludes": "a protein's sequence alone (see sequence), and small molecules (see small-molecule)",
+      "synonyms": [
+        "PDB file",
+        "protein structure",
+        "crystal structure",
+        "structure model",
+        "contact map",
+        "protein interface"
+      ],
+      "phrases": [
+        "draw this PDB structure",
+        "which residues touch the other chain"
+      ]
     }
   ]
 }

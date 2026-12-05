@@ -1,0 +1,59 @@
+{
+  "id": "pdb.draw",
+  "type": "function",
+  "name": "Protein structure drawn from a PDB file",
+  "description": "draw a protein structure from a PDB file (a deposited crystal structure or a model) as its C-alpha backbone laid flat on its principal axes, helices and strands coloured, beside its residue contact map with the chains separated, so the fold and the interface between two chains show at a glance; lists each chain's residues, helices and strands (from the file's HELIX/SHEET records, or computed from C-alpha geometry when it has none) and every residue on each chain-chain interface; writes a PNG",
+  "phrases": [
+    "draw this protein structure from the PDB file",
+    "which residues are at the interface between the two chains",
+    "contact map of a protein structure",
+    "show the helices and strands of this PDB model",
+    "what does the holin-antiholin complex look like"
+  ],
+  "noun": "protein-structure",
+  "verb": "draw",
+  "entry": "python3 bin/pdb_draw.py",
+  "returns": "the path of the PNG written; a line with the file's protein chains, residues and residue contacts; per chain its modelled residue range and gaps, where its secondary structure came from, and its helix and strand spans; per pair of chains the number of contacts and each chain's interface residues as one-letter name and number (Y42)",
+  "examples": [
+    {
+      "input": [
+        "examples/6px4-holin-antiholin.pdb",
+        "--out",
+        "/tmp/pdb-draw-example.png"
+      ],
+      "output": "/tmp/pdb-draw-example.png\n6px4-holin-antiholin.pdb: 2 protein chain(s), 214 residues, 1037 residue contact(s) at 4.5 Å\n  chain R: residues 24-95 (72 modelled); secondary structure from the file's HELIX/SHEET records\n    helices 27-45, 49-67, 71-90; strands none\n  chain T: residues 77-218 (142 modelled); secondary structure from the file's HELIX/SHEET records\n    helices 78-94, 126-130, 139-147, 199-215; strands 97-104, 111-119, 133-134, 151-153, 171-178, 184-192\n  interface R/T: 41 contact(s); 18 residue(s) of R, 16 of T\n    R: M24 V26 F30 D31 M34 E35 I38 R39 Y42 M43 K48 S49 V50 S53 E54 F56 Y57 E95\n    T: R104 P105 N107 L108 Y110 F111 D113 K128 G131 G132 P134 V135 D136 K137 T138 K163\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Reads PDB format only (not mmCIF): the first model, standard amino acids with a C-alpha (selenomethionine read as M); waters, ligands, DNA and hydrogens are left out, and a file with no such residue refuses. --chains names chains to keep; one not in the file refuses and lists the chains that are. Two residues touch when any of their heavy atoms are within --cutoff (default 4.5 Å); the map includes the trivial contacts of sequence neighbours along the diagonal. Secondary structure is read from the file's HELIX and SHEET records for any chain that has them (adjacent records print as one span); a chain with none (a model saved by Swiss-PdbViewer, AlphaFold or a homology tool) is assigned by the P-SEA criteria on C-alpha geometry alone, which agreed with the deposited assignment at 82% of residues on 6PX4 (it called most helices but missed most of strand 111-119 of holin T); the summary says which source each chain used, so a computed call is never passed off as the depositors'. Residue numbers are the file's own; insertion codes (52A) are not distinguished. The backbone panel is a 2D projection: crossings in it are not contacts; read contacts from the map. A gap in the chain (missing residues) is drawn dotted.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/pdb_draw.py"
+  },
+  "upstream": {
+    "project": "https://github.com/biopython/biopython",
+    "package": "biopython==1.88",
+    "licence": "Biopython License Agreement / BSD-3-Clause (dual)"
+  },
+  "inspired_by": [
+    "https://github.com/biotite-dev/biotite (annotate_sse, P-SEA; not used: biotite 2.0 requires LGPL biotraj)",
+    "Labesse G et al. (1997) P-SEA: a new efficient assignment of secondary structure from C alpha trace of proteins. CABIOS 13:291-295"
+  ],
+  "created": "2026-12-05"
+}
