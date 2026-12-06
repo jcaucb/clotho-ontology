@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Find where every part of a DNA sequence comes from, by searching a library of sequence files.
+
+A wrapper of mappy, the minimap2 Python binding (MIT), with Biopython (BSD-3-Clause) reading the
+reference files and their annotations; both pinned by the execution block in sharables/dna/search.json.
+The upstream code is installed by the runner, never copied here.
+
+    dna_search.py <query> <reference> [<reference> ...] [--min-segment N] [--preset NAME]
+
+A reference may be a file (FASTA, GenBank or plain sequence) or a directory, which is searched
+to its leaves. Both strands of the query are searched. The query is reported as a run of
+segments along its length: each one named with the reference sequence it came from, where, on
+which strand, and — where the reference is annotated — the features it lands in. Any stretch
+that matched nothing is printed as UNEXPLAINED with its coordinates and its first bases, so
+what to search for next is always to hand.
+
+Reading no reference sequence at all REFUSES rather than reporting an unexplained query: a
+library that could not be read must never look like a query that matches nothing.
+"""
+import argparse
+import os
+import sys
+import tempfile
+import warnings
+
+# The lab's own maps are written by ApE and by hand: unescaped quotes in qualifiers, short LOCUS
+# lines. Biopython reads them anyway and warns per file, which buries the answer on a sweep.
+warnings.filterwarnings("ignore", module="Bio")
+
+FASTA_EXT = {".fa", ".fasta", ".fna", ".fas", ".ffn", ".mfa"}
+GENBANK_EXT = {".gb", ".gbk", ".genbank", ".ape"}
+PLAIN_EXT = {".seq", ".txt", ".dna"}
+DNA_LETTERS = set("ACGTURYKMSWBDHVNacgturykmswbdhvn-* \t\r\n")
+
+
+def read_plain(path):
+    """A file that is just the sequence, as a .seq file saves it. -> [(name, seq)] or []."""
+    with open(path, "r", errors="replace") as fh:
+        text = fh.read()
+    if not text.strip() or set(text) - DNA_LETTERS:
+        return []
+    seq = "".join(text.split()).replace("-", "").replace("*", "")
+    if not seq:
+        return []
+    return [(os.path.basename(path), "", seq, [])]
+
+
+def features_of(record):
+    out = []
+    for f in record.features:
+        if f.type == "source":
+            continue
+        name = (f.qualifiers.get("gene") or f.qualifiers.get("product")
+                or f.qualifiers.get("mobile_element_type") or f.qualifiers.get("label")
+                or f.qualifiers.get("note") or [""])[0]
+        out.append((f.type, name, int(f.location.start), int(f.location.end),
+                    "-" if f.location.strand == -1 else "+"))
+    return out
+
+
+def repair_locus(text):
+    """ApE writes a LOCUS line Biopython refuses (no topology in the column it reads). Rebuild it.
+
+    The lab's own plasmid maps are all written this way, so refusing them would refuse the
+    library the question is usually about.
+    """
+    line, _, rest = text.partition("\n")
+    parts = line.split()
+    if len(parts) < 4 or parts[0] != "LOCUS":
+        return text
+    name, length = parts[1], parts[2]
+    if not length.isdigit():
+        return text
+    topology = "circular" if "circular" in line.lower() else "linear"
+    mol = "DNA" if "RNA" not in parts[3:5] else "RNA"
+    date = parts[-1] if "-" in parts[-1] else "01-JAN-1980"
+    fixed = f"LOCUS       {name:<16} {length:>11} bp    {mol:<7} {topology:<8} UNK {date}"
+    return fixed + "\n" + rest
+
+
+def sniff(path):
+    """What a file actually is, by its first line — ApE saves GenBank as .seq, and often .txt."""
+    try:
+        with open(path, "r", errors="replace") as fh:
+            head = fh.readline()
+    except OSError:
+        return None
+    if head.startswith(">"):
+        return "fasta"
+    if head.startswith("LOCUS"):
+        return "genbank"
+    return None
+
+
+def read_sequences(path):
+    """-> [(name, description, sequence, features)] for one file; [] when it holds no sequence."""
+    import io
+    from Bio import SeqIO
+    ext = os.path.splitext(path)[1].lower()
+    fmt = sniff(path)
+    if fmt is None:
+        if ext in FASTA_EXT:
+            fmt = "fasta"
+        elif ext in GENBANK_EXT:
+            fmt = "genbank"
+        else:
+            return read_plain(path) if ext in PLAIN_EXT else []
+    try:
+        records = list(SeqIO.parse(path, fmt))
+    except Exception:
+        records = []
+    if not records and fmt == "genbank":
+        try:
+            with open(path, "r", errors="replace") as fh:
+                records = list(SeqIO.parse(io.StringIO(repair_locus(fh.read())), "genbank"))
+        except Exception:
+            return []
+    if not records:
+        return []
+    out = []
+    for r in records:
+        seq = str(r.seq).upper()
+        if not seq or seq.strip("N") == "":
+            continue
+        out.append((r.id or os.path.basename(path), r.description or "", seq,
+                    features_of(r) if fmt == "genbank" else []))
+    return out
+
+
+def walk(targets):
+    for t in targets:
+        if os.path.isdir(t):
+            for root, dirs, files in os.walk(t):
+                dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+                for name in sorted(files):
+                    if not name.startswith("."):
+                        yield os.path.join(root, name)
+        else:
+            yield t
+
+
+def load_library(targets):
+    """-> (entries, files_read, files_seen). An entry is (key, file, name, desc, seq, features)."""
+    entries, files_read, files_seen = [], 0, 0
+    for path in walk(targets):
+        if not os.path.isfile(path):
+            raise SystemExit(f"REFUSED: no such reference file or directory: {path}")
+        files_seen += 1
+        found = read_sequences(path)
+        if found:
+            files_read += 1
+        for i, (name, desc, seq, feats) in enumerate(found):
+            entries.append((f"s{len(entries)}", path, name, desc, seq, feats))
+    return entries, files_read, files_seen
+
+
+def overlapping(features, start, end):
+    return [f for f in features if f[2] < end and f[3] > start]
+
+
+def describe(feature):
+    kind, name, start, end, strand = feature
+    label = f"{kind} {name}".strip()
+    return f"{label} {start + 1}..{end} ({strand})"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("query", help="the sequence to explain: FASTA, GenBank or a plain .seq file")
+    ap.add_argument("reference", nargs="+", help="sequence files or directories to search")
+    ap.add_argument("--min-segment", type=int, default=30, metavar="N",
+                    help="ignore matches shorter than N bases (default 30)")
+    ap.add_argument("--min-unexplained", type=int, default=20, metavar="N",
+                    help="report unmatched stretches of at least N bases (default 20)")
+    ap.add_argument("--preset", default="map-ont",
+                    help="minimap2 preset (default map-ont, which finds short junction segments; "
+                         "asm10 and asm20 miss them)")
+    a = ap.parse_args()
+
+    import mappy
+    from Bio import SeqIO
+
+    entries, files_read, files_seen = load_library(a.reference)
+    if not entries:
+        # Absence is not zero: nothing readable is a refusal, not an unexplained query.
+        raise SystemExit(f"REFUSED: no sequence could be read from {files_seen} reference file(s); "
+                         f"nothing was searched")
+    by_key = {e[0]: e for e in entries}
+    total_bp = sum(len(e[4]) for e in entries)
+
+    queries = read_sequences(a.query)
+    if not queries:
+        raise SystemExit(f"REFUSED: no sequence could be read from the query file {a.query}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        index = os.path.join(tmp, "reference.fa")
+        with open(index, "w") as fh:
+            for key, _path, _name, _desc, seq, _feats in entries:
+                fh.write(f">{key}\n{seq}\n")
+        aligner = mappy.Aligner(index, preset=a.preset)
+        if not aligner:
+            raise SystemExit("REFUSED: minimap2 could not index the reference library")
+
+        print(f"library: {files_read} of {files_seen} file(s) held sequence, "
+              f"{len(entries)} sequence(s), {total_bp:,} bp; preset {a.preset}")
+        for qname, qdesc, qseq, _f in queries:
+            hits = [h for h in aligner.map(qseq) if h.q_en - h.q_st >= a.min_segment]
+            hits.sort(key=lambda h: (h.q_st, -(h.q_en - h.q_st)))
+            covered = sum(h.q_en - h.q_st for h in hits)
+            gaps, at = [], 0
+            for h in hits:
+                if h.q_st > at and h.q_st - at >= a.min_unexplained:
+                    gaps.append((at, h.q_st))
+                at = max(at, h.q_en)
+            if len(qseq) - at >= a.min_unexplained:
+                gaps.append((at, len(qseq)))
+            unexplained = sum(e - s for s, e in gaps)
+            print(f"{qname}: {len(qseq):,} bp, {len(hits)} segment(s) matched, "
+                  f"{unexplained:,} bp unexplained")
+            for h in hits:
+                key, path, name, desc, _seq, feats = by_key[h.ctg]
+                strand = "+" if h.strand == 1 else "-"
+                pct = 100.0 * h.mlen / h.blen if h.blen else 0.0
+                head = (f"  {h.q_st + 1}-{h.q_en} ({h.q_en - h.q_st:,} bp) -> {name} "
+                        f"{h.r_st + 1}-{h.r_en} ({strand}), {h.mlen}/{h.blen} "
+                        f"identities ({pct:.1f}%)")
+                print(head)
+                print(f"      in {os.path.basename(path)}" + (f": {desc}" if desc else ""))
+                for f in overlapping(feats, h.r_st, h.r_en):
+                    print(f"      lands in {describe(f)}")
+            for start, end in gaps:
+                shown = qseq[start:start + 60]
+                print(f"  UNEXPLAINED {start + 1}-{end} ({end - start:,} bp): {shown}"
+                      + ("..." if end - start > 60 else ""))
+            if not hits:
+                print("  nothing in the library matched any part of this sequence")
+
+
+if __name__ == "__main__":
+    main()

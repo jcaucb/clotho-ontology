@@ -1,0 +1,333 @@
+LOCUS       U00096                  2501 bp    DNA     linear   BCT 14-FEB-2025
+DEFINITION  Escherichia coli str. K-12 substr. MG1655, complete genome.
+ACCESSION   U00096 REGION: 19000..21500
+VERSION     U00096.3
+DBLINK      BioProject: PRJNA225
+            BioSample: SAMN02604091
+KEYWORDS    .
+SOURCE      Escherichia coli str. K-12 substr. MG1655
+  ORGANISM  Escherichia coli str. K-12 substr. MG1655
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 2501)
+  AUTHORS   Blattner,F.R., Plunkett,G. III, Bloch,C.A., Perna,N.T., Burland,V.,
+            Riley,M., Collado-Vides,J., Glasner,J.D., Rode,C.K., Mayhew,G.F.,
+            Gregor,J., Davis,N.W., Kirkpatrick,H.A., Goeden,M.A., Rose,D.J.,
+            Mau,B. and Shao,Y.
+  TITLE     The complete genome sequence of Escherichia coli K-12
+  JOURNAL   Science 277 (5331), 1453-1462 (1997)
+   PUBMED   9278503
+REFERENCE   2  (bases 1 to 2501)
+  AUTHORS   Hayashi,K., Morooka,N., Yamamoto,Y., Fujita,K., Isono,K., Choi,S.,
+            Ohtsubo,E., Baba,T., Wanner,B.L., Mori,H. and Horiuchi,T.
+  TITLE     Highly accurate genome sequences of Escherichia coli K-12 strains
+            MG1655 and W3110
+  JOURNAL   Mol. Syst. Biol. 2, 2006 (2006)
+   PUBMED   16738553
+REFERENCE   3  (bases 1 to 2501)
+  AUTHORS   Riley,M., Abe,T., Arnaud,M.B., Berlyn,M.K., Blattner,F.R.,
+            Chaudhuri,R.R., Glasner,J.D., Horiuchi,T., Keseler,I.M., Kosuge,T.,
+            Mori,H., Perna,N.T., Plunkett,G. III, Rudd,K.E., Serres,M.H.,
+            Thomas,G.H., Thomson,N.R., Wishart,D. and Wanner,B.L.
+  TITLE     Escherichia coli K-12: a cooperatively developed annotation
+            snapshot--2005
+  JOURNAL   Nucleic Acids Res. 34 (1), 1-9 (2006)
+   PUBMED   16397293
+REFERENCE   4  (bases 1 to 2501)
+  AUTHORS   Arnaud,M., Berlyn,M.K.B., Blattner,F.R., Galperin,M.Y.,
+            Glasner,J.D., Horiuchi,T., Kosuge,T., Mori,H., Perna,N.T.,
+            Plunkett,G. III, Riley,M., Rudd,K.E., Serres,M.H., Thomas,G.H. and
+            Wanner,B.L.
+  TITLE     Workshop on Annotation of Escherichia coli K-12
+  JOURNAL   Unpublished
+  REMARK    Woods Hole, Mass., on 14-18 November 2003 (sequence corrections)
+REFERENCE   5  (bases 1 to 2501)
+  AUTHORS   Glasner,J.D., Perna,N.T., Plunkett,G. III, Anderson,B.D.,
+            Bockhorst,J., Hu,J.C., Riley,M., Rudd,K.E. and Serres,M.H.
+  TITLE     ASAP: Escherichia coli K-12 strain MG1655 version m56
+  JOURNAL   Unpublished
+  REMARK    ASAP download 10 June 2004 (annotation updates)
+REFERENCE   6  (bases 1 to 2501)
+  AUTHORS   Hayashi,K., Morooka,N., Mori,H. and Horiuchi,T.
+  TITLE     A more accurate sequence comparison between genomes of Escherichia
+            coli K12 W3110 and MG1655 strains
+  JOURNAL   Unpublished
+  REMARK    GenBank accessions AG613214 to AG613378 (sequence corrections)
+REFERENCE   7  (bases 1 to 2501)
+  AUTHORS   Perna,N.T.
+  TITLE     Escherichia coli K-12 MG1655 yqiK-rfaE intergenic region, genomic
+            sequence correction
+  JOURNAL   Unpublished
+  REMARK    GenBank accession AY605712 (sequence corrections)
+REFERENCE   8  (bases 1 to 2501)
+  AUTHORS   Rudd,K.E.
+  TITLE     A manual approach to accurate translation start site annotation: an
+            E. coli K-12 case study
+  JOURNAL   Unpublished
+REFERENCE   9  (bases 1 to 2501)
+  AUTHORS   Blattner,F.R. and Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-JAN-1997) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+REFERENCE   10 (bases 1 to 2501)
+  AUTHORS   Blattner,F.R. and Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-SEP-1997) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+REFERENCE   11 (bases 1 to 2501)
+  AUTHORS   Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-OCT-1998) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+REFERENCE   12 (bases 1 to 2501)
+  AUTHORS   Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-JUN-2004) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+  REMARK    Sequence update by submitter
+REFERENCE   13 (bases 1 to 2501)
+  AUTHORS   Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-FEB-2006) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+  REMARK    Protein updates by submitter
+REFERENCE   14 (bases 1 to 2501)
+  AUTHORS   Rudd,K.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-APR-2007) Department of Biochemistry and Molecular
+            Biology, University of Miami Miller School of Medicine, 118 Gautier
+            Bldg., Miami, FL 33136, USA
+  REMARK    Annotation update from ecogene.org as a multi-database
+            collaboration
+REFERENCE   15 (bases 1 to 2501)
+  AUTHORS   Rudd,K.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-FEB-2013) Department of Biochemistry and Molecular
+            Biology, University of Miami Miller School of Medicine, 118 Gautier
+            Bldg., Miami, FL 33136, USA
+  REMARK    Sequence update by submitter
+REFERENCE   16 (bases 1 to 2501)
+  AUTHORS   Blattner,F.R. and Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-SEP-2013) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+  REMARK    Sequence update by submitter
+REFERENCE   17 (bases 1 to 2501)
+  AUTHORS   Blattner,F.R. and Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-NOV-2013) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+  REMARK    Protein update by submitter
+REFERENCE   18 (bases 1 to 2501)
+  AUTHORS   Blattner,F.R. and Plunkett,G. III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-JUL-2014) Laboratory of Genetics, University of
+            Wisconsin, 425G Henry Mall, Madison, WI 53706-1580, USA
+  REMARK    Protein update by submitter
+REFERENCE   19 (bases 1 to 2501)
+  AUTHORS   Auchincloss,A.H., Kothari,A., Karp,P.D., Moore,L.R. and Plunkett,G.
+            III.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-NOV-2024) EcoCyc Project, SRI International, Menlo
+            Park, CA 94025, USA
+  REMARK    Protein update by submitter
+COMMENT     On Sep 26, 2013 this sequence version replaced U00096.2.
+            Protein update by submitter; annotation updates are derived from
+            EcoCyc https://ecocyc.org/.  Suggestions for updates can be sent to
+            biocyc-support@ai.sri.com. This update was generated from a
+            collaboration  that includes EcoCyc, the University of Wisconsin,
+            UniProtKB/Swiss-Prot, and the National Center for Biotechnology
+            Information (NCBI).
+FEATURES             Location/Qualifiers
+     source          1..2501
+                     /organism="Escherichia coli str. K-12 substr. MG1655"
+                     /mol_type="genomic DNA"
+                     /strain="K-12"
+                     /sub_strain="MG1655"
+                     /db_xref="taxon:511145"
+     gene            <1..621
+                     /gene="nhaR"
+                     /locus_tag="b0020"
+                     /gene_synonym="antO"
+                     /gene_synonym="ECK0021"
+                     /gene_synonym="yaaB"
+                     /db_xref="ASAP:ABE-0000072"
+                     /db_xref="ECOCYC:EG11078"
+     CDS             <1..621
+                     /gene="nhaR"
+                     /locus_tag="b0020"
+                     /gene_synonym="antO"
+                     /gene_synonym="ECK0021"
+                     /gene_synonym="yaaB"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="DNA-binding transcriptional activator NhaR"
+                     /protein_id="AAC73131.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P0A9G2"
+                     /db_xref="ASAP:ABE-0000072"
+                     /db_xref="ECOCYC:EG11078"
+                     /translation="MSMSHINYNHLYYFWHVYKEGSVVGAAEALYLTPQTITGQIRAL
+                     EERLQGKLFKRKGRGLEPSELGELVYRYADKMFTLSQEMLDIVNYRKESNLLFDVGVA
+                     DALSKRLVSSVLNAAVVEGEPIHLRCFESTHEMLLEQLSQHKLDMIISDCPIDSTQQE
+                     GLFSVRIGECGVSFWCTNPPPEKPFPACLEERRLLIPGRRSMLGRKLLNWFNSQGLNV
+                     EILGEFDDAALMKAFGAMHNAIFVAPTLYAYDFYADKTVVEIGRVENVMEEYHAIFAE
+                     RMIQHPAVQRICNTDYSALFSPAVR"
+     mobile_element  complement(797..1564)
+                     /mobile_element_type="insertion sequence:IS1A"
+     gene            complement(812..1315)
+                     /gene="insB1"
+                     /locus_tag="b0021"
+                     /gene_synonym="ECK0022"
+                     /db_xref="ASAP:ABE-0000075"
+                     /db_xref="ECOCYC:G6085"
+     CDS             complement(812..1315)
+                     /gene="insB1"
+                     /locus_tag="b0021"
+                     /gene_synonym="ECK0022"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="IS1 family protein InsB"
+                     /protein_id="AAC73132.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P0CF25"
+                     /db_xref="ASAP:ABE-0000075"
+                     /db_xref="ECOCYC:G6085"
+                     /translation="MPGNSPHYGRWPQHDFTSLKKLRPQSVTSRIQPGSDVIVCAEMD
+                     EQWGYVGAKSRQRWLFYAYDSLRKTVVAHVFGERTMATLGRLMSLLSPFDVVIWMTDG
+                     WPLYESRLKGKLHVISKRYTQRIERHNLNLRQHLARLGRKSLSFSKSVELHDKVIGHY
+                     LNIKHYQ"
+     gene            complement(1234..1509)
+                     /gene="insA1"
+                     /locus_tag="b0022"
+                     /gene_synonym="ECK0023"
+                     /db_xref="ASAP:ABE-0000078"
+                     /db_xref="ECOCYC:G6086"
+     CDS             complement(1234..1509)
+                     /gene="insA1"
+                     /locus_tag="b0022"
+                     /gene_synonym="ECK0023"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="IS1 family protein InsA"
+                     /protein_id="AAC73133.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P0CF07"
+                     /db_xref="ASAP:ABE-0000078"
+                     /db_xref="ECOCYC:G6086"
+                     /translation="MASVSISCPSCSATDGVVRNGKSTAGHQRYLCSHCRKTWQLQFT
+                     YTASQPGTHQKIIDMAMNGVGCRATARIMGVGLNTILRHLKNSGRSR"
+     gene            complement(1816..2079)
+                     /gene="rpsT"
+                     /locus_tag="b0023"
+                     /gene_synonym="ECK0024"
+                     /gene_synonym="sup(s20)"
+                     /gene_synonym="supS"
+                     /gene_synonym="supS20"
+                     /db_xref="ASAP:ABE-0000082"
+                     /db_xref="ECOCYC:EG10919"
+     CDS             complement(1816..2079)
+                     /gene="rpsT"
+                     /locus_tag="b0023"
+                     /gene_synonym="ECK0024"
+                     /gene_synonym="sup(s20)"
+                     /gene_synonym="supS"
+                     /gene_synonym="supS20"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="30S ribosomal subunit protein S20"
+                     /protein_id="AAC73134.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P0A7U7"
+                     /db_xref="ASAP:ABE-0000082"
+                     /db_xref="ECOCYC:EG10919"
+                     /translation="MANIKSAKKRAIQSEKARKHNASRRSMMRTFIKKVYAAIEAGDK
+                     AAAQKAFNEMQPIVDRQAAKGLIHKNKAARHKANLTAQINKLA"
+     gene            2182..2400
+                     /gene="yaaY"
+                     /locus_tag="b0024"
+                     /gene_synonym="ECK0025"
+                     /db_xref="ASAP:ABE-0000089"
+                     /db_xref="ECOCYC:G6087"
+     CDS             2182..2400
+                     /gene="yaaY"
+                     /locus_tag="b0024"
+                     /gene_synonym="ECK0025"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="DUF2575 domain-containing protein YaaY"
+                     /protein_id="AAC73135.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P75620"
+                     /db_xref="ASAP:ABE-0000089"
+                     /db_xref="ECOCYC:G6087"
+                     /translation="MCRHSLRSDGAGFYQLAGCEYSFSAIKIAAGGQFLPVICAMAMK
+                     SHFFLISVLNRRLTLTAVQGILGRFSLF"
+     gene            2408..>2501
+                     /gene="ribF"
+                     /locus_tag="b0025"
+                     /gene_synonym="ECK0026"
+                     /gene_synonym="yaaC"
+                     /db_xref="ASAP:ABE-0000091"
+                     /db_xref="ECOCYC:EG11079"
+     CDS             2408..>2501
+                     /gene="ribF"
+                     /locus_tag="b0025"
+                     /gene_synonym="ECK0026"
+                     /gene_synonym="yaaC"
+                     /EC_number="2.7.1.26"
+                     /EC_number="2.7.7.2"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="bifunctional riboflavin kinase/FMN
+                     adenylyltransferase"
+                     /protein_id="AAC73136.1"
+                     /db_xref="UniProtKB/Swiss-Prot:P0AG40"
+                     /db_xref="ASAP:ABE-0000091"
+                     /db_xref="ECOCYC:EG11079"
+                     /translation="MKLIRGIHNLSQAPQEGCVLTIGNFDGVHRGHRALLQGLQEEGR
+                     KRNLPVMVMLFEPQPLELFATDKAPARLTRLREKLRYLAECGVDYVLCVRFDRRFAAL
+                     TAQNFISDLLVKHLRVKFLAVGDDFRFGAGREGDFLLLQKAGMEYGFDITSTQTFCEG
+                     GVRISSTAVRQALADDNLALAESLLGHPFAISGRVVHGDELGRTIGFPTANVPLRRQV
+                     SPVKGVYAVEVLGLGEKPLPGVANIGTRPTVAGIRQQLEVHLLDVAMDLYGRHIQVVL
+                     RKKIRNEQRFASLDELKAQIARDELTAREFFGLTKPA"
+ORIGIN      
+        1 ttgtttgacg ttggcgtggc tgatgcactt tccaaacgcc tggtcagtag cgtacttaac
+       61 gccgcagtgg tagaaggcga gcccattcat cttcgctgct tcgaatccac ccacgaaatg
+      121 ctgctggagc aattaagtca gcataaactg gatatgatca tttctgactg tccgatagac
+      181 tctacgcagc aggaaggcct gttctccgtg agaattggcg aatgtggcgt gagtttctgg
+      241 tgtacaaatc caccaccaga aaaaccgttc ccggcttgtc tggaagaacg gcgacttttg
+      301 attcctgggc gacgttcaat gttagggcgc aaattgctta actggtttaa ctcccaggga
+      361 ttaaacgtag aaatcctcgg cgagtttgat gatgccgctt tgatgaaagc ttttggtgcg
+      421 atgcacaatg caatcttcgt tgccccaacg ctttatgcat atgactttta tgccgataaa
+      481 actgtcgtag aaattggtcg cgtcgagaat gtgatggaag agtaccatgc tatttttgct
+      541 gagcggatga ttcagcaccc ggcggtacag cgaatctgca atacggatta ttctgcgctt
+      601 tttagtccag cggtgcgtta atcggcagct cccccaaagt taaggtgggg gagatagatt
+      661 agttgtacat taccacgatt ttgactcggc tcattatttg cccgcttgag acattgtttc
+      721 catatgtacg cgggcgaata aatagaggaa tctgattact tccttcatgg ggatgctgaa
+      781 aagagtagta attgctggta atgactccaa cttattgata gtgttttatg ttcagataat
+      841 gcccgatgac tttgtcatgc agctccaccg attttgagaa cgacagcgac ttccgtccca
+      901 gccgtgccag gtgctgcctc agattcaggt tatgccgctc aattcgctgc gtatatcgct
+      961 tgctgattac gtgcagcttt cccttcaggc gggattcata cagcggccag ccatccgtca
+     1021 tccatatcac cacgtcaaag ggtgacagca ggctcataag acgccccagc gtcgccatag
+     1081 tgcgttcacc gaatacgtgc gcaacaaccg tcttccggag actgtcatac gcgtaaaaca
+     1141 gccagcgctg gcgcgattta gccccgacat agccccactg ttcgtccatt tccgcgcaga
+     1201 cgatgacgtc actgcccggc tgtatgcgcg aggttaccga ctgcggcctg agttttttaa
+     1261 gtgacgtaaa atcgtgttga ggccaacgcc cataatgcgg gctgttgccc ggcatccaac
+     1321 gccattcatg gccatatcaa tgattttctg gtgcgtaccg ggttgagaag cggtgtaagt
+     1381 gaactgcagt tgccatgttt tacggcagtg agagcagaga tagcgctgat gtccggcggt
+     1441 gcttttgccg ttacgcacca ccccgtcagt agctgaacag gagggacagc tgatagaaac
+     1501 agaagccact ggagcacctc aaaaacacca tcatacacta aatcagtaag ttggcagcat
+     1561 cacctacctc aatgtgtatc acaatatcca tattctttgt gggggagtct ggagattgag
+     1621 tagatattct tgttcagaat gtatcagccg atggttctac gattcttaag ccacgaagag
+     1681 ttcagatagt acaacggcat gtctcttttg actatctggc aaccggcagt gtgttctctc
+     1741 acgcatcaca aaagcagcag gcataaaaaa acccgcttgc gcgggctttt tcacaaagct
+     1801 tcagcaaatt ggcgattaag ccagtttgtt gatctgtgca gtcaggttag ccttatgacg
+     1861 tgcagctttg tttttgtgga tcagaccttt agcagcctga cggtccacga tcggttgcat
+     1921 ttcgttaaat gctttctgtg cagcagcttt gtcgccagct tcgatagctg cgtatacttt
+     1981 cttgatgaaa gtacgcatca tagagcgacg gcttgcgttg tgcttacgag ccttttcaga
+     2041 ctgaatggcg cgcttcttag ctgatttgat attagccaag gtccaactcc caaatgtgtt
+     2101 ctatatggac aattcaaagg ccgaggaata tgccctttta gccttctttt gtcaatggat
+     2161 ttgtgcaaat aagcgccgtt aatgtgccgg cactcgttac gtagtgatgg cgcaggattc
+     2221 taccagcttg cggggtgtga atacagcttt tccgcgataa aaattgcagc aggcggtcag
+     2281 tttcttcccg tgatttgcgc catggcaatg aaaagccact tctttctgat ttcggtactc
+     2341 aatcgccggt taaccttgac cgctgtacaa ggtatactcg gacgattttc actgttttga
+     2401 gccagacatg aagctgatac gcggcataca taatctcagc caggccccgc aagaagggtg
+     2461 tgtgctgact attggtaatt tcgacggcgt gcatcgcggt c
+//
+

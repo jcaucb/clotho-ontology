@@ -1,0 +1,57 @@
+{
+  "id": "dna.search",
+  "type": "function",
+  "name": "Where every part of a DNA sequence comes from",
+  "description": "search a DNA sequence against a library of sequence files (FASTA, GenBank, ApE maps, plain .seq) given as files or directories, on both strands, and report the query as a run of segments along its length: which reference sequence each came from, where, on which strand, at what identity, and which annotated features it lands in; any stretch matching nothing is printed as UNEXPLAINED with its coordinates and first bases, so an unknown insert, a contaminating vector or a transposon in a read is identified rather than written off",
+  "phrases": [
+    "what is this unmatched block in my sequencing read",
+    "identify an unknown piece of DNA against my plasmid maps and genomes",
+    "where does each part of this read come from",
+    "is there a transposon or IS element in this clone",
+    "search a sequence against every map in a folder, both strands"
+  ],
+  "noun": "dna",
+  "verb": "search",
+  "entry": "python3 bin/dna_search.py",
+  "requires": [
+    {
+      "path": "<reference>",
+      "note": "the sequence files to search: without a library naming the thing, it can only say the block is unexplained"
+    }
+  ],
+  "returns": "a library line (files that held sequence, of how many read; sequences; total bases; the preset), then per query sequence its length, how many segments matched and how many bases are unexplained; per segment the query range, the reference sequence, its range, strand and identities, the file it is in, and each annotated feature the segment lands in; per unmatched stretch an UNEXPLAINED line with its range and first 60 bases",
+  "examples": [
+    {
+      "input": [
+        "examples/junction-read.fasta",
+        "examples/ecoli-is1-region.gb",
+        "examples/puc19.gb"
+      ],
+      "output": "library: 2 of 2 file(s) held sequence, 2 sequence(s), 5,187 bp; preset map-ont\nsynthetic_junction_read: 963 bp, 2 segment(s) matched, 0 bp unexplained\n  1-195 (195 bp) -> L09137.2 227-421 (+), 195/195 identities (100.0%)\n      in puc19.gb: Cloning vector pUC19c, complete sequence\n  196-963 (768 bp) -> U00096.3 797-1564 (-), 768/768 identities (100.0%)\n      in ecoli-is1-region.gb: Escherichia coli str. K-12 substr. MG1655, complete genome\n      lands in mobile_element insertion sequence:IS1A 797..1564 (-)\n      lands in gene insB1 812..1315 (-)\n      lands in CDS insB1 812..1315 (-)\n      lands in gene insA1 1234..1509 (-)\n      lands in CDS insA1 1234..1509 (-)\n"
+    }
+  ],
+  "notes": "Reading NO reference sequence REFUSES with exit 1 and searches nothing, because a library that could not be read must never render the same as a query that matches nothing: that confusion is the whole reason this exists (a 650 bp block was reported as matching nothing after a search limited to one folder of maps; it was a complete IS1). A reference path that does not exist refuses too. A directory is walked to its leaves; files holding no sequence are counted but skipped, and the library line says how many of how many held any, so a mistyped folder is visible. Format is taken from the first line, not the extension, because ApE saves GenBank under .seq and .txt; an ApE LOCUS line (no topology where Biopython looks) is rebuilt before parsing, and Biopython's parser warnings about the lab's unescaped quotes are silenced, or they bury the answer. Default preset map-ont finds short junction segments; asm10 and asm20 silently miss a 195 bp one, so change --preset only deliberately. A segment shorter than --min-segment (30) is ignored and a gap under --min-unexplained (20) is not reported, so a query is not reduced to noise. One query region legitimately matches many files at once when it is a shared backbone or a common primer-binding site: every copy is listed, which is the answer to 'which of my plasmids carry this'. Coordinates are 1-based inclusive and are the reference's own; features come only from GenBank-style references, so a FASTA hit names no feature. Identity is minimap2's matching bases over alignment length, not a BLAST E-value: this ranks nothing and tests no significance, it reports what aligned. 1,212 sequences and 5.8 Mb (a whole experiment tree) search in about 5 s.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "mappy==2.31",
+        "numpy==2.4.6"
+      ]
+    },
+    "entry": "python3 bin/dna_search.py"
+  },
+  "upstream": {
+    "project": "https://github.com/lh3/minimap2",
+    "package": "mappy==2.31",
+    "licence": "MIT"
+  },
+  "also_uses": {
+    "project": "https://github.com/biopython/biopython",
+    "package": "biopython==1.88",
+    "licence": "Biopython License Agreement / BSD-3-Clause (dual)"
+  },
+  "created": "2026-12-06"
+}

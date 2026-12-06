@@ -1,0 +1,20 @@
+The three worked-example files of dna.search hold only public sequence, taken from GenBank on
+2026-12-06. No laboratory data of any installation is published here.
+
+examples/ecoli-is1-region.gb
+    GenBank U00096.3 REGION 19000..21500 — Escherichia coli str. K-12 substr. MG1655, complete
+    genome (Blattner FR et al., Science 277:1453-1462, 1997; PMID 9278503), fetched unchanged
+    from NCBI efetch. It carries the complete IS1A element (mobile_element 797..1564 of the
+    region) with its insB1 and insA1 transposase genes.
+
+examples/puc19.gb
+    GenBank L09137.2 — cloning vector pUC19c, complete sequence, fetched unchanged.
+
+examples/junction-read.fasta
+    SYNTHETIC. Built here from the two records above: bases 227..421 of pUC19 (195 bp) followed
+    by the complete IS1A element in its own orientation (768 bp). It stands for the shape of a
+    real event — a read that follows its map to a point and then runs into a transposon — and
+    is not a read from any instrument.
+
+Sequence records in GenBank are not copyrighted by NCBI; the underlying sequences above were
+published by their authors in the cited work and are freely redistributable.
