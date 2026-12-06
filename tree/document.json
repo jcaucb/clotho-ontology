@@ -18,6 +18,29 @@
    "phrases": []
   },
   {
+   "id": "paper",
+   "name": "Paper",
+   "parents": [
+    "document"
+   ],
+   "definition": "A published work as a record of itself: who wrote it, its title, where and when it appeared, and its identifiers.",
+   "question": null,
+   "includes": "journal articles, preprints, books and chapters held as records (CSL-JSON or a lab's own paper.json), and reference lists made from them",
+   "excludes": "the PDF of a paper as a document to read (see pdf-table for its tables), and the findings extracted from one",
+   "synonyms": [
+    "reference",
+    "citation",
+    "publication",
+    "article",
+    "bibliography"
+   ],
+   "phrases": [
+    "make a bibliography",
+    "cite these papers",
+    "format a reference list"
+   ]
+  },
+  {
    "id": "pdf-table",
    "name": "Table in a PDF",
    "parents": [

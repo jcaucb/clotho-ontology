@@ -1,0 +1,58 @@
+{
+  "id": "paper.bibliography",
+  "type": "function",
+  "name": "Bibliography in a named journal style",
+  "description": "format stored paper records as a reference list in a named journal style (Nature, ACS, APA, Cell, Science and the rest of the CSL style repository) with no network: reads CSL-JSON, or the plainer shape a lab's own paper records have (key, title, authors as written names, year, venue, doi, pmid), orders by year, author or key, and says on stderr how many records were missing a volume, pages, an author or a year, so an incomplete reference list cannot read as a finished one",
+  "phrases": [
+    "make a bibliography in Nature style",
+    "format these papers as an ACS reference list",
+    "turn my paper records into a reference list for the grant",
+    "cite these papers in APA",
+    "bibliography from a folder of paper.json files"
+  ],
+  "noun": "paper",
+  "verb": "cite",
+  "entry": "python3 bin/cite_bib.py",
+  "requires": [
+    {
+      "path": "<records>",
+      "note": "a CSL-JSON file, a record file, or a directory of per-paper JSON records"
+    }
+  ],
+  "returns": "a count line (references, style, sort order) then one formatted reference per line, numbered with --numbered; on stderr a note per field that some records lacked (volume or pages, an author, a year) naming the first few keys",
+  "examples": [
+    {
+      "input": [
+        "examples/papers-cited.json",
+        "--style",
+        "nature",
+        "--numbered"
+      ],
+      "output": "3 reference(s), style nature, sorted by year\n1. Blattner, F. R. et al. The complete genome sequence of Escherichia coli K-12. Science 277, 1453–1462 (1997).\n2. Ahn, V. E. et al. A hydrocarbon ruler measures palmitate in the enzymatic acylation of endotoxin. The EMBO Journal 23, 2931–2941 (2004).\n3. Li, H. Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics 34, 3094–3100 (2018).\n"
+    }
+  ],
+  "notes": "No network: the styles come from the installed CSL repository, so a style name that is not installed REFUSES and says so rather than reaching for it. A record with no title refuses naming its file and key, and a directory holding no citable record refuses saying how many JSON files it read — an empty bibliography is never printed as if it were an answer. Author names are parsed from written strings: 'Victoria E. Ahn' and 'Ahn, Victoria E.' both work, a trailing Jr/Sr/II/III stays with the family name, and {family, given} or {literal} are taken as given; a name in one unsplit field (a consortium) should be given as {\"literal\": ...} or it will be split at the last space. Styles differ in what they need: a record with no volume or pages renders in Nature style as title, journal and DOI, which looks like a different kind of entry and is in fact an incomplete record — hence the stderr note, which on a real 127-paper corpus reported 110 records without volume or pages. Fields are taken verbatim: a name typed in capitals stays in capitals, and nothing here verifies a DOI, deduplicates, or checks that a record describes a real paper. Styles that emit their own number label have it stripped, so --numbered is the only numbering. --format html gives the style's markup instead of plain text. Roughly 2,000 styles are installed; ask for one by its CSL id (american-chemical-society, not 'ACS'), or give the path of a .csl file.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "citeproc-py==0.13.0",
+        "citeproc-py-styles==0.2.0",
+        "lxml==6.2.1"
+      ]
+    },
+    "entry": "python3 bin/cite_bib.py"
+  },
+  "upstream": {
+    "project": "https://github.com/citeproc-py/citeproc-py",
+    "package": "citeproc-py==0.13.0",
+    "licence": "BSD-2-Clause-Views"
+  },
+  "also_uses": {
+    "project": "https://github.com/inveniosoftware/citeproc-py-styles",
+    "package": "citeproc-py-styles==0.2.0",
+    "licence": "MIT (the package); the CSL style files it installs are the CSL project's, CC-BY-SA 3.0, installed by the runner and not redistributed here"
+  },
+  "created": "2026-12-06"
+}

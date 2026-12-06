@@ -1,0 +1,44 @@
+[
+  {
+    "key": "blattner-1997-complete",
+    "title": "The complete genome sequence of Escherichia coli K-12",
+    "authors": ["Frederick R. Blattner", "Guy Plunkett III", "Craig A. Bloch", "Nicole T. Perna",
+                "Valerie Burland", "Monica Riley", "Julio Collado-Vides", "Jeremy D. Glasner",
+                "Christopher K. Rode", "George F. Mayhew", "Jason Gregor", "Nelson W. Davis",
+                "Heather A. Kirkpatrick", "Michael A. Goeden", "Debra J. Rose", "Bob Mau",
+                "Ying Shao"],
+    "year": 1997,
+    "venue": "Science",
+    "volume": "277",
+    "issue": "5331",
+    "pages": "1453-1462",
+    "doi": "10.1126/science.277.5331.1453",
+    "pmid": "9278503"
+  },
+  {
+    "key": "ahn-2004-hydrocarbon",
+    "title": "A hydrocarbon ruler measures palmitate in the enzymatic acylation of endotoxin",
+    "authors": ["Victoria E. Ahn", "Eileen I. Lo", "Christian K. Engel", "Lu Chen",
+                "Peter M. Hwang", "Lewis E. Kay", "Russell E. Bishop", "Gilbert G. Prive"],
+    "year": 2004,
+    "venue": "The EMBO Journal",
+    "volume": "23",
+    "issue": "15",
+    "pages": "2931-2941",
+    "doi": "10.1038/sj.emboj.7600320",
+    "pmid": "15272304",
+    "pmcid": "PMC514935"
+  },
+  {
+    "key": "li-2018-minimap2",
+    "title": "Minimap2: pairwise alignment for nucleotide sequences",
+    "authors": ["Heng Li"],
+    "year": 2018,
+    "venue": "Bioinformatics",
+    "volume": "34",
+    "issue": "18",
+    "pages": "3094-3100",
+    "doi": "10.1093/bioinformatics/bty191",
+    "pmid": "29750242"
+  }
+]
