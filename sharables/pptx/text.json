@@ -1,0 +1,46 @@
+{
+  "id": "pptx.text",
+  "type": "function",
+  "name": "PowerPoint deck read as text and tables",
+  "description": "read a PowerPoint .pptx deck (a labsheet issued as slides, a data deck, a lecture, a figure deck) and print every slide as Markdown: its title, its text in reading order down the slide and then across, every table as a Markdown table and optionally as CSV, a line naming each picture or chart, and the speaker notes, which on a narrated deck are where the teaching actually is",
+  "phrases": [
+    "read this PowerPoint deck as text",
+    "what do the slides of this labsheet say",
+    "pull the speaker notes out of a deck",
+    "get the table off slide 3",
+    "what is in this pptx"
+  ],
+  "noun": "slide-deck",
+  "verb": "read",
+  "entry": "python3 bin/pptx_text.py",
+  "returns": "Markdown on stdout: a heading with the file name and slide count, then per slide a '## Slide N — title' heading, its layout, its text (list levels indented), each table, a bracketed line per picture or chart, and its speaker notes; with --csv, one slide<N>-table<M>.csv per table, their paths on stderr",
+  "examples": [
+    {
+      "input": [
+        "examples/promoter-checkpoint.pptx"
+      ],
+      "output": "# promoter-checkpoint.pptx — 3 slide(s)\n\n## Slide 1 — Promoter checkpoint\n*layout: Title Slide*\nNarration in the notes; watch in Presenter View\n\n**Notes:** This deck is the worked example of pptx.text. It is synthetic: no student work, no laboratory data. Its shape copies a real issued labsheet - a narrated title slide, a diagram whose labels are scattered text boxes, and a table of what to measure.\n\n## Slide 2\n*layout: Blank*\nTranscription in E. coli\nPromoter\nCDS\nTerminator\n-35 -10\nRBS\nmRNA\n\n**Notes:** The seven labels above are added to the file in this order: mRNA, -35/-10, Terminator, the heading, CDS, RBS, Promoter. Read in file order they are nonsense. Read down the slide and then across - which is what --order position does, and the default - they come out as the heading, then Promoter, CDS, Terminator, then -35/-10, RBS, then mRNA.\n\n## Slide 3\n*layout: Blank*\nWhat to record for each clone\n| Clone | OD600 | RFU/OD |\n|---|---|---|\n| pP6-470B | 0.84 | 1.04 |\n| pP6-470C | 0.79 | 1.58 |\n| pJ01 control | 0.81 | 1.00 |\n\n**Notes:** Read every well twice and average. The control is what the other numbers are relative to.\n"
+    }
+  ],
+  "notes": "Text comes out in READING ORDER (down the slide, then across), not the order the shapes sit in the file, because a slide built as a diagram stores its labels in whatever order they were drawn: on the worked example the file order is 'mRNA, -35/-10, Terminator, the heading, CDS, RBS, Promoter', which reads as nonsense. --order xml gives the file's own order back. A shape with no position (rare, and some placeholders) sorts last rather than being dropped. Groups are descended into. Speaker notes are printed by default and --no-notes leaves them out; on a narrated teaching deck the slides are captions and the notes are the content, so leaving them out quietly loses most of the words. A picture or chart prints a bracketed line so a figure slide never reads as empty: a picture is named by its alt text where it has one, and auto-generated names ('Google Shape;237;p39', 'Picture 3') are suppressed rather than printed as if they meant something. A slide with neither title nor text says '(no text on this slide)', which is an answer and distinct from a file that would not open. The old binary .ppt format is NOT .pptx and refuses with exit 1 saying so, as does a .docx and a missing file. WordArt, SmartArt text, animations, slide masters, hidden slides' flags and embedded media are not read; a chart's underlying numbers are not extracted, only its title. Markdown table cells have | escaped; merged table cells repeat their text, as python-pptx returns them.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "python-pptx==1.0.2",
+        "lxml==6.2.1",
+        "pillow==13.0.0",
+        "typing_extensions==4.16.0",
+        "xlsxwriter==3.3.5"
+      ]
+    },
+    "entry": "python3 bin/pptx_text.py"
+  },
+  "upstream": {
+    "project": "https://github.com/scanny/python-pptx",
+    "package": "python-pptx==1.0.2",
+    "licence": "MIT"
+  },
+  "created": "2026-12-06"
+}

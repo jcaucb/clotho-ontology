@@ -1,85 +1,109 @@
 {
-  "subtree": "document",
-  "nodes": [
-    {
-      "id": "document",
-      "name": "Document",
-      "parents": [
-        "thing"
-      ],
-      "definition": "Text meant to be read: letters, pages, slides.",
-      "question": "What kind of document?",
-      "includes": null,
-      "excludes": null,
-      "synonyms": [
-        "text",
-        "file"
-      ],
-      "phrases": []
-    },
-    {
-      "id": "pdf-table",
-      "name": "Table in a PDF",
-      "parents": [
-        "document"
-      ],
-      "definition": "A grid of rows and columns printed inside a PDF, such as a paper's supplementary data or an instrument's report.",
-      "question": null,
-      "includes": "ruled tables in PDFs with a text layer",
-      "excludes": "spreadsheets (already tabular) and scanned page images",
-      "synonyms": [
-        "PDF table",
-        "table in a PDF",
-        "supplementary table"
-      ],
-      "phrases": [
-        "get the table out of this PDF",
-        "PDF table to CSV"
-      ]
-    },
-    {
-      "id": "word-document",
-      "name": "Word document",
-      "parents": [
-        "document"
-      ],
-      "definition": "A file written in Microsoft Word or saved in its .docx format: headings, paragraphs, lists and tables.",
-      "question": null,
-      "includes": ".docx files such as labsheets, protocols, design notes, reports and assignment handouts",
-      "excludes": "PDFs (see pdf-table), spreadsheets, and Google Docs not yet saved as .docx",
-      "synonyms": [
-        "docx",
-        "Word file",
-        "Word doc",
-        ".docx"
-      ],
-      "phrases": [
-        "read this Word document",
-        "docx to text"
-      ]
-    },
-    {
-      "id": "spreadsheet",
-      "name": "Spreadsheet workbook",
-      "parents": [
-        "document"
-      ],
-      "definition": "A file of sheets of cells, as Excel or LibreOffice saves it: .xlsx, .xlsm or the older .xls.",
-      "question": null,
-      "includes": "Excel workbooks and their sheets: returned labsheets, order sheets, counts, plate-reader exports saved as .xls",
-      "excludes": "a Google Sheet (a pointer file, not a workbook), a CSV or TSV text file, and a table printed inside a PDF (see pdf-table)",
-      "synonyms": [
-        "Excel",
-        "xlsx",
-        "xls",
-        "workbook",
-        "worksheet",
-        "spreadsheet"
-      ],
-      "phrases": [
-        "read this Excel workbook",
-        "convert the xlsx to CSV"
-      ]
-    }
-  ]
+ "subtree": "document",
+ "nodes": [
+  {
+   "id": "document",
+   "name": "Document",
+   "parents": [
+    "thing"
+   ],
+   "definition": "Text meant to be read: letters, pages, slides.",
+   "question": "What kind of document?",
+   "includes": null,
+   "excludes": null,
+   "synonyms": [
+    "text",
+    "file"
+   ],
+   "phrases": []
+  },
+  {
+   "id": "pdf-table",
+   "name": "Table in a PDF",
+   "parents": [
+    "document"
+   ],
+   "definition": "A grid of rows and columns printed inside a PDF, such as a paper's supplementary data or an instrument's report.",
+   "question": null,
+   "includes": "ruled tables in PDFs with a text layer",
+   "excludes": "spreadsheets (already tabular) and scanned page images",
+   "synonyms": [
+    "PDF table",
+    "table in a PDF",
+    "supplementary table"
+   ],
+   "phrases": [
+    "get the table out of this PDF",
+    "PDF table to CSV"
+   ]
+  },
+  {
+   "id": "slide-deck",
+   "name": "Slide deck",
+   "parents": [
+    "document"
+   ],
+   "definition": "A presentation as slides, in PowerPoint's .pptx format: titles, slide text, tables, figures and the speaker notes behind them.",
+   "question": null,
+   "includes": "lecture decks, labsheets issued as slides, data and figure decks",
+   "excludes": "Word documents (see word-document), PDFs exported from a deck (see pdf-table), and Google Slides not yet saved as .pptx",
+   "synonyms": [
+    "pptx",
+    "PowerPoint",
+    "presentation",
+    "slides",
+    ".pptx",
+    "deck"
+   ],
+   "phrases": [
+    "read this PowerPoint deck",
+    "what do these slides say",
+    "pull the speaker notes out"
+   ]
+  },
+  {
+   "id": "spreadsheet",
+   "name": "Spreadsheet workbook",
+   "parents": [
+    "document"
+   ],
+   "definition": "A file of sheets of cells, as Excel or LibreOffice saves it: .xlsx, .xlsm or the older .xls.",
+   "question": null,
+   "includes": "Excel workbooks and their sheets: returned labsheets, order sheets, counts, plate-reader exports saved as .xls",
+   "excludes": "a Google Sheet (a pointer file, not a workbook), a CSV or TSV text file, and a table printed inside a PDF (see pdf-table)",
+   "synonyms": [
+    "Excel",
+    "xlsx",
+    "xls",
+    "workbook",
+    "worksheet",
+    "spreadsheet"
+   ],
+   "phrases": [
+    "read this Excel workbook",
+    "convert the xlsx to CSV"
+   ]
+  },
+  {
+   "id": "word-document",
+   "name": "Word document",
+   "parents": [
+    "document"
+   ],
+   "definition": "A file written in Microsoft Word or saved in its .docx format: headings, paragraphs, lists and tables.",
+   "question": null,
+   "includes": ".docx files such as labsheets, protocols, design notes, reports and assignment handouts",
+   "excludes": "PDFs (see pdf-table), spreadsheets, and Google Docs not yet saved as .docx",
+   "synonyms": [
+    "docx",
+    "Word file",
+    "Word doc",
+    ".docx"
+   ],
+   "phrases": [
+    "read this Word document",
+    "docx to text"
+   ]
+  }
+ ]
 }
