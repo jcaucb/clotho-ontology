@@ -1,0 +1,20 @@
+The worked-example files of ab1.map hold only public sequence and synthetic reads cut from it.
+No laboratory data of any installation is published here.
+
+examples/puc19-annotated.gb
+    GenBank L09137.2 (cloning vector pUC19c, complete sequence; examples/puc19.gb) with three
+    features added by examples/puc19-reads.BUILD.py, each checked against the sequence there:
+    bla (complement 1626..2486, translates M...* with no internal stop), lacZ-alpha
+    (complement 146..469, likewise) and the multiple cloning site (EcoRI to HindIII, 396..452).
+
+examples/puc19-reads.fasta
+    SYNTHETIC, built by examples/puc19-reads.BUILD.py. Three reads cut from that map with one
+    substitution (A2000C, in bla) planted: fwd-bla (1600..2500, + strand), rev-into-is1
+    (2650..1800 on the - strand, then the first 204 bp of IS1A from
+    examples/ecoli-is1-region.gb, GenBank U00096.3) and fwd-origin (2400..2686 then 1..500,
+    across the origin). They stand for the shapes a real Sanger run takes — a mutation two reads
+    agree on, a read that runs off its map into a transposon, a read across a circular map's
+    origin — and are not reads from any instrument.
+
+Sequence records in GenBank are not copyrighted by NCBI; the underlying sequences above were
+published by their authors and are freely redistributable.

@@ -1,0 +1,51 @@
+{
+  "id": "ab1.map",
+  "type": "function",
+  "name": "Sanger reads drawn over the plasmid map",
+  "description": "draw one or more Sanger reads (.ab1 traces trimmed on quality, or .seq/.fasta reads) over the plasmid or construct map they should confirm (GenBank, ApE, FASTA): the map's features on top, a coverage strip, and each read as an arrow on the strand it read with every mismatch, extra base, missing base and no-call ticked; a circular map is searched across its origin; any stretch of a read that lands nowhere on the map is drawn as a grey stub and listed as OFF THE MAP with its bases, and a difference seen in two or more reads is listed as SHARED, which is the clone rather than the read; prints each read's span, identity and differences and which features are covered; writes a PNG",
+  "phrases": [
+    "draw my sequencing reads on the plasmid map",
+    "where do these Sanger reads land on the construct",
+    "show the reads against the GenBank map with the mismatches",
+    "does the read cover the whole insert",
+    "is this mutation in both reads or just one",
+    "the read stops matching the plasmid partway through"
+  ],
+  "noun": "sanger-read",
+  "verb": "align",
+  "entry": "python3 bin/ab1_map.py",
+  "returns": "a line for the map (name, length, topology, features, reads); for each read its length and trimming, the map span it aligns to with strand, the read bases that align, identity, mismatches and gap bases, then one line per difference (mismatch, insertion, deletion, no call) in map coordinates, any further piece of the read that aligns elsewhere ('also:'), and each OFF THE MAP stretch with its read coordinates and first 40 bases; then SHARED differences, coverage of the map, each feature the reads touch (full or a percentage), and the path of the PNG written",
+  "examples": [
+    {
+      "input": ["examples/puc19-annotated.gb", "examples/puc19-reads.fasta", "--out", "/tmp/ab1-map-example.png"],
+      "output": "L09137.2: 2,686 bp circular, 3 feature(s); 3 read(s)\nfwd-bla: 901 bases, untrimmed (no trace); aligns 1600..2500 (+), read bases 1-901, 99.89% identity, 1 mismatch(es), 0 gap base(s)\n    mismatch  A2000C\nrev-into-is1: 1055 bases, untrimmed (no trace); aligns 1800..2650 (-), read bases 1-851, 99.88% identity, 1 mismatch(es), 0 gap base(s)\n    mismatch  A2000C\n    OFF THE MAP: read bases 852-1055 (204 bp) align nowhere on it: TATGAATCCCGCCTGAAGGGAAAGCTGCACGTAATCAGCA...\nfwd-origin: 787 bases, untrimmed (no trace); aligns 2400..500 (+), read bases 1-787, 100.00% identity, 0 mismatch(es), 0 gap base(s)\nSHARED mismatch A2000C in 2 reads: fwd-bla(+), rev-into-is1(-)\ncoverage: 1,587 of 2,686 bp (59%), 851 bp by two or more reads\n    full  CDS bla\n    full  CDS lacZ-alpha\n    full  misc_feature MCS\n/tmp/ab1-map-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Only the map file's first record is used. The map is circular when its GenBank LOCUS line says so (--linear overrides); FASTA and plain sequence are taken as linear, so a read across the origin of such a map comes back as two pieces. An .ab1 is trimmed by Biopython's abi-trim (Mott, Q20) unless --min-quality names another cutoff; a .seq or FASTA read is taken untrimmed, so its ragged ends show up as OFF THE MAP stretches or as differences near the ends. Differences are minimap2's (preset map-ont) in map coordinates on the + strand; an N in the read is a 'no call', never a mismatch, and is not counted as SHARED. A one-base deletion in a homopolymer near a read's end is usually the read, not the clone: read SHARED, and the trace (ab1.trace). Only the best alignment of each piece of a read is kept; pieces shorter than --min-segment (30) are ignored. A read that aligns nowhere prints NOT ON THE MAP and still gets its row. A missing file or a map with no sequence refuses with exit 1 (COULD NOT READ). To find out what an OFF THE MAP stretch is, give its bases to dna.search. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "dna_features_viewer==3.1.5",
+        "mappy==2.31",
+        "matplotlib==3.11.2",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/ab1_map.py"
+  },
+  "upstream": {"project": "https://github.com/Edinburgh-Genome-Foundry/DnaFeaturesViewer, https://github.com/lh3/minimap2, https://github.com/biopython/biopython and https://github.com/matplotlib/matplotlib", "package": "dna_features_viewer==3.1.5, mappy==2.31, biopython==1.88, matplotlib==3.11.2", "licence": "MIT (DNA Features Viewer); MIT (minimap2/mappy); BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"},
+  "inspired_by": ["https://github.com/ponnhide/sangerseq_viewer (GPL-3.0: nothing taken, not wrapped)"],
+  "created": "2026-12-07"
+}
