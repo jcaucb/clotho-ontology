@@ -1,0 +1,17 @@
+The worked example of protein.hydropathy holds only public sequence. No laboratory data of any
+installation is published here.
+
+examples/phage-holins.fasta
+    Three UniProtKB/Swiss-Prot entries, fetched unchanged on 2026-12-09 from
+    https://rest.uniprot.org/uniprotkb/<accession>.fasta:
+      P13304  ANTIH_BPT4   antiholin RI, Enterobacteria phage T4
+      P06808  HOLIN_BPT4   holin T, Enterobacteria phage T4
+      P03705  HOLIN_LAMBD  holin S (S107), Escherichia phage lambda
+    T4 holin T and antiholin RI are the pair whose periplasmic-domain complex is PDB 6PX4
+    (examples/6px4-holin-antiholin.pdb). UniProt's membrane annotations at fetch time, for
+    comparison with what the tool calls: P06808 TRANSMEM 35-49; P13304 SIGNAL 1-24; P03705
+    TRANSMEM 38-58 and 71-91, and 7-26 in isoform S105.
+
+    UniProtKB is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/). Attribution: The UniProt Consortium,
+    UniProtKB entries P13304, P06808 and P03705.

@@ -1,0 +1,60 @@
+{
+  "id": "protein.hydropathy",
+  "type": "function",
+  "name": "A protein's hydropathy and membrane spans plotted",
+  "description": "plot one or more proteins' hydropathy along their sequence (Kyte-Doolittle, averaged over a 19-residue window) stacked on one scale, shading each stretch whose average reaches 1.6 as a candidate transmembrane helix and each weaker hydrophobic stretch (1.0 to 1.6) in grey; prints each protein's length, GRAVY and peak, each span with its residues, which side the N-terminus is on by the positive-inside rule, and a warning when the first span may be a signal peptide; reads protein FASTA, plain sequence or a PDB file's chains; writes a PNG",
+  "phrases": [
+    "hydropathy plot of this protein",
+    "does this protein have transmembrane helices",
+    "where are the membrane-spanning segments of the holin",
+    "Kyte-Doolittle plot",
+    "is this a membrane protein",
+    "compare the hydrophobic stretches of a holin and its antiholin",
+    "GRAVY of a protein sequence"
+  ],
+  "noun": "protein",
+  "verb": "draw",
+  "entry": "python3 bin/protein_hydropathy.py",
+  "returns": "a line naming the method, window and threshold; for each protein its name, length, GRAVY, highest window average and where, and the count of candidate spans, then one line per span ('span start-end peak residues') and per weaker stretch ('weak ...'), the positive-inside topology of the N-terminus with the K+R counts it rests on (saying when it is a tie), and a signal-peptide caution when the first span starts within residue 30; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/phage-holins.fasta",
+        "--out",
+        "/tmp/protein-hydropathy-example.png"
+      ],
+      "output": "Kyte-Doolittle, 19-residue window, membrane span at >= 1.6\nANTIH_BPT4: 97 aa, GRAVY -0.162, peak 1.75 at residue 10; 1 candidate membrane span(s)\n    span  1-19  peak 1.75  MALKATALFAMLGLSFVLS\n    positive-inside: N-terminus out (K+R within 15 of the spans: 0 on the N-terminus's side, 1 on the other)\n    first span starts at residue 1: it may be a signal peptide or signal anchor rather than a helix that stays; this method cannot tell\nHOLIN_BPT4: 218 aa, GRAVY -0.197, peak 2.62 at residue 39; 1 candidate membrane span(s)\n    span  31-49  peak 2.62  LASRVAVVILLFIMAIVWY\n    positive-inside: N-terminus in (K+R within 15 of the spans: 3 on the N-terminus's side, 3 on the other); a tie, so a guess\nHOLIN_LAMBD: 107 aa, GRAVY 0.379, peak 1.61 at residue 18; 1 candidate membrane span(s)\n    span  9-27  peak 1.61  LLAAILAAKEQGIGAILAF\n    weak  40-91  peak 1.53  AFTKTVIDATMCAIIAWFIRDLLDFAGLSSNLAYITSVFIGYIGTDSIGSLI\n    positive-inside: N-terminus in (K+R within 15 of the spans: 2 on the N-terminus's side, 2 on the other); a tie, so a guess\n    first span starts at residue 9: it may be a signal peptide or signal anchor rather than a helix that stays; this method cannot tell\n/tmp/protein-hydropathy-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. This is a hydropathy screen, not a trained predictor: on the worked example it finds T4 holin T's single span (31-49; UniProt 35-49) and antiholin RI's N-terminal stretch (1-19; UniProt calls 1-24 a signal), and lambda S's first helix (9-27; UniProt 7-26), but lambda S's second and third helices (UniProt 38-58, 71-91) peak at 1.53 and 1.29, under 1.6, and come back as ONE weak stretch 40-91 because the loop between them never drops below 1.0. A 'weak' line is a stretch to look at, never a call; amphipathic and buried helices also reach it. A span starting near the N-terminus may be a cleaved signal peptide or a signal anchor and this cannot tell which; nor does it see re-entrant loops or beta-barrel membrane proteins. Positive-inside counts K+R in the 15 residues either side of each strict span only; a tie is printed as a guess (T4 holin T is a 3-3 tie, annotated N-in). A span is the run of residues whose window reaches the threshold, widened evenly to the window length when shorter. A protein shorter than the window is listed as not scored and drawn empty. A sequence that is 90% or more A, C, G, T or N refuses as DNA; a letter that is not one of the 20 amino acids refuses with the letters named; an empty record or missing file refuses (exit 1). PDB input reads each chain's modelled residues (the pdb-atom reader), so a structure of a soluble domain shows no span even when the full protein has one: 6PX4's chains, the periplasmic domains of holin T and antiholin RI, show none. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/protein_hydropathy.py"
+  },
+  "upstream": {
+    "project": "https://github.com/biopython/biopython and https://github.com/matplotlib/matplotlib",
+    "package": "biopython==1.88, matplotlib==3.11.2",
+    "licence": "BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"
+  },
+  "inspired_by": [
+    "TMHMM 2.0 and its Python ports pyTMHMM and tmhmm.py (code MIT, but the TMHMM 2.0 model is licensed by DTU for academic use only, and pyTMHMM does not build on Python 3.12: not wrapped, nothing taken)"
+  ],
+  "created": "2026-12-09"
+}

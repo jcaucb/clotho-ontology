@@ -90,6 +90,26 @@
         "is this Sanger read mixed",
         "check the sequencing trace"
       ]
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "parents": [
+        "sequence"
+      ],
+      "definition": "A protein as its amino-acid sequence: a coding sequence's product, read from FASTA, a UniProt entry or a PDB file's chains.",
+      "question": null,
+      "includes": "what can be read off the sequence alone: hydropathy, membrane spans, composition",
+      "excludes": "its atoms in three dimensions (see protein-structure)",
+      "synonyms": [
+        "polypeptide",
+        "amino acid sequence",
+        "protein sequence"
+      ],
+      "phrases": [
+        "is this protein in the membrane",
+        "hydropathy plot of a protein"
+      ]
     }
   ]
 }
