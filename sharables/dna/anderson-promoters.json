@@ -1,0 +1,133 @@
+{
+  "schema": "clotho.sharable/1",
+  "id": "dna.anderson-promoters",
+  "type": "datum",
+  "name": "The Anderson constitutive promoter collection",
+  "description": "the 20 Anderson constitutive promoters BBa_J23100 through BBa_J23119 (J. Christopher Anderson, iGEM 2006) as rows of name, sequence and activity: each member's 35 bp sequence as the iGEM Registry serves it and its measured strength relative to BBa_J23100, the family a constitutive E. coli promoter is normally picked out of when a design needs a known expression level, with the same rows as a CSV",
+  "phrases": [
+    "the Anderson promoter collection",
+    "J23100 through J23119 sequences and strengths",
+    "a constitutive promoter at a known relative strength",
+    "which Anderson promoter is weak, medium or strong",
+    "promoter strength table for the J23 family",
+    "BBa_J23119 consensus promoter sequence"
+  ],
+  "noun": "promoter-collection",
+  "verb": "read",
+  "conforms": "dna.promoter-collection",
+  "path": "examples/anderson-promoters.csv",
+  "data": {
+    "name": "Anderson constitutive promoter collection",
+    "reference": "BBa_J23100",
+    "activity_units": "relative fluorescence of these promoters driving the Registry's RFP reporter plasmid (BBa_J61002, except BBa_J23119 in pSB1A2), in E. coli TG1 grown in LB to saturation, as the Registry reports it, scaled to BBa_J23100 = 1",
+    "sources": {
+      "name": "iGEM Registry API, https://api.registry.igem.org/v1/parts/slugs/bba-j231NN (NN = 00..19), fetched 2026-12-09",
+      "sequence": "the same API records, upper-cased and otherwise unedited; held in examples/anderson-promoters.fasta",
+      "activity": "the 'Measured Strength' column of https://parts.igem.org/Promoters/Catalog/Anderson, fetched 2026-12-09, transcribed as written; footnote: 'The relative strengths of these promoters were measured by Chris Anderson and the 2006 Berkeley iGEM team.'"
+    },
+    "rows": [
+      {
+        "name": "BBa_J23100",
+        "sequence": "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC",
+        "activity": 1.0
+      },
+      {
+        "name": "BBa_J23101",
+        "sequence": "TTTACAGCTAGCTCAGTCCTAGGTATTATGCTAGC",
+        "activity": 0.7
+      },
+      {
+        "name": "BBa_J23102",
+        "sequence": "TTGACAGCTAGCTCAGTCCTAGGTACTGTGCTAGC",
+        "activity": 0.86
+      },
+      {
+        "name": "BBa_J23103",
+        "sequence": "CTGATAGCTAGCTCAGTCCTAGGGATTATGCTAGC",
+        "activity": 0.01
+      },
+      {
+        "name": "BBa_J23104",
+        "sequence": "TTGACAGCTAGCTCAGTCCTAGGTATTGTGCTAGC",
+        "activity": 0.72
+      },
+      {
+        "name": "BBa_J23105",
+        "sequence": "TTTACGGCTAGCTCAGTCCTAGGTACTATGCTAGC",
+        "activity": 0.24
+      },
+      {
+        "name": "BBa_J23106",
+        "sequence": "TTTACGGCTAGCTCAGTCCTAGGTATAGTGCTAGC",
+        "activity": 0.47
+      },
+      {
+        "name": "BBa_J23107",
+        "sequence": "TTTACGGCTAGCTCAGCCCTAGGTATTATGCTAGC",
+        "activity": 0.36
+      },
+      {
+        "name": "BBa_J23108",
+        "sequence": "CTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC",
+        "activity": 0.51
+      },
+      {
+        "name": "BBa_J23109",
+        "sequence": "TTTACAGCTAGCTCAGTCCTAGGGACTGTGCTAGC",
+        "activity": 0.04
+      },
+      {
+        "name": "BBa_J23110",
+        "sequence": "TTTACGGCTAGCTCAGTCCTAGGTACAATGCTAGC",
+        "activity": 0.33
+      },
+      {
+        "name": "BBa_J23111",
+        "sequence": "TTGACGGCTAGCTCAGTCCTAGGTATAGTGCTAGC",
+        "activity": 0.58
+      },
+      {
+        "name": "BBa_J23112",
+        "sequence": "CTGATAGCTAGCTCAGTCCTAGGGATTATGCTAGC",
+        "activity": 0.0
+      },
+      {
+        "name": "BBa_J23113",
+        "sequence": "CTGATGGCTAGCTCAGTCCTAGGGATTATGCTAGC",
+        "activity": 0.01
+      },
+      {
+        "name": "BBa_J23114",
+        "sequence": "TTTATGGCTAGCTCAGTCCTAGGTACAATGCTAGC",
+        "activity": 0.1
+      },
+      {
+        "name": "BBa_J23115",
+        "sequence": "TTTATAGCTAGCTCAGCCCTTGGTACAATGCTAGC",
+        "activity": 0.15
+      },
+      {
+        "name": "BBa_J23116",
+        "sequence": "TTGACAGCTAGCTCAGTCCTAGGGACTATGCTAGC",
+        "activity": 0.16
+      },
+      {
+        "name": "BBa_J23117",
+        "sequence": "TTGACAGCTAGCTCAGTCCTAGGGATTGTGCTAGC",
+        "activity": 0.06
+      },
+      {
+        "name": "BBa_J23118",
+        "sequence": "TTGACGGCTAGCTCAGTCCTAGGTATTGTGCTAGC",
+        "activity": 0.56
+      },
+      {
+        "name": "BBa_J23119",
+        "sequence": "TTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC",
+        "activity": null
+      }
+    ]
+  },
+  "notes": "BBa_J23119 has NO activity here (null, and an empty cell in the CSV): the Registry's table writes 'n/a' for it, not a number. That is not zero, and BBa_J23112 shows why the difference matters, being measured 0.00. BBa_J23119 is the family's consensus sequence and the part the others are drawn as differences from, but it is the strength of BBa_J23100 that is 1. BBa_J23103 and BBa_J23112 carry IDENTICAL sequences in the Registry, which calls them twins (attributed there to Rahmi Lale), and different measured activities (0.01 and 0.00); anything keyed on sequence rather than name will silently collapse them. The activities are one 2006 measurement in one strain with one reporter, not a constant of the promoter: expression in another host, copy number or 5' UTR context moves them, and several iGEM teams' re-measurements on the Registry pages disagree with the ordering. Both the CSV and the rows here are written by examples/anderson-promoters.csv.BUILD.py from the FASTA plus the catalog table, so they cannot drift apart; edit the script, not the files.",
+  "created": "2026-12-09"
+}

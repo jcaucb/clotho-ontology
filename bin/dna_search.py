@@ -30,6 +30,7 @@ warnings.filterwarnings("ignore", module="Bio")
 FASTA_EXT = {".fa", ".fasta", ".fna", ".fas", ".ffn", ".mfa"}
 GENBANK_EXT = {".gb", ".gbk", ".genbank", ".ape"}
 PLAIN_EXT = {".seq", ".txt", ".dna"}
+TABLE_EXT = {".csv", ".tsv"}
 DNA_LETTERS = set("ACGTURYKMSWBDHVNacgturykmswbdhvn-* \t\r\n")
 
 
@@ -43,6 +44,41 @@ def read_plain(path):
     if not seq:
         return []
     return [(os.path.basename(path), "", seq, [])]
+
+
+def read_table(path):
+    """A CSV or TSV with a name column and a sequence column. -> [(name, description, seq, [])].
+
+    A collection of short parts is normally kept as a table, not a FASTA: the Anderson promoter
+    collection is (name, sequence, activity). The other columns are not dropped silently; each
+    row's remaining cells become its description, so whatever a caller prints beside the name
+    still carries them. Returns [] when the file has no header naming both columns, so an
+    ordinary spreadsheet handed in by mistake reads as 'holds no sequence' rather than as rows.
+    """
+    import csv
+    delim = "\t" if os.path.splitext(path)[1].lower() == ".tsv" else ","
+    try:
+        with open(path, "r", errors="replace", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter=delim))
+    except (OSError, csv.Error):
+        return []
+    if not rows or not rows[0]:
+        return []
+    cols = {(c or "").strip().lower(): c for c in rows[0]}
+    name_col = next((cols[c] for c in ("name", "id", "identifier", "part") if c in cols), None)
+    seq_col = next((cols[c] for c in ("sequence", "seq", "dna") if c in cols), None)
+    if not name_col or not seq_col:
+        return []
+    out = []
+    for r in rows:
+        seq = "".join((r.get(seq_col) or "").split()).upper()
+        name = (r.get(name_col) or "").strip()
+        if not seq or not name or set(seq) - set("ACGTURYKMSWBDHVN"):
+            continue
+        rest = " ".join("%s=%s" % (k, v) for k, v in r.items()
+                        if k not in (name_col, seq_col) and v not in (None, ""))
+        out.append((name, rest, seq, []))
+    return out
 
 
 def features_of(record):
@@ -103,6 +139,8 @@ def read_sequences(path):
             fmt = "fasta"
         elif ext in GENBANK_EXT:
             fmt = "genbank"
+        elif ext in TABLE_EXT:
+            return read_table(path)
         else:
             return read_plain(path) if ext in PLAIN_EXT else []
     try:

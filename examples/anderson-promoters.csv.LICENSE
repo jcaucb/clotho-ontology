@@ -1,0 +1,30 @@
+examples/anderson-promoters.csv
+    The Anderson constitutive promoter collection, BBa_J23100 through BBa_J23119 (J. Christopher
+    Anderson, iGEM 2006), as rows of (name, sequence, activity). Built by
+    examples/anderson-promoters.csv.BUILD.py, which cites each column's source:
+
+    name, sequence
+        examples/anderson-promoters.fasta, which holds the iGEM Registry API's own records,
+        fetched 2026-12-09 from https://api.registry.igem.org/v1/parts/slugs/bba-j231NN
+        (NN = 00..19), upper-cased and otherwise unedited. See that file's .LICENSE.
+
+    activity
+        the "Measured Strength b" column of the Registry's Anderson promoter collection
+        catalog page, https://parts.igem.org/Promoters/Catalog/Anderson, fetched 2026-12-09,
+        transcribed exactly as the page writes each value. The page's footnote b: "The relative
+        strengths of these promoters were measured by Chris Anderson and the 2006 Berkeley iGEM
+        team." Its Measured strengths section: "Reported activities of the promoters are given
+        as the relative fluorescence of these plasmids in strain TG1 grown in LB media to
+        saturation. See part J61002 for details on their use." The values are relative to
+        BBa_J23100, which the page gives as 1. BBa_J23119 is "n/a" on the page and is an empty
+        cell here: not measured, which is not zero, because BBa_J23112 is measured 0.00. The
+        BUILD script refuses if the catalog's sequence for a part differs from the FASTA's, so
+        a transcribed activity cannot ride along with a sequence that moved.
+
+    The same page notes: "Parts BBa_J23103 and BBa_J23112 are twins (Rahmi Lale)." They carry
+    identical sequences in the Registry and different measured activities (0.01 and 0.00).
+
+    The Registry licenses these records under Creative Commons Attribution 4.0 International
+    (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode). Attribution: iGEM
+    Foundation, Registry of Standard Biological Parts, parts BBa_J23100-BBa_J23119 and the
+    Anderson promoter collection catalog page.

@@ -1,0 +1,70 @@
+{
+  "schema": "clotho.sharable/1",
+  "id": "dna.promoter-collection",
+  "type": "schema",
+  "name": "A promoter collection",
+  "description": "a named set of promoters measured against each other: one row per member with its name, its DNA sequence, and its activity as a number relative to a stated reference member, plus what the activity means (the reporter, strain and growth the numbers came from) and where each column was read from; the shape a library like the Anderson constitutive promoters is held in so a strength can be looked up and a member's sequence handed to a design",
+  "phrases": [
+    "how is a promoter library's strength table held",
+    "the shape of a promoter collection with activities",
+    "name sequence activity rows for a promoter family",
+    "what does a relative promoter strength number mean here",
+    "a measured set of constitutive promoters"
+  ],
+  "noun": "promoter-collection",
+  "verb": "define",
+  "definition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "a promoter collection",
+    "type": "object",
+    "required": ["name", "reference", "activity_units", "rows"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "what the collection is called by the people who use it, e.g. 'Anderson constitutive promoter collection'."
+      },
+      "reference": {
+        "type": "string",
+        "description": "the member every activity is relative to. Its own activity is 1 by definition, not by measurement."
+      },
+      "activity_units": {
+        "type": "string",
+        "description": "what the activity numbers ARE, in one sentence: the reporter, the strain, the medium and the growth stage. A bare number without this is not comparable to anything."
+      },
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "description": "the members, one row each.",
+        "items": {
+          "type": "object",
+          "required": ["name", "sequence", "activity"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "the member's identifier as its registry or catalog writes it, e.g. BBa_J23100. Unique within the collection; two members with one sequence still get a row each (the Anderson collection has such a pair)."
+            },
+            "sequence": {
+              "type": "string",
+              "pattern": "^[ACGTRYKMSWBDHVNacgtrykmswbdhvn]+$",
+              "description": "the member's DNA, 5' to 3', on the strand the catalog serves."
+            },
+            "activity": {
+              "type": ["number", "null"],
+              "description": "the member's activity relative to `reference`. NULL means NOT MEASURED, which is never 0: a measured zero is 0."
+            }
+          }
+        }
+      },
+      "sources": {
+        "type": "object",
+        "description": "where each column was read from, by column name: a URL or a file, and when it was fetched. A collection whose numbers cannot be traced to a source is a collection nobody can check.",
+        "additionalProperties": {"type": "string"}
+      }
+    }
+  },
+  "index": {
+    "name": "text"
+  },
+  "notes": "An activity of NULL and an activity of 0 must stay distinguishable through every representation: in the CSV form of this shape, an empty cell is NULL and '0.00' is a measured zero. The numbers are only comparable within one collection, because `activity_units` differ between collections; a row carries no absolute strength.",
+  "created": "2026-12-09"
+}
