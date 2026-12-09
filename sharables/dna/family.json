@@ -1,0 +1,62 @@
+{
+  "id": "dna.family",
+  "type": "function",
+  "name": "A family of related DNA sequences aligned and drawn",
+  "description": "align a family of related DNA sequences (the members of a promoter, RBS or terminator library, the clones of one part, variants of a design) to one reference and draw them stacked with every base that differs from the reference coloured and every varied column marked; prints the IUPAC consensus a degenerate library oligo would carry, each varied position with the bases seen and their counts, and each member's identity and differences (A6G, ins 16^17 AT, del 16-19) in the reference's coordinates, taking each member on whichever strand matches; writes a PNG",
+  "phrases": [
+    "align my promoter library variants and show where they differ",
+    "compare these clones of the same part base by base",
+    "stack the RBS library members under the design",
+    "what positions vary across this family of sequences",
+    "degenerate consensus of a set of promoters",
+    "multiple sequence alignment of related DNA sequences drawn"
+  ],
+  "noun": "dna",
+  "verb": "compare",
+  "entry": "python3 bin/dna_family.py",
+  "returns": "a line naming the count, the reference, its length, how the family was aligned and how many columns vary; the IUPAC consensus (lower case where most members have a gap); one line per varied column with its reference position ('ins' for an insertion column) and the bases seen with counts; one line per member with its identity to the reference, '(reverse complement)' when it matched on the other strand, and its differences or 'same'; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/anderson-promoters.fasta",
+        "--ref",
+        "BBa_J23119",
+        "--out",
+        "/tmp/dna-family-example.png"
+      ],
+      "output": "20 sequence(s); reference BBa_J23119 (35 bp), aligned pairwise to it; 35 column(s), 10 varied\nconsensus (IUPAC): YTKAYRGCTAGCTCAGYCCTWGGKAYWRTGCTAGC\nvaried columns (reference position: bases seen):\n        1  Tx16 Cx4\n        3  Gx12 Tx8\n        5  Cx15 Tx5\n        6  Ax11 Gx9\n       17  Tx18 Cx2\n       21  Ax19 Tx1\n       24  Tx14 Gx6\n       26  Tx12 Cx8\n       27  Tx12 Ax8\n       28  Ax12 Gx8\nBBa_J23100  91.4% identical (32/35)  A6G T26C A28G\nBBa_J23101  94.3% identical (33/35)  G3T A27T\nBBa_J23102  91.4% identical (32/35)  T26C A27T A28G\nBBa_J23103  88.6% identical (31/35)  T1C C5T T24G A27T\nBBa_J23104  94.3% identical (33/35)  A27T A28G\nBBa_J23105  88.6% identical (31/35)  G3T A6G T26C A27T\nBBa_J23106  91.4% identical (32/35)  G3T A6G A28G\nBBa_J23107  88.6% identical (31/35)  G3T A6G T17C A27T\nBBa_J23108  97.1% identical (34/35)  T1C\nBBa_J23109  85.7% identical (30/35)  G3T T24G T26C A27T A28G\nBBa_J23110  91.4% identical (32/35)  G3T A6G T26C\nBBa_J23111  94.3% identical (33/35)  A6G A28G\nBBa_J23112  88.6% identical (31/35)  T1C C5T T24G A27T\nBBa_J23113  85.7% identical (30/35)  T1C C5T A6G T24G A27T\nBBa_J23114  88.6% identical (31/35)  G3T C5T A6G T26C\nBBa_J23115  85.7% identical (30/35)  G3T C5T T17C A21T T26C\nBBa_J23116  91.4% identical (32/35)  T24G T26C A27T\nBBa_J23117  91.4% identical (32/35)  T24G A27T A28G\nBBa_J23118  91.4% identical (32/35)  A6G A27T A28G\nBBa_J23119  reference\n/tmp/dna-family-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The members are aligned to the reference pairwise (Biopython global alignment, free end gaps, mismatch -3, gap open -5, extend -2), not by a multiple aligner, so two members with insertions at the same reference position are left-justified in a shared insertion column, not aligned to each other; for a library of one length with only substitutions this is exact. Each member is tried on both strands and the better kept; a member that matches the reference on neither (a wrong clone) still gets a row, at a low identity, with many differences: read the identity, not just the picture. The figure's axis counts ALIGNMENT columns, which equal reference positions only when no member has an insertion; the printed differences are always in reference coordinates. A FASTA whose records all carry '-' and are one length is taken as already aligned and drawn as it is. An N or other ambiguity code is reported as 'N at 21', never as a mismatch to a base. Two sequences with the same name refuse, as does a --ref that names none of them, fewer than two sequences, or an unreadable file (COULD NOT READ, exit 1). Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "pyMSAviz==0.5.0",
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/dna_family.py"
+  },
+  "upstream": {
+    "project": "https://github.com/moshi4/pyMSAviz and https://github.com/biopython/biopython",
+    "package": "pyMSAviz==0.5.0, biopython==1.88",
+    "licence": "MIT (pyMSAviz); BSD-3-Clause (Biopython, by its dual licence)"
+  },
+  "not_used": [
+    "pyfamsa and pymuscle5 (GPL-3.0: a published wrapper may not depend on them)"
+  ],
+  "created": "2026-12-09"
+}

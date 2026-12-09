@@ -1,0 +1,13 @@
+The worked example of dna.family holds only public sequence. No laboratory data of any
+installation is published here.
+
+examples/anderson-promoters.fasta
+    The Anderson constitutive promoter family, BBa_J23100 through BBa_J23119 (J. Christopher
+    Anderson, iGEM 2006), each record's name, title and sequence exactly as the iGEM Registry
+    of Standard Biological Parts serves them, fetched 2026-12-09 from
+    https://api.registry.igem.org/v1/parts/slugs/bba-j231NN (NN = 00..19). Nothing was edited;
+    the sequences were upper-cased.
+
+    The Registry licenses these records under Creative Commons Attribution 4.0 International
+    (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode). Attribution: iGEM
+    Foundation, Registry of Standard Biological Parts, parts BBa_J23100-BBa_J23119.
