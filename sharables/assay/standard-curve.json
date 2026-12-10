@@ -1,0 +1,64 @@
+{
+  "id": "assay.standard-curve",
+  "type": "function",
+  "name": "A standard curve fitted and the unknowns read off it",
+  "description": "fit an assay's standard curve (Bradford, BCA, reducing-sugar such as DNS or Schales, fluorescein, OD-to-cells, ELISA) from a table of wells, standards at known concentrations and unknowns beside them, linear or four-parameter logistic, weighted by relative error when the standards span decades; replicates averaged, the levels where the assay saturates or turns back left out and named, each standard read back with its error and a misfit flagged against its replicates' noise, a limit of detection from the lowest standard, and every unknown read as a concentration with flags for extrapolated, below the limit, or ambiguous where the curve turns; draws the curve with standards and unknowns; writes a PNG",
+  "phrases": [
+    "fit the standard curve and read off my unknowns",
+    "what protein concentration are my samples from the Bradford absorbances",
+    "BSA standard curve",
+    "four-parameter logistic fit for an ELISA",
+    "convert fluorescence to micromolar fluorescein with the calibration series",
+    "glucose standard curve for the reducing sugar assay",
+    "limit of detection of this assay"
+  ],
+  "noun": "standard-curve",
+  "verb": "fit",
+  "entry": "python3 bin/curve_standard.py",
+  "returns": "a line counting standard levels, wells and unknowns and naming the columns used; one line per standard level (mean, SD, n, CV); the direction of the signal and the range fitted, with each level left out and why; the fit (model, weighting, equation or 4PL parameters, R^2); each standard read back as a concentration with its percentage error and any misfit against its noise, then a POOR FIT line when any level misfits; the limit of detection and how it was made, with a caution when it is optimistic; one line per unknown (mean signal, SD, n, concentration, flags in brackets); then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/fluorescein-calibration.csv",
+        "--units",
+        "uM",
+        "--model",
+        "4pl",
+        "--out",
+        "/tmp/curve-standard-example.png"
+      ],
+      "output": "12 standard level(s), 48 well(s); 6 unknown(s); concentration from 'conc (uM fluorescein)', signal from 'signal (fluorescence a.u.)'\n    standard 0 uM: mean 16, SD 2.9 (n=4, CV 18%)\n    standard 0.02441 uM: mean 452.5, SD 1.9e+02 (n=4, CV 41%)\n    standard 0.04883 uM: mean 534, SD 1.4e+02 (n=4, CV 26%)\n    standard 0.09766 uM: mean 1102, SD 84 (n=4, CV 8%)\n    standard 0.1953 uM: mean 2295, SD 35 (n=4, CV 2%)\n    standard 0.3906 uM: mean 4576, SD 2.3e+02 (n=4, CV 5%)\n    standard 0.7812 uM: mean 9250, SD 4.4e+02 (n=4, CV 5%)\n    standard 1.562 uM: mean 1.863e+04, SD 3.9e+02 (n=4, CV 2%)\n    standard 3.125 uM: mean 3.632e+04, SD 7.8e+02 (n=4, CV 2%)\n    standard 6.25 uM: mean 6.867e+04, SD 1.6e+03 (n=4, CV 2%)\n    standard 12.5 uM: mean 1.216e+05, SD 4.8e+03 (n=4, CV 4%)\n    standard 25 uM: mean 2.092e+05, SD 8.8e+03 (n=4, CV 4%)\nsignal rises with concentration over 0-25 uM\nfit (4pl, weighted 1/signal, 12 levels, 48 wells): 4PL: bottom A=15.255, slope B=1.027, midpoint C=42.896, top D=5.6507e+05; R^2 0.9980\n    standard 0 uM reads back as 8.047e-05\n    standard 0.02441 uM reads back as 0.04004 (+64%)\n    standard 0.04883 uM reads back as 0.0473 (-3%)\n    standard 0.09766 uM reads back as 0.09733 (-0%)\n    standard 0.1953 uM reads back as 0.2006 (+3%)\n    standard 0.3906 uM reads back as 0.3957 (+1%)\n    standard 0.7812 uM reads back as 0.793 (+2%)\n    standard 1.562 uM reads back as 1.596 (+2%)\n    standard 3.125 uM reads back as 3.158 (+1%)\n    standard 6.25 uM reads back as 6.247 (-0%)\n    standard 12.5 uM reads back as 12.17 (-3%)\n    standard 25 uM reads back as 25.56 (+2%)\nlimit of detection: 0.0008947 uM (signal 24.09: the curve at 0 uM + 3 SD of that standard's 4 replicates)\n    optimistic: the next standard (0.02441 uM) scatters with SD 1.9e+02, over 3 times the 0 uM standard's 2.9, so the noise near the floor is larger than this limit assumes\nunknown positive control: signal 4978 ± 2.5e+02 (n=2) -> 0.43 uM\nunknown negative control: signal 1210 ± 85 (n=2) -> 0.1067 uM\nunknown J23101: signal 3620 ± 2.5e+02 (n=2) -> 0.3141 uM\nunknown J23106: signal 1.05e+04 ± 61 (n=2) -> 0.8996 uM\nunknown J23117: signal 1370 ± 84 (n=2) -> 0.1206 uM\nunknown LB + chloramphenicol: signal 777.5 ± 4.9 (n=2) -> 0.06883 uM\n/tmp/curve-standard-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The table is CSV or TSV with a header, one row per well; a row whose concentration is a number is a standard and a row with it empty is an unknown, so replicate unknowns must share a name; an empty signal is skipped; columns are found by name (sample/name/well, conc/concentration/known, signal/absorbance/od/fluorescence/value) or given with --name, --conc, --signal, and a missing column or a non-number refuses (exit 1). Use xlsx/tables to get a workbook's sheet out first. --range auto fits from the lowest standard up to where the mean signal stops moving the way it started; it does NOT catch a curve that only bends: an unweighted line through a dilution series over decades is pulled by its top standards and the low ones read back negative, which is why --weight auto weights by 1/signal when the nonzero standards span more than 10-fold, and why a level whose mean sits further from the curve than 3 standard errors (never less than 5% of its mean) is printed as misfit. On the worked example (iGEM 2016 InterLab, Team 24) a weighted line still misfits at 1.56-25 uM, because each two-fold step at the top gives only 1.72-1.89 times the signal; the 4PL fits every level within 3% except the 0.024 uM level, whose replicates scatter 41%, which the paper's own procedure also discards. A 4PL needs 5 levels or more and refuses with fewer. The limit of detection is the curve's value at the lowest standard plus 3 SD of its replicates, read back; empty wells scatter less than the faintest standard, so it says when it is optimistic. A blank is not subtracted: the fit's intercept or bottom carries it, which gives the same concentrations as subtracting first. An unknown is read off the fitted range only; outside the standards' signals it is extrapolated and flagged; when the standards turn back (Schales and other bleaching assays saturate and then rise), a signal that also occurs past the turn is flagged as ambiguous. Concentrations are in the standards' units; dilution factors and per-OD normalisation are not applied. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/curve_standard.py"
+  },
+  "upstream": {
+    "project": "https://github.com/numpy/numpy, https://github.com/scipy/scipy and https://github.com/matplotlib/matplotlib",
+    "package": "numpy==2.5.5, scipy==1.18.1, matplotlib==3.11.2",
+    "licence": "BSD-3-Clause (NumPy, SciPy); Matplotlib licence (PSF-based)"
+  },
+  "inspired_by": [
+    "bio-curve-fit 1.1.2 (Ganymede Bio, MIT): its limit of detection from the replicate spread at the bottom of the curve; not wrapped, because it fits only 4PL and 5PL logistics and brings pandas and scikit-learn for one curve_fit call; nothing taken"
+  ],
+  "created": "2026-12-10"
+}

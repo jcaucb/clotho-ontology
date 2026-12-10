@@ -87,6 +87,30 @@
         "draw the extracted ion chromatogram",
         "where does acetaminophen elute in this run"
       ]
+    },
+    {
+      "id": "standard-curve",
+      "name": "Standard curve",
+      "parents": [
+        "lab-work"
+      ],
+      "definition": "An assay's readings of standards at known concentrations (a dilution series of BSA, glucose, fluorescein, an ELISA antigen, cells by count) fitted to a curve, and the unknowns measured beside them read off it as concentrations.",
+      "question": null,
+      "includes": "Bradford, BCA, reducing-sugar (DNS, Schales), fluorescein and OD-to-cells calibrations and ELISA standards; linear and four-parameter logistic fits; limits of detection; the range over which an assay responds",
+      "excludes": "a gel ladder's size calibration (see the gel tools), and drawing a plate's raw reads (see plate-heatmap)",
+      "synonyms": [
+        "calibration curve",
+        "standard series",
+        "dilution series",
+        "4PL",
+        "four-parameter logistic",
+        "Bradford standards",
+        "BSA standard curve"
+      ],
+      "phrases": [
+        "fit the standard curve and read the unknowns",
+        "what concentration are my samples from these absorbances"
+      ]
     }
   ]
 }
