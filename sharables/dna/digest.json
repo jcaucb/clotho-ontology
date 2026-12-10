@@ -1,0 +1,76 @@
+{
+  "id": "dna.digest",
+  "type": "function",
+  "name": "A diagnostic restriction digest predicted and drawn as a gel",
+  "description": "predict a restriction digest of a plasmid or other DNA map (GenBank, ApE, FASTA or plain sequence; circular or linear) with one enzyme or a double digest per lane, and draw the lanes as an agarose gel beside a named ladder (NEB 1 kb, 1 kb Plus, 100 bp, GeneRuler 1 kb), each band labelled with its size and thicker for more DNA; prints every enzyme's cut sites, each fragment's size and coordinates (saying when it crosses the origin) and the annotated features it carries whole, which fragments run together as one band, which fall outside the ladder or under 100 bp, and an enzyme that does not cut; writes a PNG",
+  "phrases": [
+    "what bands should a diagnostic digest of this plasmid give",
+    "virtual gel of an EcoRI HindIII double digest",
+    "pick enzymes to check a clone by restriction digest",
+    "predicted fragment sizes of a restriction digest",
+    "draw the expected digest pattern next to a 1 kb ladder",
+    "which fragment carries the insert after the digest",
+    "does this enzyme cut my plasmid"
+  ],
+  "noun": "dna",
+  "verb": "digest",
+  "entry": "python3 bin/dna_digest.py",
+  "returns": "a line naming the map, its length and topology and the ladder; for each lane a line with every enzyme's sites (positions are the first base after the cut on the top strand, 1-based), one line per fragment largest first ('size bp start-end', across the origin when it wraps, 'carries' and the features lying wholly inside it), then lines for an enzyme that does not cut, an uncut lane, fragments within 5% of each other that run as one band, and bands outside the ladder or under 100 bp; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/puc19-annotated.gb",
+        "--lane",
+        "EcoRI",
+        "--lane",
+        "PvuII",
+        "--lane",
+        "EcoRI+HindIII",
+        "--lane",
+        "AlwNI+BsaI",
+        "--lane",
+        "NotI",
+        "--out",
+        "/tmp/dna-digest-example.png"
+      ],
+      "output": "SYNPUC19CV: 2686 bp, circular; ladder NEB 1 kb DNA Ladder (N3232)\nlane EcoRI: EcoRI 1 site(s) at 397\n      2686 bp  397-2686+1-396 (across the origin)  carries bla\nlane PvuII: PvuII 2 site(s) at 309, 631\n      2364 bp  631-2686+1-308 (across the origin)  carries bla\n       322 bp  309-630  carries MCS\n    322 bp is outside the ladder (500-10002 bp); its position is extrapolated\nlane EcoRI+HindIII: EcoRI 1 site(s) at 397; HindIII 1 site(s) at 448\n      2635 bp  448-2686+1-396 (across the origin)  carries bla\n        51 bp  397-447\n    51 bp is outside the ladder (500-10002 bp); its position is extrapolated; under 100 bp it is faint and may run off\nlane AlwNI+BsaI: AlwNI 1 site(s) at 1223; BsaI 1 site(s) at 1761\n      2148 bp  1761-2686+1-1222 (across the origin)  carries lacZ-alpha, MCS\n       538 bp  1223-1760\nlane NotI: NotI 0 site(s)\n    NotI does not cut SYNPUC19CV\n    uncut: a supercoiled plasmid does not run at its length; no band drawn\n/tmp/dna-digest-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Enzyme names are Biopython's REBASE names and are case-sensitive (EcoRI, not EcoRl or ecori); an unknown name, a missing file, a FASTA holding more than one record, or a file that is not DNA refuses (exit 1) with the reason. Sizes are counted between top-strand cut positions, so a fragment with a sticky end is its top-strand length; on a gel the difference of a 4-base overhang does not show. It does not know methylation: a site blocked by Dam or Dcm in a dam+/dcm+ strain (XbaI, ClaI, some StuI and BclI sites) is predicted as cut, so a lane from DH5a or DH10B plasmid DNA can show fewer bands than drawn; nor star activity or partial digests. A circular plasmid that no enzyme in a lane cuts is listed as uncut and no band is drawn, because supercoiled, nicked and linear forms run at different places and none at its length; a linear map uncut is one band at its length. The gel is a semi-log model (migration falls with log10 of size) placed on one line for ladder and bands alike, so it shows order and spacing, not the compression of large fragments on a real gel or a percentage's resolving range; bands within 5% of each other are drawn as one, labelled 'x2' or more, and printed. 'carries' lists only annotated features lying wholly inside a fragment, so a feature a site cuts through (EcoRI inside lacZ-alpha in pUC19) is on neither fragment, and a map with no features (examples/puc19.gb, the bare GenBank entry) names none. The worked example is GenBank L09137.2 (pUC19) with three features added, documented in examples/puc19-reads.fasta.LICENSE. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "bandwagon==0.3.4",
+        "biopython==1.88",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "dna_features_viewer==3.1.5",
+        "fonttools==4.69.1",
+        "html2text==2025.4.15",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "snapgene_reader==0.1.23",
+        "tzdata==2026.6",
+        "xmltodict==1.1.1"
+      ]
+    },
+    "entry": "python3 bin/dna_digest.py"
+  },
+  "upstream": {
+    "project": "https://github.com/Edinburgh-Genome-Foundry/BandWagon and https://github.com/biopython/biopython",
+    "package": "bandwagon==0.3.4, biopython==1.88",
+    "licence": "MIT (BandWagon); BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"
+  },
+  "considered": [
+    "pydna 5.5.16 (BSD-3-Clause), whose pydna.gel draws a gel with PIL: not wrapped, because its dependencies (opencloning-linkml, pydivsufsort, pyfiglet, networkx) are far heavier than the drawing it would supply"
+  ],
+  "created": "2026-12-10"
+}
