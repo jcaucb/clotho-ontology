@@ -1,0 +1,19 @@
+The worked example of dna.codons holds only public sequence. No laboratory data of any
+installation is published here.
+
+examples/pantoea-crt-cluster.gb
+    GenBank M87280.1 (Pantoea agglomerans carotenoid biosynthesis gene cluster: crtE, crtX,
+    crtY, crtI, crtB, crtZ), fetched unchanged on 2026-12-11 from NCBI efetch.
+
+examples/lycopene-crt-genes.fasta
+    The five complete, named coding sequences cut out of that record by
+    examples/lycopene-crt-genes.BUILD.py: crtE, crtX, crtY, crtB and crtZ. Each was translated
+    as a coding sequence by Biopython (cds=True) in the builder, so each is a whole number of
+    codons with a bacterial start codon, a terminal stop and no internal stop; crtY starts GTG.
+    crtI is left out because its CDS is partial in this record (7956..>9414).
+
+    These are the carotenoid genes an E. coli pathway borrows from another organism, which is
+    why their codon usage against an E. coli host is the case worth showing.
+
+Sequence records in GenBank are not copyrighted by NCBI; the underlying sequence was published
+by its authors (Hundle et al., deposited 1992) and is freely redistributable.

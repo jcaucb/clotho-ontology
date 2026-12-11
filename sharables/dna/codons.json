@@ -1,0 +1,67 @@
+{
+ "id": "dna.codons",
+ "type": "function",
+ "name": "A gene's codon usage scored against its expression host, and drawn along the gene",
+ "description": "score one or more coding sequences for how well their codons match the host they will be expressed in: the codon adaptation index (Sharp and Li 1987) for each gene, every rare codon found and where it is, the runs of two or more rare codons in a row that stall a ribosome, and the three lowest-weighted codons; drawn as the running mean of each codon's relative adaptiveness along the gene with every rare codon ticked, several genes stacked on one scale. Reads a nucleotide FASTA of coding sequences, a GenBank or ApE file (each CDS feature, named by its gene or locus tag), or one bare sequence; a sequence that is not a whole clean CDS is named and skipped rather than scored in the wrong frame. The host is a whole-genome usage table (E. coli, B. subtilis, yeast, human and five more, offline) or, with --reference, a FASTA of that host's own highly expressed genes, which is what CAI was defined on; the output says which of the two it answered. Writes a PNG",
+ "phrases": [
+  "should I codon optimise this gene for E. coli",
+  "codon adaptation index of this CDS",
+  "rare codons in this gene",
+  "will this gene express well in E. coli",
+  "why is my heterologous protein not expressing",
+  "codon usage of the crt genes against E. coli",
+  "where are the rare arginine codons in this gene"
+ ],
+ "noun": "dna",
+ "verb": "score",
+ "entry": "python3 bin/dna_codons.py",
+ "returns": "a line naming the host weights and whether they are whole-genome usage or a highly expressed reference set, then the rare threshold and window; for each coding sequence its name, length in codons, CAI and how many codons are rare (with the percentage), a line per run of two or more rare codons in a row with the codons themselves, and its three lowest-weighted codons with their positions; a SKIPPED line, with the reason, for anything that is not a whole clean coding sequence; then the path of the PNG written",
+ "requires": [],
+ "examples": [
+  {
+   "input": [
+    "examples/lycopene-crt-genes.fasta",
+    "--out",
+    "/tmp/dna-codons-example.png"
+   ],
+   "output": "codon adaptation against e_coli_316407, whole-genome codon usage (Kazusa), NOT a highly expressed reference set\nrare: w < 0.2; drawn as a 15-codon running mean\ncrtE: 307 codons, CAI 0.691, 5 rare (1.6%)\n    lowest: codon 15 ATA w 0.137, codon 19 AGA w 0.100, codon 144 AGG w 0.050\n    no two rare codons in a row\ncrtX: 413 codons, CAI 0.702, 7 rare (1.7%)\n    lowest: codon 96 CTA w 0.080, codon 122 CTA w 0.080, codon 189 AGG w 0.050\n    no two rare codons in a row\ncrtY: 386 codons, CAI 0.687, 7 rare (1.8%)\n    rare run codons 382-383: AGA CGA\n    lowest: codon 2 AGG w 0.050, codon 107 CTA w 0.080, codon 308 AGG w 0.050\ncrtB: 309 codons, CAI 0.731, 3 rare (1.0%)\n    lowest: codon 148 AGG w 0.050, codon 234 CTA w 0.080, codon 296 AGG w 0.050\n    no two rare codons in a row\ncrtZ: 176 codons, CAI 0.683, 3 rare (1.7%)\n    lowest: codon 2 CTA w 0.080, codon 48 CTA w 0.080, codon 144 CTA w 0.080\n    no two rare codons in a row\n/tmp/dna-codons-example.png\n"
+  }
+ ],
+ "execution": {
+  "env": {
+   "kind": "python",
+   "python": ">=3.12",
+   "install": [
+    "cai2==1.0.5",
+    "python_codon_tables==0.1.18",
+    "biopython==1.88",
+    "matplotlib==3.11.2",
+    "click==8.5.1",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "scipy==1.18.1",
+    "tzdata==2026.6"
+   ]
+  },
+  "entry": "python3 bin/dna_codons.py"
+ },
+ "upstream": {
+  "project": "https://github.com/Benjamin-Lee/CodonAdaptationIndex (CAI, by Benjamin Lee; cai2 is the maintained PyPI distribution of it, same MIT licence and same 2017 copyright), https://github.com/Edinburgh-Genome-Foundry/python_codon_tables and https://github.com/biopython/biopython",
+  "package": "cai2==1.0.5, python_codon_tables==0.1.18, biopython==1.88, matplotlib==3.11.2",
+  "licence": "MIT (cai2); CC0-1.0 (python-codon-tables, a public-domain dedication, so more permissive than the MIT/BSD this repository requires); BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"
+ },
+ "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. WHAT THE WEIGHTS ARE MATTERS MORE THAN THE SCORE. Sharp and Li's CAI is defined against a set of the host's own HIGHLY EXPRESSED genes; --host gives whole-genome usage instead (python-codon-tables ships the Kazusa tables offline, nine organisms, --list-hosts names them), which flattens the scale: everything scores higher, and a CAI of 0.69 against the genome is not the 0.69 a paper reports. Pass --reference with a FASTA of the host's ribosomal and elongation-factor genes for a number that can be compared with the literature. The absolute score is weak either way; the comparison between genes scored the same way, and WHERE the rare codons sit, is what to act on. A single rare codon is usually harmless, which is why runs of two or more are listed separately: tandem rare codons, and rare codons in the first 30-50 codons, are the ones associated with stalling and poor yield. Rare arginine codons (AGA, AGG, CGA) are the classic E. coli case and are what a Rosetta or CodonPlus strain supplies tRNA for. This scores a gene; it does not design one -- there is no optimiser here, deliberately, because a rewritten gene also needs its restriction sites, GC content, structure and internal RBSs checked (DNA Chisel does that job and is GPL). mRNA secondary structure, which often matters more than codon choice at the 5' end, is not looked at at all. A CDS is skipped, with the reason, when it is not a whole number of codons, does not start ATG/GTG/TTG, does not end in a stop, holds an internal stop, or holds a base other than ACGT; a partial CDS in a GenBank record (crtI in the example cluster) is skipped for the same reason. Reading a GenBank file scores EVERY CDS in it, which on a genome is thousands of panels: give a FASTA of the genes you mean.",
+ "created": "2026-12-11",
+ "cites": [
+  "Sharp PM and Li WH (1987) The codon adaptation index. Nucleic Acids Res 15:1281-1295",
+  "Lee B (2018) Python Implementation of Codon Adaptation Index. JOSS 3(30):905",
+  "Kazusa codon usage database, as redistributed by python-codon-tables (CC0)"
+ ]
+}
