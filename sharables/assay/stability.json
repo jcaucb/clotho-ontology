@@ -1,0 +1,63 @@
+{
+ "id": "assay.stability",
+ "type": "function",
+ "name": "A plasmid's loss rate per generation, inferred from colony counts",
+ "description": "infer how fast a plasmid is lost from a stability assay's colony counts: given, per pick or plate, how many colonies still carry it and how many have lost it after a stated number of generations without selection, fit the loss probability per division by maximum likelihood over all the replicates, with a profile-likelihood interval rather than a normal approximation, and compare every construct with a named root. A construct that lost nothing is reported as an UPPER BOUND, not as a rate of zero, and a thin count is called thin. Drawn as each construct's rate with its interval on a log scale beside the root's. Reads a CSV whose columns are matched loosely (construct/mutant_id/plasmid; retained/lost/total; generations). Writes a PNG",
+ "phrases": [
+  "how fast is this plasmid being lost",
+  "fit a plasmid loss rate from colony counts",
+  "is this par mutant less stable than the parent",
+  "plasmid stability assay analysis",
+  "loss rate per generation with a confidence interval",
+  "how many colonies do I need to tell these apart"
+ ],
+ "noun": "stability-assay",
+ "verb": "fit",
+ "entry": "python3 bin/plasmid_stability.py",
+ "returns": "a header naming the interval level, how many constructs and the generations involved; per construct, how many colonies of how many kept the plasmid over how many picks and either its loss rate per generation with the interval, or, when nothing was lost, the upper bound with the reason a rate of zero is not a measurement, plus a warning when the count is thin; then, against a named root, which constructs lose it faster, slower, or cannot be told apart by these counts; then the path of the PNG written",
+ "requires": [],
+ "examples": [
+  {
+   "input": [
+    "examples/plasmid-stability-counts.csv",
+    "--root",
+    "stable-root",
+    "--out",
+    "/tmp/assay-stability-example.png"
+   ],
+   "output": "loss probability per generation, 95% profile-likelihood intervals; 4 construct(s), generations 10-20\nstable-root: 281/288 colonies kept it over 6 pick(s); loss 0.001642 per generation (0.0007058 to 0.003173)\nweak-par: 218/288 colonies kept it over 6 pick(s); loss 0.01873 per generation (0.0147 to 0.02344)\nbroken-par: 97/288 colonies kept it over 6 pick(s); loss 0.07419 per generation (0.06392 to 0.08556)\nzero-observed: 286/288 colonies kept it over 6 pick(s); loss 0.0004645 per generation (7.725e-05 to 0.001434)\nagainst stable-root:\n    weak-par: loses it FASTER (intervals do not overlap)\n    broken-par: loses it FASTER (intervals do not overlap)\n    zero-observed: not told apart from stable-root by these counts (intervals overlap)\n/tmp/assay-stability-example.png\n"
+  }
+ ],
+ "execution": {
+  "env": {
+   "kind": "python",
+   "python": ">=3.12",
+   "install": [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+   ]
+  },
+  "entry": "python3 bin/plasmid_stability.py"
+ },
+ "upstream": {
+  "project": "https://github.com/numpy/numpy, https://github.com/scipy/scipy and https://github.com/matplotlib/matplotlib",
+  "package": "numpy==2.5.5, scipy==1.18.1, matplotlib==3.11.2",
+  "licence": "BSD-3-Clause (NumPy, SciPy); Matplotlib licence (PSF-based)"
+ },
+ "inspired_by": [
+  "StabilityToolkit (javirudolph), maximum-likelihood inference on bacterial stability assays, which is R and not installable here: the likelihood framing is taken, no code is",
+  "the textbook estimator p = 1 - (retained/total)^(1/n), which this starts from and then puts an interval on"
+ ],
+ "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. THE MODEL IS THE SIMPLEST ONE THE ASSAY IMPLIES: each division loses the plasmid with probability p, independently, so a colony still carries it with probability (1-p)^n. It assumes the carrying and cured cells grow at the same rate -- they usually do not, since the plasmid costs something, and a cured cell that outgrows its parent makes the loss rate look higher than it is. It assumes every colony counted is independent, which picks from one tube are not quite. THE GENERATION COUNT IS AN ASSUMPTION, NOT A MEASUREMENT, and the rate scales with it: a 1:1000 dilution grown back to saturation is about 10 generations, 1:4000 about 12, and getting that number wrong moves every rate by the same factor (the ranking survives, the absolute number does not). The interval is the profile-likelihood one at the stated level; it is the right one here because a normal approximation fails exactly where this assay usually sits, at few or no lost colonies. A construct that lost nothing gets an upper bound because no finite count can show a rate of zero. Two constructs are only called different when their intervals do not overlap, which is CONSERVATIVE -- non-overlapping intervals imply a difference, but overlapping ones do not rule one out, so 'not told apart' means count more colonies, not 'the same'. With fewer than 50 colonies per construct that is the usual answer. This fits a rate; it does not model why, and it does not simulate a growth cycle (that is a forward model, and a world that has one should keep it).",
+ "created": "2026-12-11"
+}

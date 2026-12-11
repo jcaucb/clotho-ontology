@@ -1,116 +1,140 @@
 {
-  "subtree": "lab-work",
-  "nodes": [
-    {
-      "id": "lab-work",
-      "name": "Lab work",
-      "parents": [
-        "thing"
-      ],
-      "definition": "Planned and recorded bench work: experiments, protocols, the sheets a person works from.",
-      "question": "What part of the work?",
-      "includes": null,
-      "excludes": null,
-      "synonyms": [
-        "wet lab",
-        "bench work"
-      ],
-      "phrases": []
-    },
-    {
-      "id": "experiment",
-      "name": "Experiment",
-      "parents": [
-        "lab-work"
-      ],
-      "definition": "One line of bench work with a purpose, its roadmap and sessions.",
-      "question": null,
-      "includes": null,
-      "excludes": null,
-      "synonyms": [
-        "project"
-      ],
-      "phrases": []
-    },
-    {
-      "id": "labsheet",
-      "name": "Labsheet",
-      "parents": [
-        "lab-work"
-      ],
-      "definition": "One person, one session, one printable page of what to fetch and do.",
-      "question": null,
-      "includes": null,
-      "excludes": null,
-      "synonyms": [
-        "lab packet",
-        "worksheet"
-      ],
-      "phrases": []
-    },
-    {
-      "id": "thermocycler-program",
-      "name": "Thermocycler program",
-      "parents": [
-        "lab-work"
-      ],
-      "definition": "A named PCR program as loaded on a thermocycler.",
-      "question": null,
-      "includes": null,
-      "excludes": null,
-      "synonyms": [
-        "PCR program",
-        "cycler program"
-      ],
-      "phrases": []
-    },
-    {
-      "id": "lcms-run",
-      "name": "LC-MS run",
-      "parents": [
-        "lab-work"
-      ],
-      "definition": "One liquid chromatography-mass spectrometry run as the instrument recorded it: a scan every second or so over the gradient, each scan a list of m/z and intensity.",
-      "question": null,
-      "includes": "LC-MS and LC-MS/MS runs exported as mzML or as msconvert text, their total-ion and extracted-ion chromatograms, and the spectrum at a time",
-      "excludes": "identifying a compound from its spectrum, and a plate-reader read (see plate-heatmap)",
-      "synonyms": [
-        "LC-MS",
-        "mass spec run",
-        "Q-TOF run",
-        "chromatogram",
-        "EIC",
-        "extracted ion chromatogram",
-        "mzML"
-      ],
-      "phrases": [
-        "draw the extracted ion chromatogram",
-        "where does acetaminophen elute in this run"
-      ]
-    },
-    {
-      "id": "standard-curve",
-      "name": "Standard curve",
-      "parents": [
-        "lab-work"
-      ],
-      "definition": "An assay's readings of standards at known concentrations (a dilution series of BSA, glucose, fluorescein, an ELISA antigen, cells by count) fitted to a curve, and the unknowns measured beside them read off it as concentrations.",
-      "question": null,
-      "includes": "Bradford, BCA, reducing-sugar (DNS, Schales), fluorescein and OD-to-cells calibrations and ELISA standards; linear and four-parameter logistic fits; limits of detection; the range over which an assay responds",
-      "excludes": "a gel ladder's size calibration (see the gel tools), and drawing a plate's raw reads (see plate-heatmap)",
-      "synonyms": [
-        "calibration curve",
-        "standard series",
-        "dilution series",
-        "4PL",
-        "four-parameter logistic",
-        "Bradford standards",
-        "BSA standard curve"
-      ],
-      "phrases": [
-        "fit the standard curve and read the unknowns",
-        "what concentration are my samples from these absorbances"
-      ]
-    }
-  ]
+ "subtree": "lab-work",
+ "nodes": [
+  {
+   "id": "lab-work",
+   "name": "Lab work",
+   "parents": [
+    "thing"
+   ],
+   "definition": "Planned and recorded bench work: experiments, protocols, the sheets a person works from.",
+   "question": "What part of the work?",
+   "includes": null,
+   "excludes": null,
+   "synonyms": [
+    "wet lab",
+    "bench work"
+   ],
+   "phrases": []
+  },
+  {
+   "id": "experiment",
+   "name": "Experiment",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "One line of bench work with a purpose, its roadmap and sessions.",
+   "question": null,
+   "includes": null,
+   "excludes": null,
+   "synonyms": [
+    "project"
+   ],
+   "phrases": []
+  },
+  {
+   "id": "labsheet",
+   "name": "Labsheet",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "One person, one session, one printable page of what to fetch and do.",
+   "question": null,
+   "includes": null,
+   "excludes": null,
+   "synonyms": [
+    "lab packet",
+    "worksheet"
+   ],
+   "phrases": []
+  },
+  {
+   "id": "thermocycler-program",
+   "name": "Thermocycler program",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "A named PCR program as loaded on a thermocycler.",
+   "question": null,
+   "includes": null,
+   "excludes": null,
+   "synonyms": [
+    "PCR program",
+    "cycler program"
+   ],
+   "phrases": []
+  },
+  {
+   "id": "lcms-run",
+   "name": "LC-MS run",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "One liquid chromatography-mass spectrometry run as the instrument recorded it: a scan every second or so over the gradient, each scan a list of m/z and intensity.",
+   "question": null,
+   "includes": "LC-MS and LC-MS/MS runs exported as mzML or as msconvert text, their total-ion and extracted-ion chromatograms, and the spectrum at a time",
+   "excludes": "identifying a compound from its spectrum, and a plate-reader read (see plate-heatmap)",
+   "synonyms": [
+    "LC-MS",
+    "mass spec run",
+    "Q-TOF run",
+    "chromatogram",
+    "EIC",
+    "extracted ion chromatogram",
+    "mzML"
+   ],
+   "phrases": [
+    "draw the extracted ion chromatogram",
+    "where does acetaminophen elute in this run"
+   ]
+  },
+  {
+   "id": "standard-curve",
+   "name": "Standard curve",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "An assay's readings of standards at known concentrations (a dilution series of BSA, glucose, fluorescein, an ELISA antigen, cells by count) fitted to a curve, and the unknowns measured beside them read off it as concentrations.",
+   "question": null,
+   "includes": "Bradford, BCA, reducing-sugar (DNS, Schales), fluorescein and OD-to-cells calibrations and ELISA standards; linear and four-parameter logistic fits; limits of detection; the range over which an assay responds",
+   "excludes": "a gel ladder's size calibration (see the gel tools), and drawing a plate's raw reads (see plate-heatmap)",
+   "synonyms": [
+    "calibration curve",
+    "standard series",
+    "dilution series",
+    "4PL",
+    "four-parameter logistic",
+    "Bradford standards",
+    "BSA standard curve"
+   ],
+   "phrases": [
+    "fit the standard curve and read the unknowns",
+    "what concentration are my samples from these absorbances"
+   ]
+  },
+  {
+   "id": "stability-assay",
+   "name": "Stability assay",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "Counts of how many cells still carry a plasmid (or any selectable element) after growth without selection, and what they say about how fast it is being lost.",
+   "question": null,
+   "includes": "colony counts of carrying and cured colonies, blue/white and fluorescent/dark screens of a passaged culture, retention over passages or generations, and loss rates inferred from them with their intervals",
+   "excludes": "the fluorescence screen's raw plate reads (see plate-heatmap and standard-curve) and the growth curve itself",
+   "synonyms": [
+    "plasmid stability",
+    "plasmid retention",
+    "segregational stability",
+    "plasmid loss",
+    "mitotic stability",
+    "curing"
+   ],
+   "phrases": [
+    "how fast is this plasmid lost",
+    "fit a loss rate from these colony counts",
+    "is this par mutant less stable than the parent"
+   ]
+  }
+ ]
 }

@@ -1,0 +1,17 @@
+The worked example of assay.stability is SYNTHETIC. No laboratory data of any installation is
+published here, and these are nobody's plates.
+
+examples/plasmid-stability-counts.csv
+    Built by examples/plasmid-stability-counts.BUILD.py (seeded, so it rebuilds byte for byte):
+    four constructs drawn from the model the estimator assumes -- each division loses the
+    plasmid with probability p -- at known loss rates, counted at 10 and 20 generations, three
+    picks of 48 colonies each.
+
+        stable-root     p = 0.002
+        weak-par        p = 0.02
+        broken-par      p = 0.08
+        zero-observed   p = 0.001
+
+    It is synthetic on purpose: because the true rate is written down, the worked example checks
+    that the estimator recovers it and that its interval covers it, which no real dataset can do.
+    On this file all four intervals cover their true rate.
