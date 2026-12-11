@@ -1,0 +1,60 @@
+{
+ "id": "dna.map",
+ "type": "function",
+ "name": "A plasmid or fragment drawn as its map",
+ "description": "draw a DNA molecule as the map people actually read: the backbone to scale with every annotated feature as an arrow on its own strand, coloured by what it is (coding sequence, promoter, terminator, origin, RBS, primer site), each labelled with its name and span, and the restriction sites ticked around it; by default the sites shown are the common bench panel's enzymes that cut this molecule EXACTLY ONCE, which are the ones it can be linearised or cloned with, and --enzyme adds any other by name (reported with every site, or as not cutting). Prints the feature table (span, strand, length, type, name), the unique cutters with their positions, and the named enzymes' sites. Circular maps are drawn as a circle, linear ones as a line; reads GenBank, ApE, FASTA or plain sequence; writes a PNG",
+ "phrases": [
+  "draw this plasmid map",
+  "what does this construct look like",
+  "show me the features of this GenBank file",
+  "which enzymes cut this plasmid once",
+  "plasmid map with restriction sites",
+  "draw the map of this ApE file",
+  "what is in this vector"
+ ],
+ "noun": "dna",
+ "verb": "draw",
+ "entry": "python3 bin/dna_map.py",
+ "returns": "the molecule's name, length, topology and how many features it carries; one line per feature (start-end, strand, length, type, name); the common-panel enzymes that cut exactly once with their positions, or a line saying none does; a line per enzyme named with --enzyme giving every site, or saying it does not cut; then the path of the PNG written",
+ "requires": [],
+ "examples": [
+  {
+   "input": [
+    "examples/puc19-annotated.gb",
+    "--out",
+    "/tmp/dna-map-example.png"
+   ],
+   "output": "SYNPUC19CV: 2686 bp, circular, 3 annotated feature(s)\n    146-469 -    324 bp  CDS            lacZ-alpha\n    396-452 +     57 bp  misc_feature   MCS\n    1626-2486 -    861 bp  CDS            bla\n  cuts once (common panel): NdeI 185, EcoRI 397, SacI 407, KpnI 413, SmaI 415, BamHI 418, XbaI 424, SalI 430, PstI 440, SphI 446, HindIII 448, BsaI 1761, ScaI 2180, AatII 2622\nPlasmid map saved to /tmp/dna-map-example.png\n/tmp/dna-map-example.png\n"
+  }
+ ],
+ "execution": {
+  "env": {
+   "kind": "python",
+   "python": ">=3.12",
+   "install": [
+    "plasmidcanvas==1.0.0",
+    "dna_features_viewer==3.1.5",
+    "biopython==1.88",
+    "matplotlib==3.11.2",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+   ]
+  },
+  "entry": "python3 bin/dna_map.py"
+ },
+ "upstream": {
+  "project": "https://github.com/th0mr/plasmidcanvas (circular maps), https://github.com/Edinburgh-Genome-Foundry/DnaFeaturesViewer (linear maps) and https://github.com/biopython/biopython",
+  "package": "plasmidcanvas==1.0.0, dna_features_viewer==3.1.5, biopython==1.88, matplotlib==3.11.2",
+  "licence": "MIT (plasmidcanvas); MIT (DNA Features Viewer); BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"
+ },
+ "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. THREE THINGS THIS DOES THAT THE UPSTREAM PACKAGES DO NOT, each found on a real map. (1) A polylinker puts ten unique cutters inside 50 bp and plasmidcanvas draws ten labels on top of each other, which is how pUC19's MCS comes out unreadable; three or more sites within 2% of the molecule's length (at least 60 bp) are drawn as ONE tick saying how many cutters are in it, and the text output still lists every one with its position. (2) ApE writes a LOCUS line whose columns do not match the GenBank spec, so Biopython reads no topology from it and every ApE plasmid would be drawn as a linear fragment; the word on that line is read directly when Biopython gives nothing. On the lab's own maps this is the difference between a circle and a line. (3) A lab map often annotates one span twice (a part's name and its clone's, as 4ABH and Ab_4ABH-1); those become one arrow carrying both names rather than two arrows drawn on top of each other. WHAT IT DOES NOT DO: it draws what the FILE says, and a feature nobody annotated is not on the map -- a FASTA or a bare sequence has no features at all and is drawn as the backbone with its cut sites, which is honest but thin. It does not find features by similarity, does not know Dam/Dcm methylation (so XbaI and ClaI sites that are blocked in DH5a or DH10B DNA are still shown as cutting), and makes no attempt to lay out a feature that crosses the origin as one arrow: GenBank's join() is read as its outermost span. A second record in the file is refused rather than guessed at; a map is one molecule.",
+ "created": "2026-12-11"
+}
