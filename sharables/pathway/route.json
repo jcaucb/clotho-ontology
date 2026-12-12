@@ -1,0 +1,68 @@
+{
+ "id": "pathway.route",
+ "type": "function",
+ "name": "A route to a compound through a reaction network, found and drawn",
+ "description": "find how to make a target compound from the compounds you already have, in a reaction network given as an edge list of substrate and product ids, and draw the route as the chain of compounds with the enzyme on each arrow. Searches FORWARD by network expansion, firing a reaction only when every one of its substrates is already in hand, so the route printed is one that could actually be run in that order -- unlike a shortest path over a compound graph, which routes through water and ATP because those touch most reactions and so joins any two compounds in a couple of steps. Compounds are matched between the reaction file, the compound table and the starting list by InChI first and name second, because curated tables agree on structures and not on names. A target that no reaction touches is reported differently from one that is in the network but cannot be reached, and when it cannot be reached the output names the compounds that, missing, stopped the most reactions. Reads tab-separated files whose columns are matched loosely. Writes a PNG",
+ "phrases": [
+  "how do I make this compound from glucose",
+  "find a pathway to a target metabolite",
+  "shortest route through a reaction network",
+  "what enzymes do I need to get from feedstock to this product",
+  "draw a metabolic pathway from a reaction list",
+  "why can't my network reach this compound"
+ ],
+ "noun": "reaction-network",
+ "verb": "route",
+ "entry": "python3 bin/pathway_route.py",
+ "returns": "a line sizing the network and saying how many starting compounds appear in it; a line saying how many reactions fired, over how many rounds, and how many compounds became reachable; then either the route -- numbered reactions, each with its EC number, its substrates and what it makes -- or a statement that the target is not in the network at all, or is in it but unreachable, with the compounds that blocked the most reactions; then the path of the PNG written",
+ "requires": [],
+ "examples": [
+  {
+   "input": [
+    "examples/acetaminophen-network.reactions.tsv",
+    "--chems",
+    "examples/acetaminophen-network.chems.tsv",
+    "--seeds",
+    "examples/acetaminophen-network.seeds.tsv",
+    "--target",
+    "acetaminophen",
+    "--out",
+    "/tmp/pathway-route-example.png"
+   ],
+   "output": "network: 22 reaction(s), 39 compound(s); 15 of 15 starting compound(s) appear in it\nexpansion: 22 reaction(s) fired over 20 round(s); 39 compound(s) reachable\nroute to acetaminophen: 20 reaction(s), 19 round(s) deep\n   1. 2.7.1.2    glucose + ATP\n                 -> glucose 6-phosphate\n   2. 5.3.1.9    glucose 6-phosphate\n                 -> fructose 6-phosphate\n   3. 2.7.1.11   fructose 6-phosphate + ATP\n                 -> fructose 1,6-bisphosphate\n   4. 4.1.2.13   fructose 1,6-bisphosphate\n                 -> dihydroxyacetone phosphate + glyceraldehyde 3-phosphate\n   5. 1.2.1.12   glyceraldehyde 3-phosphate + NAD+ + phosphate\n                 -> 1,3-bisphosphoglycerate\n   6. 2.2.1.1    fructose 6-phosphate + glyceraldehyde 3-phosphate\n                 -> erythrose 4-phosphate + xylulose 5-phosphate\n   7. 2.7.2.3    1,3-bisphosphoglycerate + ADP\n                 -> 3-phosphoglycerate\n   8. 5.4.2.11   3-phosphoglycerate\n                 -> 2-phosphoglycerate\n   9. 4.2.1.11   2-phosphoglycerate\n                 -> phosphoenolpyruvate\n  10. 2.5.1.54   phosphoenolpyruvate + erythrose 4-phosphate + H2O\n                 -> DAHP\n  11. 4.2.3.4    DAHP\n                 -> 3-dehydroquinate\n  12. 4.2.1.10   3-dehydroquinate\n                 -> 3-dehydroshikimate\n  13. 1.1.1.25   3-dehydroshikimate + NADPH\n                 -> shikimate\n  14. 2.7.1.71   shikimate + ATP\n                 -> shikimate 3-phosphate\n  15. 2.5.1.19   shikimate 3-phosphate + phosphoenolpyruvate\n                 -> EPSP\n  16. 4.2.3.5    EPSP\n                 -> chorismate\n  17. 2.6.1.85   chorismate + L-glutamine\n                 -> 4-amino-4-deoxychorismate\n  18. 4.1.3.38   4-amino-4-deoxychorismate\n                 -> 4-aminobenzoate + pyruvate\n  19. 1.14.13.-  4-aminobenzoate + NADPH + O2\n                 -> 4-aminophenol\n  20. 2.3.1.5    4-aminophenol + acetyl-CoA\n                 -> acetaminophen\n/tmp/pathway-route-example.png\n"
+  }
+ ],
+ "notes": "The starting set decides everything. Expansion fires a reaction only when ALL its substrates are in hand, which is what makes a route runnable, but it also means that a cofactor left out of the starting list silently stops every reaction using it: the symptom is a small 'compounds reachable' count, and the blocker list is there to name the culprit. It is a diagnosis to act on, not a result -- adding what it names and re-running is the intended loop.\n\nThe route is the one expansion found first, minimal in ROUNDS, not the only route and not minimal in cost, yield or enzyme count. Two reactions making the same compound are not compared; the first to fire wins.\n\nSeparate failures are reported separately. A target no reaction mentions is NOT IN THIS NETWORK (exit 2) and is usually a misspelling, so near-matching names are offered; a target the network contains but expansion never reaches is UNREACHABLE (exit 1). Neither is an error and neither is an empty route.\n\nReal curated exports are messier than they look, and two of their habits are handled here: compound tables and starting-metabolite lists that disagree on names but agree on InChI (so InChI is matched first), and files written with CR-only line endings, which `wc -l` reports as zero lines. Two more are NOT handled, because they are the data's problem and not this tool's: the same compound present twice under different ids, which splits a network that should be joined, and reactions whose substrate list has lost its main substrate and kept only cofactors, which fire trivially and pad a route with steps that make nothing. Ids are printed beside names in the blocker list so both are visible.\n\nCofactors are written beside the arrow that uses them rather than drawn as boxes; --show-cofactors draws them, which is honest and usually unreadable, because a shared ATP box lays a line across every other step in the figure.",
+ "execution": {
+  "env": {
+   "kind": "python",
+   "python": ">=3.12",
+   "install": [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "six==1.17.0"
+   ]
+  },
+  "entry": "python3 bin/pathway_route.py"
+ },
+ "upstream": {
+  "project": "https://github.com/matplotlib/matplotlib",
+  "package": "matplotlib==3.11.2",
+  "licence": "Matplotlib licence (PSF-based)"
+ },
+ "inspired_by": [
+  "network expansion / scope expansion (Ebenhoh, Handorf and Heinrich 2004), the forward-firing rule this uses: a reaction fires only when every substrate is present",
+  "ReTrace (Pitkanen et al., Helsinki), branching pathway inference in genome-scale networks, which is the shape of answer wanted here",
+  "RetSynth (Sandia), feedstock-to-target pathway identification, not used: its licensing is a commercial-partner route, not a permissive one",
+  "RetroPath2.0 and AiZynthFinder, which solve the OTHER problem -- predicting new reactions by applying reaction rules to arbitrary molecules -- and need KNIME or downloaded ML weights; this searches a network that is given"
+ ],
+ "created": "2026-12-12"
+}

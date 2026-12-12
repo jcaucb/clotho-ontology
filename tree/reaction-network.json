@@ -1,0 +1,28 @@
+{
+  "subtree": "reaction-network",
+  "nodes": [
+    {
+      "id": "reaction-network",
+      "name": "Reaction network",
+      "parents": [
+        "thing"
+      ],
+      "definition": "A set of chemical or enzymatic reactions taken together as a graph: which compounds each reaction consumes and produces, so routes through them can be searched.",
+      "question": null,
+      "includes": "reaction lists and edge tables of substrate and product ids, the compound tables that name them, the starting compounds a host is given, and the routes found through them",
+      "excludes": "a single molecule's structure (see small-molecule), and a run on an instrument that measured one (see lcms-run)",
+      "synonyms": [
+        "reaction list",
+        "metabolic network",
+        "pathway database",
+        "reaction graph",
+        "biosynthetic route",
+        "pathway"
+      ],
+      "phrases": [
+        "find a route to this compound from glucose",
+        "what reactions get me from feedstock to my target"
+      ]
+    }
+  ]
+}

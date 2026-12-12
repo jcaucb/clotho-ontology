@@ -1,0 +1,40 @@
+id	name
+1	glucose
+2	ATP
+3	ADP
+4	glucose 6-phosphate
+5	fructose 6-phosphate
+6	fructose 1,6-bisphosphate
+7	dihydroxyacetone phosphate
+8	glyceraldehyde 3-phosphate
+9	NAD+
+10	NADH
+11	phosphate
+12	1,3-bisphosphoglycerate
+13	3-phosphoglycerate
+14	2-phosphoglycerate
+15	phosphoenolpyruvate
+16	H2O
+17	erythrose 4-phosphate
+18	xylulose 5-phosphate
+19	DAHP
+20	3-dehydroquinate
+21	3-dehydroshikimate
+22	NADPH
+23	NADP+
+24	shikimate
+25	shikimate 3-phosphate
+26	EPSP
+27	chorismate
+28	L-glutamine
+29	L-glutamate
+30	4-amino-4-deoxychorismate
+31	4-aminobenzoate
+32	pyruvate
+33	O2
+34	CO2
+35	4-aminophenol
+36	acetyl-CoA
+37	CoA
+38	acetaminophen
+39	4-acetamidobenzoate

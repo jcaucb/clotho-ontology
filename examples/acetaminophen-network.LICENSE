@@ -1,0 +1,31 @@
+The worked example of pathway.route was AUTHORED IN THIS REPOSITORY. It is not a copy or an
+extract of anybody's reaction database, and no laboratory or course data is published here.
+
+    examples/acetaminophen-network.reactions.tsv    22 reactions
+    examples/acetaminophen-network.chems.tsv        39 compounds
+    examples/acetaminophen-network.seeds.tsv        the starting set
+
+What it is: the route from glucose to acetaminophen in E. coli, written out as a reaction
+network -- glycolysis to phosphoenolpyruvate, the transketolase step to erythrose 4-phosphate,
+the shikimate pathway to chorismate, the PABA branch (PabAB, PabC), and the two heterologous
+steps that make the drug: 4-aminobenzoate hydroxylated and decarboxylated to 4-aminophenol,
+then N-acetylated by an arylamine N-acetyltransferase. The side reaction that acetylates PABA
+itself to 4-acetamidobenzoate is included, because it is the real competing route and a search
+should have something to not choose.
+
+Each reaction carries the EC number of the enzyme that catalyses it. Reaction stoichiometry and
+EC numbers are facts of biochemistry, found in any textbook or in the enzyme nomenclature lists;
+they are not anybody's copyrightable expression, and nothing was copied from a database export.
+The one reaction without a full EC number is the hydroxylation to 4-aminophenol, written
+1.14.13.- because the engineered activity used for it is not a single assigned enzyme.
+
+The structures of the five compounds at the drug end of this route are in
+examples/acetaminophen-pathway.smi, the worked example of mol.draw, so the two capabilities can
+be run over the same chemistry.
+
+Why not a real database export: the large curated reaction exports available here are lossy in
+ways that make them a bad first thing to read -- the same compound appears under several ids,
+many compounds are named "undefined", and some reactions have lost their main substrate and kept
+only cofactors. pathway.route runs on files like that (it is built for them, and matches
+compounds by InChI because those files disagree about names), but a worked example has to be
+something a reader can check by eye, and this is.

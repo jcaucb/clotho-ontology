@@ -1,0 +1,16 @@
+name	descriptor
+glucose	feedstock
+ATP	cofactor
+ADP	cofactor
+NAD+	cofactor
+NADH	cofactor
+NADPH	cofactor
+NADP+	cofactor
+acetyl-CoA	cofactor
+CoA	cofactor
+L-glutamine	minimal_metabolite
+L-glutamate	minimal_metabolite
+phosphate	inorganic
+H2O	inorganic
+O2	inorganic
+CO2	inorganic
