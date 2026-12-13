@@ -1,0 +1,62 @@
+{
+  "id": "assay.kinetics",
+  "type": "function",
+  "name": "Enzyme kinetics: initial rates, then Vmax and Km",
+  "description": "turn an enzyme assay's progress curves (absorbance or fluorescence read over time at several substrate levels or conditions, replicate wells) into initial rates and then into Michaelis-Menten Vmax and Km: each condition's rate is the slope over the longest stretch from the first read that is still straight and, when the signal's conversion to product is given, has used no more than a tenth of the substrate, with its standard error; flagged as a LOWER BOUND when the reaction was mostly over by the second read, unresolved when under twice its error, wrong-way when the signal moves against the assay's direction, and noisy when replicates scatter by more than a quarter of the change; across four or more substrate levels Michaelis-Menten and Haldane (substrate inhibition) are fitted by weighted least squares and the better chosen by AIC, saying when Km lies outside the substrates tested; drawn as the progress curves with each rate's stretch beside the rates against substrate with the fit; writes a PNG",
+  "phrases": [
+    "what are Km and Vmax for this enzyme",
+    "initial rate from the timed assay",
+    "Michaelis-Menten fit of my enzyme assay",
+    "is the chitinase active",
+    "rate of p-nitrophenol release at each substrate concentration",
+    "does the enzyme show substrate inhibition"
+  ],
+  "noun": "enzyme-kinetics",
+  "verb": "fit",
+  "entry": "python3 bin/enzyme_kinetics.py",
+  "returns": "a line counting conditions and reads and naming the columns used; the replicate noise pooled over every condition and time; one line per condition (initial rate +/- SE, the stretch it was taken over, how many time points were straight, and the share of substrate used by then when it is known) with any flags indented under it; then, from four substrate levels, a line per model (Vmax, Km, Ki where fitted, AICc, which was chosen) and whether Km lies outside the substrates tested; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/enzyme-progress.csv",
+        "--signal-per-conc",
+        "0.010",
+        "--out",
+        "/tmp/assay-kinetics-example.png"
+      ],
+      "output": "8 condition(s), 264 reads; time from 'time (min)', signal from 'A405', substrate from 'substrate (uM)'\nreplicate noise: SD 0.00293 pooled over 176 degrees of freedom\n5 uM: initial rate 0.06783 +/- 0.031 uM/min over 0-8 min (5 of 11 time points straight), 10% of the substrate used by then\n    replicates scatter with SD 0.00293, 25% of the whole change (0.0116): any rate here rests on wells that disagree; look at them\n10 uM: initial rate 0.1775 +/- 0.047 uM/min over 0-6 min (4 of 11 time points straight), 9% of the substrate used by then\n25 uM: initial rate 0.2411 +/- 0.024 uM/min over 0-10 min (6 of 11 time points straight), 10% of the substrate used by then\n50 uM: initial rate 0.4104 +/- 0.015 uM/min over 0-12 min (7 of 11 time points straight), 10% of the substrate used by then\n100 uM: initial rate 0.5028 +/- 0.0092 uM/min over 0-18 min (10 of 11 time points straight), 9% of the substrate used by then\n200 uM: initial rate 0.5866 +/- 0.012 uM/min over 0-14 min (8 of 11 time points straight), 4% of the substrate used by then\n300 uM: initial rate 0.6876 +/- 0.0088 uM/min over 0-20 min (11 of 11 time points straight), 5% of the substrate used by then\n400 uM: initial rate 0.7152 +/- 0.0084 uM/min over 0-20 min (11 of 11 time points straight), 4% of the substrate used by then\nMichaelis-Menten: Vmax 0.8103 +/- 0.023 uM/min, Km 58.25 +/- 7.1 uM (AICc 14.2, 8 levels)  <= chosen by AIC\nHaldane: Vmax 0.8103 +/- 0.025 uM/min, Km 58.25 +/- 7.8 uM, Ki unbounded (no inhibition within 400 uM) (AICc 19.8, 8 levels)\n/tmp/assay-kinetics-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The table is long, one row per read: time, signal, and a substrate concentration or a condition name (columns found by name: substrate/conc/[S], time/t/min, signal/absorbance/A405/od/fluorescence/value, condition/sample/name); rows sharing a condition and time are replicates. A wide plate export must be reshaped first. Units come from the headers' brackets. Without --signal-per-conc rates are in signal per time and the 10%-of-substrate rule is not applied, so a low substrate level that runs out within the run is read over its whole straight-looking stretch and comes out low; give the conversion (a standard curve's slope from assay/standard-curve, or extinction times path length; negative for a signal that falls as product forms, as in a Schales bleaching assay) and the rule applies. The straight stretch is the longest from the first read whose quadratic term is under 2 SE, so curvature hidden by noise is not detected; on the worked example the 5 and 10 uM rates carry 45% and 26% errors for that reason, and are flagged as resting on scattered wells. Without replicates there is no noise estimate and the output says unresolved cannot be judged. The worked example is SYNTHETIC (examples/enzyme-progress.BUILD.py, seeded, the integrated Michaelis-Menten equation at Vmax 0.80 uM/min, Km 50 uM); it reads Vmax 0.81 +/- 0.02 and Km 58 +/- 7. On UCB_iGEM_Cheese's Timed Schales 1 it reads a LOWER BOUND (the chitinase had finished by the first read at 10 min), and on Timed Schales 2 it reports that the signal rose in a bleaching assay and that replicates scatter by more than the whole change; neither is published here. Haldane is fitted from five levels and its Ki reported as unbounded when no inhibition is seen. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/enzyme_kinetics.py"
+  },
+  "upstream": {
+    "project": "https://github.com/numpy/numpy, https://github.com/scipy/scipy and https://github.com/matplotlib/matplotlib",
+    "package": "numpy==2.5.5, scipy==1.18.1, matplotlib==3.11.2",
+    "licence": "BSD-3-Clause (NumPy, SciPy); Matplotlib licence (PSF-based)"
+  },
+  "inspired_by": [
+    "ICEKAT (Olp, Kurtz and Bhatt 2020, Biochemistry 59:2045), an interactive web tool: the initial rate as the slope over a stretch chosen from the data and shown; not wrapped, because it is a web application; nothing taken",
+    "enzyme-fit 0.1.0 (MIT): Michaelis-Menten beside Haldane, chosen by AIC; not wrapped, because it fits rates only, not progress curves, and brings pandas and typer for two curve_fit calls; nothing taken"
+  ],
+  "created": "2026-12-13"
+}

@@ -1,0 +1,14 @@
+The worked example of assay.kinetics is SYNTHETIC. No laboratory data of any installation is
+published here, and these are nobody's wells.
+
+examples/enzyme-progress.csv
+    Built by examples/enzyme-progress.BUILD.py (seeded, so it rebuilds byte for byte): one enzyme
+    at eight substrate levels, 5-400 uM, three replicate wells each, read every 2 minutes for 20
+    minutes as a product absorbance (0.010 per uM over a 0.045 baseline, 0.003 noise). The curves
+    are the integrated Michaelis-Menten equation (Lambert W), so the low levels run out and bend:
+
+        Vmax = 0.80 uM/min    Km = 50 uM
+
+    It is synthetic on purpose: because Vmax and Km are written down, the worked example checks
+    that the rates and the fit recover them, which no real assay can do. On this file the fit
+    reads Vmax 0.81 +/- 0.02 uM/min and Km 58 +/- 7 uM.

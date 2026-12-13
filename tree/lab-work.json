@@ -159,6 +159,30 @@
     "fit the growth curve from the plate reader",
     "does this plasmid slow growth"
    ]
+  },
+  {
+   "id": "enzyme-kinetics",
+   "name": "Enzyme kinetics",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "How fast an enzyme turns substrate into product: progress curves read over time, the initial rate taken from each, and the rate law (Vmax, Km, substrate inhibition) fitted across substrate levels.",
+   "question": null,
+   "includes": "timed colorimetric and fluorescent enzyme assays (p-nitrophenol release, reducing-sugar assays such as DNS and Schales, NADH absorbance), initial rates with their linear range, Michaelis-Menten and Haldane fits",
+   "excludes": "turning a signal into a concentration (see standard-curve), and cell growth over time (see growth-curve)",
+   "synonyms": [
+    "enzyme assay",
+    "Michaelis-Menten",
+    "initial velocity",
+    "Km and Vmax",
+    "enzyme activity",
+    "reaction rate"
+   ],
+   "phrases": [
+    "what are Km and Vmax for this enzyme",
+    "initial rate from the timed assay",
+    "is the chitinase active"
+   ]
   }
  ]
 }
