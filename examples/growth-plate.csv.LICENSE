@@ -1,0 +1,18 @@
+The worked example of assay.growth is SYNTHETIC. No laboratory data of any installation is
+published here, and these are nobody's wells.
+
+examples/growth-plate.csv
+    Built by examples/growth-plate.BUILD.py (seeded, so it rebuilds byte for byte): a plate
+    reader's kinetic run laid flat, a read every 15 minutes for 12 hours, three strains in three
+    replicate wells each and three blank wells. The curves are drawn from the Baranyi-Roberts
+    model, not from the modified Gompertz model the fitter uses, at known parameters:
+
+        parent           mu = 1.20 /h   lag 1.0 h   K = 1.20 OD (reached by 8 h)
+        plasmid-burden   mu = 0.60 /h   lag 2.0 h   K = 1.00 OD (not reached by 12 h)
+        still-growing    mu = 0.35 /h   lag 3.0 h   K = 1.50 OD (far from reached)
+
+    It is synthetic on purpose: because the true rates are written down, the worked example
+    checks that the fit recovers them, which no real run can do. On this file the pooled window
+    estimates are 1.10, 0.60 and 0.33 /h with lags 1.1, 2.1 and 2.5 h; the Gompertz mu is within
+    6% of the truth for every well; and the two strains that never level off get K as a lower
+    bound rather than a carrying capacity.

@@ -135,6 +135,30 @@
     "fit a loss rate from these colony counts",
     "is this par mutant less stable than the parent"
    ]
+  },
+  {
+   "id": "growth-curve",
+   "name": "Growth curve",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "A culture's optical density (or another cell-mass signal) read over time, and the numbers it is summarised by: lag, maximum specific growth rate, doubling time and carrying capacity.",
+   "question": null,
+   "includes": "plate-reader kinetic runs and flask OD600 time courses, blank subtraction, replicate wells pooled, growth models (Gompertz, logistic, Baranyi) and model-free estimates of the steepest stretch",
+   "excludes": "a single endpoint read of a plate (see plate-heatmap), converting a signal to a concentration (see standard-curve), and plasmid loss over generations (see stability-assay)",
+   "synonyms": [
+    "growth rate",
+    "doubling time",
+    "generation time",
+    "lag phase",
+    "kinetic OD600 read",
+    "growth kinetics"
+   ],
+   "phrases": [
+    "what is the doubling time of this strain",
+    "fit the growth curve from the plate reader",
+    "does this plasmid slow growth"
+   ]
   }
  ]
 }

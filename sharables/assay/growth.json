@@ -1,0 +1,61 @@
+{
+  "id": "assay.growth",
+  "type": "function",
+  "name": "A growth curve fitted: lag, growth rate, doubling time, carrying capacity",
+  "description": "fit a bacterial (or any microbial) growth curve from a plate reader's kinetic OD600 export or a flask time course: blank wells averaged and subtracted, replicate wells grouped by name ('parent rep1', 'parent rep2'), and for every well the maximum specific growth rate, doubling time, lag and carrying capacity, estimated two ways side by side -- the steepest straight stretch of ln(OD) (model-free, with the tangent-method lag) and the modified Gompertz model of Zwietering et al. 1990 with standard errors -- flagged where they disagree, where a well is still growing at its last read (K given as a lower bound), where there is no growth, and where the reads show no lag phase; replicates pooled as mean and SD; drawn as the reads on a log scale with each fit over them beside the specific growth rate along the run; writes a PNG",
+  "phrases": [
+    "fit the growth curve from the plate reader",
+    "what is the doubling time of this strain",
+    "maximum growth rate and lag time from OD600 over time",
+    "does this plasmid slow growth: compare growth rates",
+    "carrying capacity of the culture",
+    "growth kinetics from a Tecan kinetic run"
+  ],
+  "noun": "growth-curve",
+  "verb": "fit",
+  "entry": "python3 bin/growth_curve.py",
+  "returns": "a line counting wells, strains and reads and naming the time column and its unit; how the blank was subtracted; the floor below which reads are not used on the log scale; then per strain its inoculum and one line per well (window mu_max with its doubling time, where the steepest window sits, the tangent lag; the Gompertz mu and lag with standard errors and R^2; K, prefixed '>=' when it is a lower bound) with any flags indented under it, and a '=>' line pooling the wells as mean +/- SD; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/growth-plate.csv",
+        "--out",
+        "/tmp/assay-growth-example.png"
+      ],
+      "output": "9 well(s) in 3 strain(s), 49 reads over 0-12 h, every 15 min (time from 'Time (min)', in min)\nblank: 3 well(s) (blank rep1, blank rep2, blank rep3), mean 0.0451 OD, SD 0.0018; flat (drift +0.0006), so its run-wide mean is subtracted\nfloor: reads under 0.0054 OD above the blank are not used on the log scale\nparent: 3 well(s); inoculum 0.0068 OD above the blank (mean of 2 read(s) in the first 20 min of every well)\n    parent rep1: window mu 1.084/h (doubling 38 min) steepest 1 h at 2.75-3.75 h, lag 1.06 h; Gompertz mu 1.242 +/- 0.026/h, lag 1.41 +/- 0.07 h, R^2 0.9976; K 1.212 OD\n    parent rep2: window mu 1.134/h (doubling 37 min) steepest 1 h at 3.25-4.25 h, lag 1.20 h; Gompertz mu 1.216 +/- 0.026/h, lag 1.43 +/- 0.07 h, R^2 0.9977; K 1.205 OD\n    parent rep3: window mu 1.069/h (doubling 39 min) steepest 1 h at 2.75-3.75 h, lag 1.04 h; Gompertz mu 1.236 +/- 0.032/h, lag 1.28 +/- 0.10 h, R^2 0.9963; K 1.204 OD\n    => parent: mu_max 1.096 +/- 0.034/h (doubling 38 min), lag 1.10 +/- 0.09 h, K 1.207 +/- 0.005 OD (mean +/- SD over 3 wells, window estimates)\nplasmid-burden: 3 well(s); inoculum 0.0055 OD above the blank (mean of 2 read(s) in the first 20 min of every well)\n    plasmid-burden rep1: window mu 0.629/h (doubling 66 min) steepest 1.8 h at 4.75-6.5 h, lag 2.35 h; Gompertz mu 0.570 +/- 0.013/h, lag 2.43 +/- 0.17 h, R^2 0.9969; K >= 0.638 OD\n        still growing at the last read (0.28/h, 45% of mu_max): K is a lower bound\n    plasmid-burden rep2: window mu 0.563/h (doubling 74 min) steepest 1.7 h at 4.75-6.5 h, lag 1.90 h; Gompertz mu 0.576 +/- 0.021/h, lag 2.52 +/- 0.28 h, R^2 0.9915; K >= 0.637 OD\n        still growing at the last read (0.27/h, 48% of mu_max): K is a lower bound\n    plasmid-burden rep3: window mu 0.593/h (doubling 70 min) steepest 1.8 h at 5-6.75 h, lag 2.12 h; Gompertz mu 0.567 +/- 0.015/h, lag 2.46 +/- 0.19 h, R^2 0.9950; K >= 0.633 OD\n        still growing at the last read (0.27/h, 45% of mu_max): K is a lower bound\n    => plasmid-burden: mu_max 0.595 +/- 0.033/h (doubling 70 min), lag 2.12 +/- 0.23 h, K >= 0.636 +/- 0.002 OD (mean +/- SD over 3 wells, window estimates)\nstill-growing: 3 well(s); inoculum 0.0051 OD above the blank (mean of 2 read(s) in the first 20 min of every well)  [below the floor: the lag rests on an average of reads near the noise]\n    still-growing rep1: window mu 0.335/h (doubling 2.1 h) steepest 3 h at 7.75-10.75 h, lag 2.73 h; Gompertz mu 0.336 +/- 0.016/h, lag 3.70 +/- 0.43 h, R^2 0.9660; K >= 0.103 OD\n        still growing at the last read (0.31/h, 94% of mu_max): K is a lower bound\n    still-growing rep2: window mu 0.329/h (doubling 2.1 h) steepest 3.1 h at 9-12 h, lag 2.60 h; Gompertz mu 0.321 +/- 0.015/h, lag 2.71 +/- 0.60 h, R^2 0.9811; K >= 0.103 OD\n        still growing at the last read (0.33/h, 100% of mu_max): K is a lower bound\n    still-growing rep3: window mu 0.318/h (doubling 2.2 h) steepest 3 h at 7-10 h, lag 2.23 h; Gompertz mu 0.336 +/- 0.017/h, lag 3.34 +/- 0.44 h, R^2 0.9710; K >= 0.102 OD\n        still growing at the last read (0.31/h, 97% of mu_max): K is a lower bound\n    => still-growing: mu_max 0.327 +/- 0.009/h (doubling 2.1 h), lag 2.52 +/- 0.26 h, K >= 0.102 +/- 0.001 OD (mean +/- SD over 3 wells, window estimates)\n/tmp/assay-growth-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The table is CSV or TSV, one time column (the column named time, or the first; --time names another) and one column per well; the unit is read from the time column's header ('Time (min)', 'hours', 's') and a header that does not say refuses until --time-unit is given. Wells are grouped into strains by stripping a trailing 'rep1', '_r2', '#3' or by identical headers; a header like 'A1' is its own strain, so rename the columns to strain names first (xlsx/tables gets a workbook's sheet out). Columns whose name contains 'blank' are the blank; a flat blank is subtracted as its run-wide mean, a drifting one read by read; with no blank nothing is subtracted and the output says that mu_max and the lag are then underestimated. Reads under the floor (3 SD of the blank wells, at least 0.005 OD) are left off the log scale, and the steepest window is taken only over reads at least 4 times the floor: among many short windows of noisy low reads the steepest is a noise spike, which read a slow strain's mu_max at twice its true value before that rule. The window spans one e-fold at the Gompertz rate (1/mu, never under 1 h) unless --window gives hours; a fixed hour is noise for a strain doubling every two hours. The two estimates measure slightly different things: the window reads the steepest rate the culture actually reached, which on a strain that bends early into stationary phase is a little under the model's mu (on the worked example, 1.10 against a true 1.20/h), and the Gompertz lag runs late against a Baranyi curve. The inoculum is the mean of the reads in the first 20 minutes; when it is under the floor the lag rests on reads near the noise and the line says so. A Gompertz lag before the first read means the reads show no lag phase and is flagged. The worked example is SYNTHETIC (examples/growth-plate.BUILD.py, seeded, drawn from the Baranyi-Roberts model, not the fitted one): true mu 1.20, 0.60, 0.35/h and lag 1, 2, 3 h; pooled window estimates 1.10, 0.60, 0.33/h and lag 1.1, 2.1, 2.5 h, Gompertz mu within 6%. None of Pimar's OD600 workbooks found on 2026-12-13 is a kinetic run (each is one endpoint read of a plate), so no real lab run backs it yet. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/growth_curve.py"
+  },
+  "upstream": {
+    "project": "https://github.com/numpy/numpy, https://github.com/scipy/scipy and https://github.com/matplotlib/matplotlib",
+    "package": "numpy==2.5.5, scipy==1.18.1, matplotlib==3.11.2",
+    "licence": "BSD-3-Clause (NumPy, SciPy); Matplotlib licence (PSF-based)"
+  },
+  "inspired_by": [
+    "growthcurves 0.10.0 (biosustain, GPL-3.0-or-later): its two families of estimate, a parametric model beside a sliding window on ln(OD), kept side by side here; not wrapped, because its licence is not permissive and it brings plotly, pyod and numba; nothing taken",
+    "Zwietering, Jongenburger, Rombouts and van 't Riet 1990, Appl Environ Microbiol 56:1875, for the reparameterised Gompertz model whose parameters are mu_max, lag and asymptote",
+    "croissance 1.2.0 (Apache-2.0), tried and not used: on the 13-read examples/growth-curve.csv it read 2-6 h as one growth phase at 0.245/h where the steepest stretch is about 1.6/h"
+  ],
+  "created": "2026-12-13"
+}
