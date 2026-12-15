@@ -1,0 +1,17 @@
+The worked example of image.heic-convert holds no photograph. No image of any lab, gel,
+plate or person is published here.
+
+examples/checkpoint-photo.heic
+    A DRAWN picture, written by examples/checkpoint-photo.BUILD.py: a dark background with a
+    ladder lane and two sample lanes painted as bright bands with matplotlib, in the shape a
+    student's gel checkpoint photo takes, then encoded to HEIC by macOS's own `sips`. It is a
+    genuine HEIC file -- which is the whole point of the example, since the capability's job is
+    to decode one -- and it is a photograph of nothing.
+
+    Written in this repository, so it carries this repository's licence (see LICENSE at the
+    root). The drawing is made by the BUILD script and owes nothing to any other work.
+
+    The real photographs this capability was built for -- the Tlib3 gel and transform
+    checkpoints, and the pP6 plate photos -- are students' work in a private repository and are
+    not published here. They were used to test it and are named, without their contents, in
+    log/exospection/2026-12-15-WRAP.md of the installation that built it.

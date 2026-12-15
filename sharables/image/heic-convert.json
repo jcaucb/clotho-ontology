@@ -1,0 +1,45 @@
+{
+  "id": "image.heic-convert",
+  "type": "function",
+  "name": "iPhone HEIC photos turned into PNG or JPEG",
+  "description": "convert a phone's HEIC or HEIF photos into PNG or JPEG that the plate, gel and colony tools can actually open: one file or a whole checkpoint folder searched for .heic and .HEIC, each written under an output directory with the same stem, optionally shrunk so its longest edge is a given number of pixels, turned by a quarter turn when a photo was taken on its side, and JPEG quality chosen; every line says the photo's format and pixel size, whether it carried an EXIF orientation tag or was written as stored, and where it went; a photo that cannot be read is named with the decoder's reason and counted, never silently dropped",
+  "phrases": [
+    "convert this HEIC to PNG",
+    "my phone photos are HEIC and the tool cannot read them",
+    "turn the checkpoint photos into something I can open",
+    "iPhone photo to JPEG",
+    "batch convert a folder of HEIC gel photos"
+  ],
+  "noun": "image",
+  "verb": "convert",
+  "entry": "python3 bin/heic_convert.py",
+  "returns": "one line per photo (its format, its pixel size and the size it was written at, whether an orientation tag was applied or it was written as stored, the kibibytes written and the output path), a COULD NOT CONVERT line with the decoder's reason for any it failed on, then a closing count of converted, already there and unreadable; exit 1 when any photo failed",
+  "examples": [
+    {
+      "input": [
+        "examples/checkpoint-photo.heic",
+        "--out-dir",
+        "/tmp/exh2",
+        "--max-edge",
+        "900"
+      ],
+      "output": "checkpoint-photo.heic: heic 1280x960 -> 900x675, no orientation tag, so written as stored, 773 KiB written to /tmp/exh2/checkpoint-photo.png\n1 converted, 0 already there, 0 could not be read\n"
+    }
+  ],
+  "notes": "THIS NEEDS macOS. HEIC is decoded by the system's own `sips` and by nothing else, so on a machine without it the command REFUSES and says the photos were not read -- which is deliberately different from reporting them unreadable. On Linux, libheif's heif-convert does the same job; it is LGPL, which is why it is not wrapped here, and the refusal names it. ORIENTATION IS ONLY AS GOOD AS THE FILE: sips applies an EXIF orientation tag where there is one, and a photo with no tag is written exactly as stored, which may be on its side -- every line says which happened, because upright is not something this can promise. Real case: Pimar's Tlib3 gel checkpoint photo IMG_6808.HEIC carries NO orientation tag and is stored on its side, so it converts sideways and needs --rotate, chosen by a person who has looked at it. --out-dir is created if absent; an output already there is left alone and counted unless --overwrite. A directory argument is searched ONE level deep only, which is the shape of a checkpoint folder; nested folders must be named individually. --quality applies to JPEG only and is ignored for PNG. PNG of a 12-megapixel photo is large (a 4032x3024 gel photo came out at 2 MiB even shrunk to 1600 px); --format jpeg where the file size matters and the analysis does not need lossless pixels. Needs no Python packages at all -- standard library plus sips -- so unlike the drawing capabilities here it runs on an interpreter older than 3.12.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.9",
+      "install": []
+    },
+    "entry": "python3 bin/heic_convert.py"
+  },
+  "upstream": {
+    "project": "https://support.apple.com/guide/terminal/",
+    "package": "none -- macOS `sips`, which ships with the operating system",
+    "licence": "n/a: nothing is installed and no upstream code is copied",
+    "note": "DIY. Every HEIC decoder on PyPI was ruled out on licence: pillow-heif 1.9.0's own code is BSD-3-Clause but its dist-info LICENSES_bundled.txt states 'License for pillow-heif binary wheels: GPLv2, due to base library licenses' (libheif and libde265 LGPLv3, x265 GPLv2), and the wheel is what the runner would install. See the 2026-12-15 wrap record."
+  },
+  "created": "2026-12-15"
+}
