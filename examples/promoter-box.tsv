@@ -1,0 +1,50 @@
+# A SYNTHETIC freezer box, built by examples/promoter-box.BUILD.py.
+# The part names are the public Anderson promoter family (see
+# examples/anderson-promoters.fasta.LICENSE); the box is not anybody's.
+# Two tubes at the end carry no well: in the box, position not tracked.
+
+>box promoter-box 9x9
+
+box	row	col	well	construct	label	concentration	clone	host	verified	verified-on
+promoter-box	0	0	A1	BBa_J23100	BBa_J23100 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	0	0	A1	BBa_J23100	BBa_J23100 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	0	1	A2	BBa_J23101	BBa_J23101 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	0	2	A3	BBa_J23101	BBa_J23101 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	0	3	A4	BBa_J23102	BBa_J23102 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	0	4	A5	BBa_J23102	BBa_J23102 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	0	5	A6	BBa_J23103	BBa_J23103 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	0	6	A7	BBa_J23103	BBa_J23103 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	0	7	A8	BBa_J23104	BBa_J23104 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	0	8	A9	BBa_J23104	BBa_J23104 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	1	0	B1	BBa_J23105	BBa_J23105 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	1	1	B2	BBa_J23105	BBa_J23105 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	1	2	B3	BBa_J23106	BBa_J23106 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	1	3	B4	BBa_J23106	BBa_J23106 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	1	4	B5	BBa_J23107	BBa_J23107 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	1	5	B6	BBa_J23107	BBa_J23107 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	1	6	B7	BBa_J23108	BBa_J23108 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	1	7	B8	BBa_J23108	BBa_J23108 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	1	8	B9	BBa_J23109	BBa_J23109 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	2	0	C1	BBa_J23109	BBa_J23109 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	2	1	C2	BBa_J23110	BBa_J23110 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	2	2	C3	BBa_J23110	BBa_J23110 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	2	3	C4	BBa_J23111	BBa_J23111 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	2	4	C5	BBa_J23111	BBa_J23111 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	2	5	C6	BBa_J23112	BBa_J23112 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	2	6	C7	BBa_J23112	BBa_J23112 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	2	7	C8	BBa_J23113	BBa_J23113 glycerol	-80 glycerol	1	DH10B	position+label	2026-12-15
+promoter-box	2	8	C9	BBa_J23113	BBa_J23113 miniprep	miniprep	1	DH10B	position+label	2026-12-15
+promoter-box	3	0	D1	BBa_J23114	BBa_J23114 glycerol	-80 glycerol	1	DH10B		
+promoter-box	3	1	D2	BBa_J23114	BBa_J23114 miniprep	miniprep	1	DH10B		
+promoter-box	3	2	D3	BBa_J23115	BBa_J23115 glycerol	-80 glycerol	1	DH10B		
+promoter-box	3	3	D4	BBa_J23115	BBa_J23115 miniprep	miniprep	1	DH10B		
+promoter-box	3	4	D5	BBa_J23116	BBa_J23116 glycerol	-80 glycerol	1	DH10B		
+promoter-box	3	5	D6	BBa_J23116	BBa_J23116 miniprep	miniprep	1	DH10B		
+promoter-box	3	6	D7	BBa_J23117	BBa_J23117 glycerol	-80 glycerol	1	DH10B		
+promoter-box	3	7	D8	BBa_J23117	BBa_J23117 miniprep	miniprep	1	DH10B		
+promoter-box	3	8	D9	BBa_J23118	BBa_J23118 glycerol	-80 glycerol	1	DH10B		
+promoter-box	4	0	E1	BBa_J23118	BBa_J23118 miniprep	miniprep	1	DH10B		
+promoter-box	4	1	E2	BBa_J23119	BBa_J23119 glycerol	-80 glycerol	1	DH10B		
+promoter-box	4	2	E3	BBa_J23119	BBa_J23119 miniprep	miniprep	1	DH10B		
+promoter-box				BBa_J23119	BBa_J23119 backup	-80 glycerol	2	DH10B		
+promoter-box				BBa_J23100	BBa_J23100 backup	-80 glycerol	2	DH10B		

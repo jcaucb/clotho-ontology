@@ -1,0 +1,17 @@
+The worked example of inventory.box-map holds no laboratory data of any installation. No
+real freezer box, of any lab, is published here.
+
+examples/promoter-box.tsv
+    A SYNTHETIC freezer box, written by examples/promoter-box.BUILD.py. The box, its layout,
+    its clones, hosts and verified marks are invented for the example: they describe nobody's
+    freezer.
+
+    The tube NAMES are public part identifiers: BBa_J23100 through BBa_J23119, the Anderson
+    constitutive promoter family (J. Christopher Anderson, iGEM 2006), as held by the iGEM
+    Registry of Standard Biological Parts. They are the same parts as
+    examples/anderson-promoters.fasta, whose LICENSE file carries the Registry's terms:
+    Creative Commons Attribution 4.0 International (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/legalcode). Attribution: iGEM Foundation,
+    Registry of Standard Biological Parts, parts BBa_J23100-BBa_J23119.
+
+    Only the names are used here; no sequence is reproduced in this file.

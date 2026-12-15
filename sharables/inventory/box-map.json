@@ -1,0 +1,60 @@
+{
+  "id": "inventory.box-map",
+  "type": "function",
+  "name": "A freezer box drawn as its grid of labelled wells",
+  "description": "draw one freezer box, cryo box or tube rack as the grid a person opens, every well written with the tube in it: a box file (one row per tube, with a well such as A1 or row and col columns, and any of construct, label, side-label, clone, host, concentration, verified) or any CSV or TSV with a well column and a column of names, laid out at the box's own geometry (9x9 by default, or whatever its '>box NAME 9x9' line or --size says), empty wells drawn empty, two tubes in one well shown with a count rather than one overwriting the other, tubes recorded in the box with no well listed under the grid instead of being placed or dropped, and --find marking the wells of the tubes you are going to the freezer for and naming the ones this box does not hold; prints the box, its geometry, the count of tubes, wells used and wells empty, then every well's tubes with their verified status; writes a PNG",
+  "phrases": [
+    "which well is this plasmid in",
+    "draw the box so I can find the tubes",
+    "what is in this freezer box",
+    "make me a box map to take to the -80",
+    "where are these strains in the box",
+    "print the freezer box grid"
+  ],
+  "noun": "freezer-box",
+  "verb": "draw",
+  "entry": "python3 bin/box_map.py",
+  "returns": "a line naming the box, its geometry, how many tubes are placed in how many wells and how many wells are empty; a line counting the notes the file carries above its tubes and quoting the first; one line per tube under its well (the name, its clone and concentration where given, and its verified status where recorded), wells sharing more than one tube flagged under them, a '<=' against every tube named by --find; then the tubes in the box with no well recorded; then a NOT IN THIS BOX line per --find the box does not hold; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/promoter-box.tsv",
+        "--find",
+        "BBa_J23119",
+        "--find",
+        "BBa_J23150",
+        "--out",
+        "/tmp/promoter-box-example.png"
+      ],
+      "output": "promoter-box: 9x9, 40 tube(s) placed in 39 well(s), 42 well(s) empty\nthe file carries 4 line(s) of note above the tubes; first: A SYNTHETIC freezer box, built by examples/promoter-box.BUILD.py.\n  A1  BBa_J23100 (1, -80 glycerol) [verified: position+label]\n      BBa_J23100 (1, miniprep) [verified: position+label]\n      ^ 2 tubes share A1; the file says so and the picture shows the first with a count\n  A2  BBa_J23101 (1, -80 glycerol) [verified: position+label]\n  A3  BBa_J23101 (1, miniprep) [verified: position+label]\n  A4  BBa_J23102 (1, -80 glycerol) [verified: position+label]\n  A5  BBa_J23102 (1, miniprep) [verified: position+label]\n  A6  BBa_J23103 (1, -80 glycerol) [verified: position+label]\n  A7  BBa_J23103 (1, miniprep) [verified: position+label]\n  A8  BBa_J23104 (1, -80 glycerol) [verified: position+label]\n  A9  BBa_J23104 (1, miniprep) [verified: position+label]\n  B1  BBa_J23105 (1, -80 glycerol) [verified: position+label]\n  B2  BBa_J23105 (1, miniprep) [verified: position+label]\n  B3  BBa_J23106 (1, -80 glycerol) [verified: position+label]\n  B4  BBa_J23106 (1, miniprep) [verified: position+label]\n  B5  BBa_J23107 (1, -80 glycerol) [verified: position+label]\n  B6  BBa_J23107 (1, miniprep) [verified: position+label]\n  B7  BBa_J23108 (1, -80 glycerol) [verified: position+label]\n  B8  BBa_J23108 (1, miniprep) [verified: position+label]\n  B9  BBa_J23109 (1, -80 glycerol) [verified: position+label]\n  C1  BBa_J23109 (1, miniprep) [verified: position+label]\n  C2  BBa_J23110 (1, -80 glycerol) [verified: position+label]\n  C3  BBa_J23110 (1, miniprep) [verified: position+label]\n  C4  BBa_J23111 (1, -80 glycerol) [verified: position+label]\n  C5  BBa_J23111 (1, miniprep) [verified: position+label]\n  C6  BBa_J23112 (1, -80 glycerol) [verified: position+label]\n  C7  BBa_J23112 (1, miniprep) [verified: position+label]\n  C8  BBa_J23113 (1, -80 glycerol) [verified: position+label]\n  C9  BBa_J23113 (1, miniprep) [verified: position+label]\n  D1  BBa_J23114 (1, -80 glycerol)\n  D2  BBa_J23114 (1, miniprep)\n  D3  BBa_J23115 (1, -80 glycerol)\n  D4  BBa_J23115 (1, miniprep)\n  D5  BBa_J23116 (1, -80 glycerol)\n  D6  BBa_J23116 (1, miniprep)\n  D7  BBa_J23117 (1, -80 glycerol)\n  D8  BBa_J23117 (1, miniprep)\n  D9  BBa_J23118 (1, -80 glycerol)\n  E1  BBa_J23118 (1, miniprep)\n  E2  BBa_J23119 (1, -80 glycerol) <=\n  E3  BBa_J23119 (1, miniprep) <=\n2 tube(s) in this box with no well recorded, so not placed:\n  BBa_J23119 (2, -80 glycerol) <=\n  BBa_J23100 (2, -80 glycerol)\nNOT IN THIS BOX: BBa_J23150\n/tmp/promoter-box-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. A BLANK WELL IS NOT A MISSING TUBE: a tube whose well cell is empty is in the box with its position untracked, which is the truth for a box with no rim markers, and it is listed under the grid rather than placed somewhere plausible. Likewise an empty cell in the grid is a well the file records nothing in, which is a fact about the file and not a claim that the well is physically empty. --find matches the whole label case-insensitively and does not match substrings, so 'MC1061' finds the tube called MC1061 and not MC1061_pAC-TetInv_I13521; a tube it does not find is reported as NOT IN THIS BOX, which only ever means not in THIS file. Row and col columns count from zero, the well column from one (A1). Geometry comes from the file's '>box NAME 9x9' line when it has one, else from the furthest tube rounded up to a common box shape, so a sparsely filled box may draw smaller than it is: give --size when it matters. A well naming a position outside the geometry is moved to the untracked list and counted there rather than being dropped. The cell text is wrapped to about three short lines and truncated with an ellipsis, so a very long construct name is readable in the listing and abbreviated in the picture. The worked example is SYNTHETIC (examples/promoter-box.BUILD.py): the part names are the public Anderson promoter family, the arrangement is made up to exercise a shared well, two untracked tubes and a mixture of verified and unverified cells. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/box_map.py"
+  },
+  "upstream": {
+    "project": "https://matplotlib.org/",
+    "package": "matplotlib==3.11.2",
+    "licence": "Matplotlib licence (PSF-based)",
+    "note": "DIY: the drawing is matplotlib rectangles and text written here. Inspired by wellmap (kalekundert), which generates a plate picture from a declarative layout file, and by the printable freezer box-map builders; none of them was wrapped -- see the 2026-12-15 wrap record for why."
+  },
+  "created": "2026-12-15"
+}
