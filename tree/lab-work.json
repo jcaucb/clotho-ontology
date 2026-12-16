@@ -183,6 +183,31 @@
     "initial rate from the timed assay",
     "is the chitinase active"
    ]
+  },
+  {
+   "id": "dose-response",
+   "name": "Dose-response",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "A series of concentrations of one agent against the response it produces, fitted to a sigmoid so the concentration giving half the maximum effect - the EC50 or IC50 - and the steepness of the transition can be stated.",
+   "question": null,
+   "includes": "inducer titrations, drug and antibiotic potency, endotoxin or agonist activity on a reporter line, growth inhibition and killing curves; Hill fits, EC50, IC50, LD50, potency comparisons and fold shifts between preparations",
+   "excludes": "an assay's calibration of known standards used to read unknown concentrations (see standard-curve), and an enzyme's rate against substrate (see enzyme-kinetics)",
+   "synonyms": [
+    "dose response curve",
+    "EC50",
+    "IC50",
+    "LD50",
+    "potency",
+    "Hill curve",
+    "titration curve",
+    "concentration-response"
+   ],
+   "phrases": [
+    "fit a dose response curve and give me the EC50",
+    "how much weaker is this preparation"
+   ]
   }
  ]
 }

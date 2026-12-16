@@ -1,0 +1,50 @@
+{
+  "id": "assay.dose-response",
+  "type": "function",
+  "name": "A dose-response fitted, with its midpoint, and drawn",
+  "description": "fit a dose-response series (an inducer, a drug, an antibiotic, an endotoxin preparation against a reporter, killing or growth) to a four-parameter Hill curve and report its midpoint - the EC50 or IC50 - with a 95% confidence interval when independent experiments are given, the Hill slope and R^2, replicates averaged and each experiment fitted on its own; several curves in one table are fitted together and drawn on one log concentration axis, and --reference reports every other compound's midpoint as a fold shift from the named one, so a potency difference is a number and a picture rather than an eyeball call; a midpoint outside the concentrations tested, a curve too shallow to be a transition and a response that does not move with dose at all are each named rather than returned as a potency; writes a PNG",
+  "phrases": [
+    "fit a dose response curve and give me the EC50",
+    "IC50 from this drug titration",
+    "how much weaker is this preparation than the wild-type LPS",
+    "Hill slope and midpoint of my induction series",
+    "plot the dose response curves for these compounds together",
+    "EC50 with a confidence interval from three experiments"
+  ],
+  "noun": "dose-response",
+  "verb": "fit",
+  "entry": "python3 bin/dose_response.py",
+  "returns": "a line counting readings and curves and naming the columns used, with rows left out (zero or negative concentrations, unreadable rows) counted; one line per curve with its midpoint, its 95% confidence interval or standard error, Hill slope and R^2; a flag line for EXTRAPOLATED, SHALLOW, NO TRANSITION or a fitter warning; with --reference, one line per other curve with its fold shift; then the path of the PNG written",
+  "examples": [
+    {
+      "input": ["examples/tlr4-reporter-dose-response.csv", "--units", "ng/mL", "--reference", "LPS E. coli O111:B4", "--response-label", "OD630 (SEAP reporter)", "--out", "/tmp/dose-response-example.png"],
+      "output": "108 readings, 2 curve(s), columns compound, concentration (ng/mL), response (OD630), experiment\nLPS E. coli O111:B4: midpoint 0.292 ng/mL, 95% CI 0.192-0.444 ng/mL from 3 experiments; Hill slope 1.17; R^2 0.9985\nlipid A hexa-acyl variant: midpoint 6.43 ng/mL, 95% CI 4-10.3 ng/mL from 3 experiments; Hill slope 0.989; R^2 0.9981\nlipid A hexa-acyl variant vs LPS E. coli O111:B4: 22-fold weaker (6.43 vs 0.292 ng/mL)\n/tmp/dose-response-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The table is CSV or TSV with a header, one row per reading; columns are found by name (compound/sample/name/strain/condition, conc/concentration/dose, response/signal/absorbance/od/fluorescence/value, experiment/run/day) or given with --compound, --conc, --response, --experiment, and a missing column refuses (exit 1). A CONFIDENCE INTERVAL NEEDS AN --experiment COLUMN with two or more independent runs: with one run the line carries the fit's standard error and says so, because an interval across replicate wells of one plate would be a claim about pipetting, not about the measurement. Concentrations must be positive - the zero-dose or no-drug rows are counted and left out, since a log axis cannot carry them, so a bottom plateau has to come from the lowest real doses. Four parameters need more than four concentrations: a short series is reported as FIT FAILED with the fitter's own reason and exit 1 when nothing at all fitted. A flat series fits and reports R^2 nan, which is printed as NO TRANSITION; its midpoint is an artefact. Potencies compared across curves are only comparable when the response was read the same way, which the tool cannot check.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "bindcurve==0.3.0",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pandas==3.1.2",
+        "pillow==13.0.0",
+        "pyparsing==3.3.4",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/dose_response.py"
+  },
+  "upstream": {"project": "https://github.com/choutkaj/bindcurve", "package": "bindcurve==0.3.0", "licence": "MIT"},
+  "created": "2026-12-16"
+}

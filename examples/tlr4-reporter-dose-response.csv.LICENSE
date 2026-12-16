@@ -1,0 +1,15 @@
+The worked example of assay.dose-response holds no laboratory data of any installation. No
+real assay, of any lab, is published here.
+
+examples/tlr4-reporter-dose-response.csv
+    A SYNTHETIC dose-response series, written by
+    examples/tlr4-reporter-dose-response.csv.BUILD.py with a fixed seed (20261216), so the
+    example reproduces exactly. Two endotoxin preparations read on a TLR4 reporter line, three
+    independent experiments each, two wells per concentration. The responses are drawn from a
+    Hill curve with added noise: they describe nobody's experiment and are not a measurement of
+    either preparation.
+
+    The compound names are the ordinary names of commercially available reagents and carry no
+    data: "LPS E. coli O111:B4" and "lipid A hexa-acyl variant". The potency difference written
+    into the generator (about twenty-fold) is a plausible shape for such a comparison, not a
+    reported value from any paper.
