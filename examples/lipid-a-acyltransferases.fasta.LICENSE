@@ -1,0 +1,22 @@
+The worked example of sequence.tree holds only public sequence. No laboratory data of any
+installation is published here.
+
+examples/lipid-a-acyltransferases.fasta
+    Seven UniProtKB/Swiss-Prot entries, fetched unchanged on 2026-12-16 from
+    https://rest.uniprot.org/uniprotkb/<accession>.fasta:
+      P24205  LPXM_ECOLI   lipid A myristoyltransferase LpxM (MsbB), E. coli K-12
+      O06659  LPXM2_SHIFL  lipid A acyltransferase 2 (MsbB2), Shigella flexneri
+      P59198  LPXM1_SHIFL  lipid A acyltransferase 1 (MsbB1), Shigella flexneri
+      P44567  LPXM_HAEIN   lipid A acyltransferase LpxM, Haemophilus influenzae Rd
+      P0ACV0  LPXL_ECOLI   lipid A lauroyltransferase LpxL (HtrB), E. coli K-12
+      P0ACV1  LPXL_ECO57   lipid A lauroyltransferase LpxL (HtrB), E. coli O157:H7
+      P45239  LPXL_HAEIN   lipid A acyltransferase LpxL, Haemophilus influenzae Rd
+
+    Two subfamilies of one acyltransferase family, chosen because the right answer is known
+    and checkable: the four LpxM/MsbB myristoyltransferases should fall on one side and the
+    three LpxL/HtrB lauroyltransferases on the other, and the two E. coli LpxL entries (K-12
+    and O157:H7) have identical sequences, which the tool reports as IDENTICAL.
+
+    UniProtKB is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/). Attribution: The UniProt Consortium,
+    UniProtKB entries P24205, O06659, P59198, P44567, P0ACV0, P0ACV1 and P45239.

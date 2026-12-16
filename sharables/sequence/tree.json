@@ -1,0 +1,48 @@
+{
+  "id": "sequence.tree",
+  "type": "function",
+  "name": "A tree built from a set of related sequences and drawn",
+  "description": "build a tree from a set of related sequences (homologues of one gene across species, the members of a part library, the clones of one design, protein or DNA) and draw it: every pair aligned and the distance taken as the fraction of aligned columns that differ, neighbour-joining or UPGMA, the tree ladderized and drawn with its branch lengths on a distance axis, optionally written as Newick for another tool; prints the closest and farthest pair as percentages, names pairs that are IDENTICAL (a tree cannot separate them) and warns when pairs differ at about the level two unrelated sequences would, where branch lengths stop meaning much; reads FASTA, GenBank or a table with a name and a sequence column; writes a PNG",
+  "phrases": [
+    "build a phylogenetic tree from these sequences",
+    "how are these homologues related",
+    "draw a tree of my part library members",
+    "neighbour joining tree from a FASTA file",
+    "which two of these sequences are closest",
+    "newick tree from a set of protein sequences"
+  ],
+  "noun": "sequence",
+  "verb": "relate",
+  "entry": "python3 bin/seq_tree.py",
+  "returns": "a line counting the sequences, their kind and length range and the pairwise alignments done; the closest and the farthest pair with the percentage of aligned columns that differ; an IDENTICAL line per indistinguishable pair and an UNRELATED-LEVEL DISTANCES block when pairs are as different as unrelated sequences; the path of the Newick file when --newick was given; then the path of the PNG written",
+  "examples": [
+    {
+      "input": ["examples/lipid-a-acyltransferases.fasta", "--out", "/tmp/seq-tree-example.png"],
+      "output": "7 sequences, protein, lengths 306-323; distances from all 21 pairwise alignments\nclosest pair LPXL_ECO57 and LPXL_ECOLI: 0.0% of aligned columns differ\nfarthest pair LPXL_HAEIN and LPXM2_SHIFL: 74.5% differ\nIDENTICAL - LPXL_ECO57 and LPXL_ECOLI differ at no aligned column; the tree cannot separate them\n/tmp/seq-tree-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Fewer than three sequences refuses (exit 1). THE DISTANCES ARE PAIRWISE, NOT FROM ONE MULTIPLE ALIGNMENT: each pair is aligned on its own (global; BLOSUM62 for protein, match/mismatch for DNA), which needs no external aligner binary and is what makes this runnable anywhere, but it is not what a publication-grade phylogeny does - for a paper, align the family once with MUSCLE or MAFFT and build the tree from that alignment. The work is quadratic in the number of sequences: 7 sequences of ~320 residues take about 4 seconds, 20 short DNA sequences about the same, and a hundred long ones will be slow. A TREE IS ALWAYS DRAWN, even from sequences with no relationship at all - the UNRELATED-LEVEL DISTANCES block is the only thing that says so, and the threshold it uses (55% of columns differing for DNA, 80% for protein) is a rule of thumb. There is no bootstrapping, so no support values: a branch here is not evidence about a branch. Names come from the FASTA id, with a UniProt-style sp|ACC|NAME shortened to NAME; duplicate names are made unique with #2, #3.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.4",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/seq_tree.py"
+  },
+  "upstream": {"project": "https://github.com/biopython/biopython", "package": "biopython==1.88", "licence": "BSD-3-Clause (Biopython, by its dual licence)"},
+  "created": "2026-12-16"
+}
