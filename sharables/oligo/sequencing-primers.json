@@ -1,0 +1,46 @@
+{
+  "id": "oligo.sequencing-primers",
+  "type": "function",
+  "name": "A sequencing primer picked, out of stock, for where a product differs from its template",
+  "description": "work out which primers already in the freezer confirm a construct: align the product against the parent it was built from, report every place they differ (point changes, inserts, deletions) in the product's own coordinates, then find where each stock oligo would prime on the product and report, per difference, how many of its bases each primer actually reads inside a Sanger read's usable window and how far from its 3' end it sits; names the oligos that prime at more than one place as AMBIGUOUS and those that do not prime at all, then gives the SMALLEST set of reads that confirms everything, found by exact search rather than greedily, and says plainly which bases nothing in stock reaches so a new primer can be ordered; reads GenBank (including ApE's dialect) or FASTA, and an oligo order file or FASTA as the stock",
+  "phrases": [
+    "which primer should I use to sequence this clone",
+    "do we already have a primer that covers this mutation",
+    "pick a sequencing primer for my construct",
+    "what differs between this product and its template, and can I read it",
+    "which of our oligos confirms this insert",
+    "how many reads do I need to confirm this plasmid",
+    "is this primer close enough to the mutation to read it"
+  ],
+  "noun": "oligo",
+  "verb": "select",
+  "entry": "python3 bin/seq_primers.py",
+  "returns": "a line naming both molecules with their lengths, topology and the size of the stock; the differences numbered in product coordinates with what each is and what changed; a count of the stock oligos that prime once, more than once or not at all, with the ambiguous ones named; per difference, the primers that read any of it, each with the bases from its 3' end and how many of the difference's bases it reads; then a PICK line giving the smallest set of reads that covers everything, and a NOT COVERED line naming any bases nothing in stock reaches",
+  "examples": [
+    {
+      "input": ["examples/puc19-is1-clone.gb", "examples/puc19.gb", "--oligos", "examples/stock-primers.txt"],
+      "output": "pUC19-IS1 3,454 bp circular vs SYNPUC19CV 2,686 bp circular; 11 oligo(s) in stock\n2 difference(s) from the template, in pUC19-IS1 coordinates:\n  1. 397-1,164  +768 bp  product GGTAATGACTCCAACTTATTGATAGTGTTT / template -\n  2. 2,829-2,829  1 nt changed  product A / template T\nOf 11 stock oligos: 8 prime once on the product, 0 prime at more than one place, 3 do not prime\nDifference 1 (768 bp), no single primer reads all 768 bp; together they do:\n    M13F-20        forward strand, 2 bases from its 3' end, reads 651 of 768 bp\n    M13F-40        forward strand, 22 bases from its 3' end, reads 651 of 768 bp\n    M13R           reverse strand, 69 bases from its 3' end, reads 632 of 768 bp\n    M13R-48        reverse strand, 82 bases from its 3' end, reads 619 of 768 bp\n    pBRrevBam      forward strand, 102 bases from its 3' end, reads 599 of 768 bp\n    pBRforEco      reverse strand, 551 bases from its 3' end, reads 150 of 768 bp\nDifference 2 (1 bp), 1 primer(s) read all 1 bp of it:\n    AmpR-promoter  forward strand, 558 bases from its 3' end, reads 1 of 1 bp\nPICK: M13R (difference 1); pBRrevBam (difference 1); AmpR-promoter (difference 2)\nEvery difference is confirmed by 3 read(s).\n"
+    }
+  ],
+  "notes": "WHAT COUNTS AS PRIMING IS AN EXACT MATCH OF THE 3' --anchor BASES (18 by default), nothing else. A polymerase needs a perfect 3' end, so this rules out non-candidates cheaply, but it means a primer with a single mismatch in its last 18 bases is reported as not priming when in practice it often would, and no Tm, GC or secondary structure is considered at all: a primer this says will work may still fail at the bench for a reason this does not look at. Lower --anchor to be more permissive, but below about 12 it starts reporting chance matches. THE READ WINDOW IS A CONVENTION, NOT A MEASUREMENT: --window defaults to 50:700, meaning the usable part of a Sanger read starts 50 bases from the primer's 3' end and ends at 700. Your service's reads may be better or worse, and the whole COVERED/NOT COVERED judgement moves with that number. TOPOLOGY COMES FROM THE GENBANK LOCUS LINE, and ApE writes 'linear' for plenty of real plasmids: pass --circular when you know better, because on a circle a difference near base 1 may be reachable from a primer near the end and is otherwise reported as unreachable. The alignment is a full global pairwise alignment, which is quadratic: two 3 kb plasmids take about a second, two 50 kb ones will take minutes and a chromosome is out of reach. A circular template is rotated onto the product by a shared 30-mer first; when no unique anchor is shared the run says COULD NOT ROTATE and the differences it then reports may be an artefact of where the two files happen to start, so read that line before the differences. DIFFERENCES WITHIN --merge (10) BASES ARE REPORTED AS ONE, so a cluster of changes is one entry; raise it for a scattered region, lower it to split them. The smallest covering set is found by trying combinations up to six primers and falls back to a greedy choice beyond that, so with a very large stock the PICK may not be minimal. It picks from what you give it and never designs a primer: NOT COVERED means order one.",
+  "requires": [
+    {"path": "the product and the template as separate files", "note": "this compares two molecules; it cannot infer the parent of a single map"}
+  ],
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "numpy==2.5.5"
+      ]
+    },
+    "entry": "python3 bin/seq_primers.py"
+  },
+  "upstream": {
+    "project": "https://github.com/biopython/biopython",
+    "package": "biopython==1.88",
+    "licence": "BSD-3-Clause (Biopython, by its dual licence)"
+  },
+  "created": "2026-12-17"
+}

@@ -1,0 +1,32 @@
+The worked-example files of oligo.sequencing-primers hold only public sequence and published
+primer sequences. No laboratory data of any installation is published here.
+
+examples/puc19-is1-clone.gb
+    CONSTRUCTED by examples/puc19-is1-clone.BUILD.py from two public GenBank records already in
+    this directory, by two operations that are ordinary bench work done here in software:
+
+      1. the IS1 element of GenBank U00096 (E. coli K-12 MG1655; examples/ecoli-is1-region.gb,
+         its annotated mobile_element, 768 bp) inserted at pUC19's unique EcoRI site in the
+         multiple cloning site;
+      2. one silent third-base change in bla, 1.9 kb away, which the BUILD script checks leaves
+         the beta-lactamase translation byte-identical.
+
+    The parent vector is GenBank L09137.2 (cloning vector pUC19c, complete sequence;
+    examples/puc19.gb), published by Yanisch-Perron, Vieira & Messing, Gene 33:103-119 (1985).
+
+    It is a constructed molecule, not a plasmid anybody holds in a freezer. It was built this
+    way because the right answer is known and checkable: the two differences are 1.9 kb apart,
+    so no single Sanger read reaches both, and the insert at 768 bp is longer than one read's
+    usable window, so even it needs two reads coming in from opposite ends. The point of the
+    example is the tool saying so.
+
+examples/stock-primers.txt
+    Eleven sequencing primers by their published names and sequences — the M13 forward and
+    reverse family, the pBR322/pUC vector primers, the AmpR promoter primer, and T7, T3 and SP6.
+    These are decades-old common knowledge, listed by every oligo supplier, and are not anybody's
+    stock list. Each is checked against pUC19 by the BUILD script: eight bind it exactly once and
+    three (T7, T3, SP6) do not bind it at all, which is left in deliberately so the example shows
+    stock oligos being ruled out rather than a curated set that all work.
+
+Sequence records in GenBank are not copyrighted by NCBI; the underlying sequences above were
+published by their authors and are freely redistributable.

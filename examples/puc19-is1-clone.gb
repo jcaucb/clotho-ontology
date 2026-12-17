@@ -1,0 +1,77 @@
+LOCUS       pUC19-IS1               3454 bp    DNA     circular UNK 17-DEC-2026
+DEFINITION  pUC19 with IS1 cloned into the EcoRI site and one silent change in
+            bla.
+ACCESSION   pUC19-IS1
+VERSION     pUC19-IS1
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  Cloning vector
+            .
+FEATURES             Location/Qualifiers
+     mobile_element  397..1164
+                     /label="IS1"
+                     /note="from E. coli K-12 MG1655, U00096"
+     CDS             complement(2394..3254)
+                     /gene="bla"
+                     /product="beta-lactamase"
+                     /note="one silent third-base change vs pUC19"
+ORIGIN
+        1 tcgcgcgttt cggtgatgac ggtgaaaacc tctgacacat gcagctcccg gagacggtca
+       61 cagcttgtct gtaagcggat gccgggagca gacaagcccg tcagggcgcg tcagcgggtg
+      121 ttggcgggtg tcggggctgg cttaactatg cggcatcaga gcagattgta ctgagagtgc
+      181 accatatgcg gtgtgaaata ccgcacagat gcgtaaggag aaaataccgc atcaggcgcc
+      241 attcgccatt caggctgcgc aactgttggg aagggcgatc ggtgcgggcc tcttcgctat
+      301 tacgccagct ggcgaaaggg ggatgtgctg caaggcgatt aagttgggta acgccagggt
+      361 tttcccagtc acgacgttgt aaaacgacgg ccagtgggta atgactccaa cttattgata
+      421 gtgttttatg ttcagataat gcccgatgac tttgtcatgc agctccaccg attttgagaa
+      481 cgacagcgac ttccgtccca gccgtgccag gtgctgcctc agattcaggt tatgccgctc
+      541 aattcgctgc gtatatcgct tgctgattac gtgcagcttt cccttcaggc gggattcata
+      601 cagcggccag ccatccgtca tccatatcac cacgtcaaag ggtgacagca ggctcataag
+      661 acgccccagc gtcgccatag tgcgttcacc gaatacgtgc gcaacaaccg tcttccggag
+      721 actgtcatac gcgtaaaaca gccagcgctg gcgcgattta gccccgacat agccccactg
+      781 ttcgtccatt tccgcgcaga cgatgacgtc actgcccggc tgtatgcgcg aggttaccga
+      841 ctgcggcctg agttttttaa gtgacgtaaa atcgtgttga ggccaacgcc cataatgcgg
+      901 gctgttgccc ggcatccaac gccattcatg gccatatcaa tgattttctg gtgcgtaccg
+      961 ggttgagaag cggtgtaagt gaactgcagt tgccatgttt tacggcagtg agagcagaga
+     1021 tagcgctgat gtccggcggt gcttttgccg ttacgcacca ccccgtcagt agctgaacag
+     1081 gagggacagc tgatagaaac agaagccact ggagcacctc aaaaacacca tcatacacta
+     1141 aatcagtaag ttggcagcat caccaattcg agctcggtac ccggggatcc tctagagtcg
+     1201 acctgcaggc atgcaagctt ggcgtaatca tggtcatagc tgtttcctgt gtgaaattgt
+     1261 tatccgctca caattccaca caacatacga gccggaagca taaagtgtaa agcctggggt
+     1321 gcctaatgag tgagctaact cacattaatt gcgttgcgct cactgcccgc tttccagtcg
+     1381 ggaaacctgt cgtgccagct gcattaatga atcggccaac gcgcggggag aggcggtttg
+     1441 cgtattgggc gctcttccgc ttcctcgctc actgactcgc tgcgctcggt cgttcggctg
+     1501 cggcgagcgg tatcagctca ctcaaaggcg gtaatacggt tatccacaga atcaggggat
+     1561 aacgcaggaa agaacatgtg agcaaaaggc cagcaaaagg ccaggaaccg taaaaaggcc
+     1621 gcgttgctgg cgtttttcca taggctccgc ccccctgacg agcatcacaa aaatcgacgc
+     1681 tcaagtcaga ggtggcgaaa cccgacagga ctataaagat accaggcgtt tccccctgga
+     1741 agctccctcg tgcgctctcc tgttccgacc ctgccgctta ccggatacct gtccgccttt
+     1801 ctcccttcgg gaagcgtggc gctttctcat agctcacgct gtaggtatct cagttcggtg
+     1861 taggtcgttc gctccaagct gggctgtgtg cacgaacccc ccgttcagcc cgaccgctgc
+     1921 gccttatccg gtaactatcg tcttgagtcc aacccggtaa gacacgactt atcgccactg
+     1981 gcagcagcca ctggtaacag gattagcaga gcgaggtatg taggcggtgc tacagagttc
+     2041 ttgaagtggt ggcctaacta cggctacact agaagaacag tatttggtat ctgcgctctg
+     2101 ctgaagccag ttaccttcgg aaaaagagtt ggtagctctt gatccggcaa acaaaccacc
+     2161 gctggtagcg gtggtttttt tgtttgcaag cagcagatta cgcgcagaaa aaaaggatct
+     2221 caagaagatc ctttgatctt ttctacgggg tctgacgctc agtggaacga aaactcacgt
+     2281 taagggattt tggtcatgag attatcaaaa aggatcttca cctagatcct tttaaattaa
+     2341 aaatgaagtt ttaaatcaat ctaaagtata tatgagtaaa cttggtctga cagttaccaa
+     2401 tgcttaatca gtgaggcacc tatctcagcg atctgtctat ttcgttcatc catagttgcc
+     2461 tgactccccg tcgtgtagat aactacgata cgggagggct taccatctgg ccccagtgct
+     2521 gcaatgatac cgcgagaccc acgctcaccg gctccagatt tatcagcaat aaaccagcca
+     2581 gccggaaggg ccgagcgcag aagtggtcct gcaactttat ccgcctccat ccagtctatt
+     2641 aattgttgcc gggaagctag agtaagtagt tcgccagtta atagtttgcg caacgttgtt
+     2701 gccattgcta caggcatcgt ggtgtcacgc tcgtcgtttg gtatggcttc attcagctcc
+     2761 ggttcccaac gatcaaggcg agttacatga tcccccatgt tgtgcaaaaa agcggttagc
+     2821 tccttcggac ctccgatcgt tgtcagaagt aagttggccg cagtgttatc actcatggtt
+     2881 atggcagcac tgcataattc tcttactgtc atgccatccg taagatgctt ttctgtgact
+     2941 ggtgagtact caaccaagtc attctgagaa tagtgtatgc ggcgaccgag ttgctcttgc
+     3001 ccggcgtcaa tacgggataa taccgcgcca catagcagaa ctttaaaagt gctcatcatt
+     3061 ggaaaacgtt cttcggggcg aaaactctca aggatcttac cgctgttgag atccagttcg
+     3121 atgtaaccca ctcgtgcacc caactgatct tcagcatctt ttactttcac cagcgtttct
+     3181 gggtgagcaa aaacaggaag gcaaaatgcc gcaaaaaagg gaataagggc gacacggaaa
+     3241 tgttgaatac tcatactctt cctttttcaa tattattgaa gcatttatca gggttattgt
+     3301 ctcatgagcg gatacatatt tgaatgtatt tagaaaaata aacaaatagg ggttccgcgc
+     3361 acatttcccc gaaaagtgcc acctgacgtc taagaaacca ttattatcat gacattaacc
+     3421 tataaaaata ggcgtatcac gaggcccttt cgtc
+//
