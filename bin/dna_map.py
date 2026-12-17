@@ -45,22 +45,19 @@ def read(path, topology):
     circular = topology
 
     if head.startswith("LOCUS") or "\nORIGIN" in text:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            recs = list(SeqIO.parse(path, "genbank"))
-        if len(recs) != 1:
-            raise SystemExit(f"{path}: holds {len(recs)} records; a map is one molecule")
-        rec = recs[0]
+        # ApE's LOCUS line breaks Biopython two different ways, and this used to handle only the
+        # softer one (parsed, but with no topology, so a plasmid drew as a fragment). The harder
+        # one is a REFUSAL -- "LOCUS line does not contain valid entry (linear, circular, ...)"
+        # -- which took out 164 of the 1,463 map files in this group's worlds, every one of them
+        # an ordinary plasmid that this capability exists to draw. _genbank.read_genbank
+        # normalises the line to the spec's columns and handles both.
+        from _genbank import read_genbank
+        try:
+            rec, ape_circular = read_genbank(path)
+        except ValueError as exc:
+            raise SystemExit(f"{path}: {exc}")
         if circular is None:
-            topo = rec.annotations.get("topology", "").lower()
-            if not topo:
-                # ApE writes a LOCUS line whose columns do not line up with the GenBank spec, so
-                # Biopython parses no topology from it and a plasmid would be drawn as a
-                # fragment. The word is there; read it.
-                locus = text.lstrip().split("\n", 1)[0].lower()
-                topo = ("circular" if " circular" in locus else
-                        "linear" if " linear" in locus else "")
-            circular = topo == "circular"
+            circular = ape_circular
         feats = []
         for f in rec.features:
             if f.type in SKIP:
