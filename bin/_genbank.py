@@ -5,10 +5,15 @@ in, writes a LOCUS line whose columns do not line up with it, and Biopython does
 lose the topology -- for a large share of files it REFUSES THE RECORD outright with
 "LOCUS line does not contain valid entry (linear, circular, ...)".
 
-Measured 2026-12-17 over the lab worlds on this machine (Pimar and the four iGEM repositories):
-of 1,463 .seq/.gb/.gbk/.ape files, 164 are refused on the LOCUS line alone. They are ordinary
-plasmid maps -- `Pimar/experiments/TKB1/tetR repair cassette.seq`, the pCBA ligase probes -- and
-every capability built on SeqIO could not open one of them.
+Measured 2026-12-17 over every world this installation mounts: of 1,614 .seq/.gb/.gbk/.ape
+files, Biopython reads 642 and this module reads 828 -- 186 newly readable, no regressions.
+They are ordinary plasmid maps -- `Pimar/experiments/TKB1/tetR repair cassette.seq`, the pCBA
+ligase probes -- and every capability built on SeqIO could not open one of them.
+
+(The commit that introduced this file said 1,463 files and 164 newly readable. That count was
+taken over a hand-typed list of world directories, one of which -- UCB-iGEM-Deletion -- was
+spelled with underscores and so matched nothing at all, silently. The corrected figures above
+come from the mounts file itself. The conclusion did not change; the number did.)
 
 `read_genbank` normalises the LOCUS line to the spec's columns before parsing, and returns the
 topology it read. Nothing else about the record is touched.
