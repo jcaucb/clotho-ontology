@@ -1,0 +1,58 @@
+{
+  "id": "dna.optimise",
+  "type": "function",
+  "name": "A coding sequence rewritten for its host, with sites held out",
+  "description": "rewrite a coding sequence for the organism it will be expressed in and write the new DNA out: codons changed for the host while the protein is held exactly fixed, named restriction sites removed from the sequence so a part is ready to assemble, and GC kept in range over a sliding window; three published methods to choose between (maximise CAI by taking the host's best codon everywhere, match the host's whole codon usage profile after Hale and Thomson 1998, or harmonise each codon against its usage in the organism the gene came from after Claassens 2017), with every run saying which it used and what that choice costs; reports CAI before and after, how many codons moved, GC before and after, and each held-out site counted before and after; reads FASTA, GenBank or ApE (every CDS feature) and writes FASTA",
+  "phrases": [
+    "codon optimise this gene for E. coli",
+    "rewrite this CDS for a different host",
+    "remove the BsaI site from my coding sequence without changing the protein",
+    "make this gene domesticated for Golden Gate",
+    "codon optimize and write out the new DNA sequence",
+    "harmonise codon usage for expression in yeast"
+  ],
+  "noun": "dna",
+  "verb": "optimise",
+  "entry": "python3 bin/dna_optimise.py",
+  "returns": "a line naming the host table and whether it is whole-genome usage or a highly expressed reference set, a line naming the METHOD and what it does to CAI, the sites being held out with their recognition sequences, then per coding sequence: its length in bases and codons, CAI before and after, how many codons were rewritten and a statement that the protein is identical and was checked, GC before and after, and each held-out enzyme counted before and after (REMOVED, STILL PRESENT, or none to start with); a sequence that is not a clean CDS in frame is SKIPPED by name; with --out the path of the FASTA written",
+  "examples": [
+    {
+      "input": [
+        "examples/lycopene-crt-genes.fasta",
+        "--avoid",
+        "BsaI",
+        "--avoid",
+        "EcoRI"
+      ],
+      "output": "codon optimisation against e_coli_316407, whole-genome codon usage (Kazusa), NOT a highly expressed reference set\nmethod use_best_codon: every amino acid gets the host's single most frequent codon, so CAI goes to ~1.000. That number is not a measure of quality here -- it is what this method maximises by construction, and leaning on one tRNA per amino acid is a known risk. --method match_codon_usage is usually the better design\nholding out: BsaI (GGTCTC), EcoRI (GAATTC)\n\ncrtE: 924 bp, 308 codons\n  CAI 0.691 -> 1.000\n  154 of 308 codons rewritten (50%); protein identical (307 aa), checked\n  GC 60.9% -> 61.5%\n  BsaI: none to start with\n  EcoRI: none to start with\ncrtX: 1242 bp, 414 codons\n  CAI 0.702 -> 1.000\n  197 of 414 codons rewritten (48%); protein identical (413 aa), checked\n  GC 65.8% -> 66.3%\n  BsaI: 1 -> 0 REMOVED\n  EcoRI: none to start with\ncrtY: 1161 bp, 387 codons\n  CAI 0.687 -> 1.000\n  173 of 387 codons rewritten (45%); protein identical (386 aa), checked\n  GC 64.4% -> 65.2%\n  BsaI: 1 -> 0 REMOVED\n  EcoRI: none to start with\ncrtB: 930 bp, 310 codons\n  CAI 0.731 -> 1.000\n  138 of 310 codons rewritten (45%); protein identical (309 aa), checked\n  GC 65.8% -> 63.7%\n  BsaI: none to start with\n  EcoRI: none to start with\ncrtZ: 531 bp, 177 codons\n  CAI 0.683 -> 1.000\n  87 of 177 codons rewritten (49%); protein identical (176 aa), checked\n  GC 62.5% -> 60.6%\n  BsaI: none to start with\n  EcoRI: none to start with\n"
+    }
+  ],
+  "notes": "THE DEFAULT METHOD IS THE CRUDE ONE AND DOES NOT LOOK IT: use_best_codon gives every amino acid the host's single most frequent codon, which drives CAI to 1.000. That 1.000 is not a quality score -- it is what the method maximises by construction, it is the same thing C6's gene.oneaaonecodon does, and leaning on one tRNA per amino acid is a known risk. Every run prints this. --method match_codon_usage matches the host's whole usage profile instead, and its CAI may barely move or fall slightly against the original, which is that method working rather than failing. --method harmonize_rca needs --original-host. The protein is CHECKED, not trusted: both sequences are translated and compared, and a run whose protein moved refuses with exit 1 rather than returning a sequence; this was broken on purpose once to confirm it fires. Host names are python_codon_tables' (--list-hosts), deliberately the same names and tables dna/codons scores against, so the CAI here and there mean the same thing; --reference takes the host's own highly expressed genes, which is what CAI is actually defined on. The species= path of the upstream package is never used because it DOWNLOADS a table, and a sharable makes no network call. Sites are counted with Bio.Restriction, the engine dna/survey uses, and counted on the sequence as linear. It cannot always win: a site overlapping residues with no synonymous escape, or constraints that fight each other, leave a constraint unmet, which is printed as STILL PRESENT plus a line saying not every constraint could be met -- it is never silently ignored. Output is deterministic for a given input and pin set (checked over repeated runs), but a different dnachisel version may legitimately produce a different sequence. It changes codons only: it does not design RBSs, remove hairpins or mRNA structure, check for internal promoters or terminators, or alter anything outside the CDS.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "cai2==1.0.5",
+        "click==8.5.1",
+        "dnachisel==3.2.16",
+        "docopt==0.6.2",
+        "flametree==0.2.1",
+        "numpy==2.5.5",
+        "proglog==0.1.12",
+        "python_codon_tables==0.1.18",
+        "scipy==1.18.1",
+        "tqdm==4.70.2"
+      ]
+    },
+    "entry": "python3 bin/dna_optimise.py"
+  },
+  "upstream": {
+    "project": "https://github.com/Edinburgh-Genome-Foundry/DnaChisel",
+    "package": "dnachisel==3.2.16",
+    "licence": "MIT (DNA Chisel, Edinburgh Genome Foundry); BSD-3-Clause (Biopython, by its dual licence); MIT (cai2); CC0 (python-codon-tables)"
+  },
+  "considered": "Not (d) on dna/codons: that DIAGNOSES an existing CDS (index, rare codons, a drawn plot) and this DESIGNS a new one; folding a constraint solver into the scorer would make a diagnostic depend on an optimiser. The toolkit's only existing writer is C6's gene.oneaaonecodon, one fixed codon per amino acid -- which is exactly what this wrapper's DEFAULT method does, so the value added is the other two published methods, the held-out sites, and saying out loud which was used. Not DIY: constraint-solving a codon rewrite under site and GC constraints is the hard part and DNA Chisel does it well.",
+  "created": "2026-12-18"
+}
