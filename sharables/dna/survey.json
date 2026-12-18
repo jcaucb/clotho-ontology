@@ -1,0 +1,65 @@
+{
+  "id": "dna.survey",
+  "type": "function",
+  "name": "Restriction sites surveyed across a whole set of maps",
+  "description": "survey one enzyme or a panel of them against EVERY DNA map in a folder at once (GenBank, ApE .seq, FASTA, plain sequence; circular and linear mixed): a grid of how many times each enzyme cuts each map, then the answers a cloning plan actually needs -- which enzymes cut every map exactly once so they linearise them all, which cut none of the set, and which are a single cutter in some maps but cut others several times, the case a map-by-map inspection gets wrong; optionally each site's position and a drawn grid",
+  "phrases": [
+    "which enzyme cuts all of these plasmids exactly once",
+    "is this restriction site unique in all my maps",
+    "which of these plasmids can I linearise with XhoI",
+    "find an enzyme that does not cut any of these constructs",
+    "compare restriction sites across a folder of plasmid maps",
+    "which maps does this enzyme leave uncut",
+    "pick a diagnostic enzyme for a whole set of clones"
+  ],
+  "noun": "dna",
+  "verb": "survey",
+  "entry": "python3 bin/dna_panel.py",
+  "returns": "a line counting the maps and enzymes, then one line per map naming its file, length and topology (and the name the map calls itself when that differs); a grid of enzymes by map with the number of sites, '-' for none; then the three summary answers -- enzymes cutting every map exactly once, enzymes cutting no map, and enzymes that are single cutters in some maps while cutting others several times, each listing which maps are which; with --sites every cut position per map; with --out the path of the PNG grid written",
+  "examples": [
+    {
+      "input": [
+        "examples/puc19-annotated.gb",
+        "examples/puc19-is1-clone.gb",
+        "examples/pantoea-crt-cluster.gb",
+        "--enzyme",
+        "EcoRI",
+        "--enzyme",
+        "HindIII",
+        "--enzyme",
+        "BamHI",
+        "--enzyme",
+        "NotI"
+      ],
+      "output": "3 map(s), 4 enzyme(s); counts are sites on the map as given (circular maps counted around the origin)\n  puc19-annotated: 2686 bp, circular  [puc19-annotated.gb, the map calls itself SYNPUC19CV]\n  puc19-is1-clone: 3454 bp, circular  [puc19-is1-clone.gb, the map calls itself pUC19-IS1]\n  pantoea-crt-cluster: 12753 bp, linear  [pantoea-crt-cluster.gb, the map calls itself ERWCRTS]\n\nenzyme      puc19-annotated  puc19-is1-clone  pantoea-crt-cluster\nEcoRI                     1                -                    1\nHindIII                   1                1                    1\nBamHI                     1                1                    9\n  ('-' is no site at all, which is what makes a map safe to cut with it)\n\ncuts EVERY map exactly once (linearises them all): HindIII\ncuts NO map in the set: NotI\nsingle-cutter in some maps but CUTS OTHERS SEVERAL TIMES -- the ones a\nmap-by-map check gets wrong, because the map it is not unique in is the\none nobody re-checks:\n  BamHI: single-cutter in puc19-annotated, puc19-is1-clone; cuts pantoea-crt-cluster 9x\nsingle-cutter where it cuts at all, absent from the rest (safe, just not universal):\n  EcoRI: single-cutter in puc19-annotated, pantoea-crt-cluster; no site in puc19-is1-clone\n"
+    }
+  ],
+  "notes": "Columns are labelled by FILE, not by the name inside the map, and that is deliberate: ApE writes 'New_DNA' into the LOCUS line of every map drawn from its default template, so the real 23-map folder this was built against came back with four columns called New_DNA and two called pAC899 until this was fixed -- and 'which of these maps' is exactly what an ambiguous column cannot answer. Where the two differ the map's own name is printed beside its file. Maps are read through bin/_genbank.py, so ApE's non-standard LOCUS line does not refuse the record (186 of 1,614 map files across the mounted worlds need this). Topology is each map's own; a map that does not state it is taken as circular, and --circular/--linear force all of them, which matters because a circular map's sites are counted around the origin and a linear one's are not. A map that cannot be read is NAMED in the output and the rest are still surveyed; only if none can be read does it refuse (exit 1). Enzyme names are Biopython's REBASE names and case-sensitive (EcoRI, not ecori); an unknown one refuses. The default panel is 37 workhorse cloning enzymes, not everything -- --panel common is Biopython's commercially-available set cut to 6+ base recognition sites, which is hundreds of rows. Default --only informative drops enzymes that cut no map from the GRID, but they are still named in the 'cuts NO map' line. It counts sites, it does not predict a digest: for fragment sizes and a drawn gel of ONE map use dna/digest. It does not know methylation (a Dam- or Dcm-blocked site in a dam+/dcm+ strain is counted as a site), star activity, or partial digests. --out is overwritten and the runner's copy of the repository is read-only, so name a path outside it. Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0"
+      ]
+    },
+    "entry": "python3 bin/dna_panel.py"
+  },
+  "upstream": {
+    "project": "https://github.com/biopython/biopython",
+    "package": "biopython==1.88",
+    "licence": "BSD-3-Clause (Biopython, by its dual licence); Matplotlib licence (PSF-based)"
+  },
+  "considered": "Bio.Restriction's own RestrictionBatch and Analysis answer this for ONE sequence at a time (Analysis.with_sites, .without_site, .only_between), which is the engine used here and not re-implemented. No package found surveys a SET: Restriction-mapper and KSH_Restriction_Enzyme (GitHub) are single-sequence CLIs, and pepkio-instant-restriction-mapper is a client for a web service, which a sharable's script may not call (no network). Not (d) on dna/digest: that predicts the fragments of one map and draws them as a gel, where this counts sites across many and draws none of them -- the same call need 27 made against folding a growth model into table/plot and need 33 against folding a text grid into plate/heatmap.",
+  "created": "2026-12-18"
+}
