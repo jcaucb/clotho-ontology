@@ -86,6 +86,14 @@ def features_of(record):
     for f in record.features:
         if f.type == "source":
             continue
+        # Biopython hands back a feature with location None when it could not parse the
+        # location at all, and reading .start off that crashed the whole capability with an
+        # AttributeError -- one file in the mounted worlds does it
+        # (UCB_iGEM_Cheese .../pptpi.ape). A feature that cannot be placed cannot be searched
+        # or drawn, so it is dropped and the other features of the map are still answered;
+        # losing one annotation is not a reason to refuse somebody their map.
+        if f.location is None:
+            continue
         name = (f.qualifiers.get("gene") or f.qualifiers.get("product")
                 or f.qualifiers.get("mobile_element_type") or f.qualifiers.get("label")
                 or f.qualifiers.get("note") or [""])[0]
@@ -94,24 +102,12 @@ def features_of(record):
     return out
 
 
-def repair_locus(text):
-    """ApE writes a LOCUS line Biopython refuses (no topology in the column it reads). Rebuild it.
-
-    The lab's own plasmid maps are all written this way, so refusing them would refuse the
-    library the question is usually about.
-    """
-    line, _, rest = text.partition("\n")
-    parts = line.split()
-    if len(parts) < 4 or parts[0] != "LOCUS":
-        return text
-    name, length = parts[1], parts[2]
-    if not length.isdigit():
-        return text
-    topology = "circular" if "circular" in line.lower() else "linear"
-    mol = "DNA" if "RNA" not in parts[3:5] else "RNA"
-    date = parts[-1] if "-" in parts[-1] else "01-JAN-1980"
-    fixed = f"LOCUS       {name:<16} {length:>11} bp    {mol:<7} {topology:<8} UNK {date}"
-    return fixed + "\n" + rest
+# `repair_locus` used to live here: a second rebuild of ApE's LOCUS line, beside the one in
+# _genbank.py. It worked -- it read 831 of the 919 maps in the mounted worlds against
+# _genbank's 832 -- which is exactly why it was dangerous rather than obviously broken. When
+# _genbank learned to repair ApE's brace-closed locations (2026-12-19) the two drifted apart in
+# a single commit and this reader fell 87 maps behind, so `dna/search`, `ab1/map` and
+# `dna/family` could not open maps `dna/map` could. One definition now, in _genbank.
 
 
 def sniff(path):
@@ -143,16 +139,20 @@ def read_sequences(path):
             return read_table(path)
         else:
             return read_plain(path) if ext in PLAIN_EXT else []
-    try:
-        records = list(SeqIO.parse(path, fmt))
-    except Exception:
-        records = []
-    if not records and fmt == "genbank":
+    if fmt == "genbank":
+        # One definition of what ApE writes wrong, in _genbank: the LOCUS line's columns and a
+        # complement location closed with a brace. This reader keeps the jobs _genbank does not
+        # do -- sniffing the format, FASTA, tables, plain text, and pulling the features out.
+        import _genbank
         try:
-            with open(path, "r", errors="replace") as fh:
-                records = list(SeqIO.parse(io.StringIO(repair_locus(fh.read())), "genbank"))
+            records = _genbank.parse_genbank(path)
         except Exception:
             return []
+    else:
+        try:
+            records = list(SeqIO.parse(path, fmt))
+        except Exception:
+            records = []
     if not records:
         return []
     out = []
