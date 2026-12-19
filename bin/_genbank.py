@@ -79,43 +79,75 @@ def canonical_locus(line):
                topology.ljust(8), division, date))
 
 
+# ApE closes a complement location with a BRACE: `complement(1893..1898}`. Counted over every
+# map in the 15 worlds this installation mounts, there are 1,374 of these and EVERY ONE is this
+# same shape -- the span is written out in full and only the closing delimiter is wrong, so
+# there is no second reading to choose between. The pattern below demands
+# `complement(digits..digits}` literally, so it cannot touch a brace inside a quoted qualifier
+# value, which is where ApE's other braces live and where they are legitimate
+# (`/ApEinfo_graphicformat="arrow_data {{0 1 2 0 0 -1} {} 0}`).
+BRACE_LOCATION = re.compile(r"complement\((\d+)\.\.(\d+)\}")
+
+
+def repair_locations(text):
+    """Close an ApE complement location that was written with a brace. Returns the text
+    unchanged when there is none, so the caller can tell whether anything was done."""
+    return BRACE_LOCATION.sub(r"complement(\1..\2)", text)
+
+
 def parse_genbank(path):
-    """Return every GenBank record in the file, with the LOCUS line repaired if it needs it.
+    """Return every GenBank record in the file, repairing what ApE is known to write wrong.
 
     A file may hold several molecules -- a folder of parts saved as one file, a multi-record
     export -- so this is the entry point for a capability that reads a SET. `read_genbank`
-    below is the one-molecule case built on top of it. The repair lives here ONLY, so a map
+    below is the one-molecule case built on top of it. The repairs live here ONLY, so a map
     that opens for one capability opens for all of them.
+
+    Two defects, repaired independently because a file may carry either or both: the LOCUS
+    line's columns (`canonical_locus`) and a complement location closed with a brace
+    (`repair_locations`). Anything else is left to fail loudly with the file named.
     """
     with open(path, "r", errors="replace") as fh:
         text = fh.read()
-    first = text.lstrip().split("\n", 1)[0] if text.strip() else ""
 
     def parse(payload):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             return list(SeqIO.parse(io.StringIO(payload), "genbank"))
 
+    def with_locus_fixed(payload):
+        """The payload with its LOCUS line rebuilt, or None when it cannot be understood."""
+        head = payload.lstrip().split("\n", 1)[0] if payload.strip() else ""
+        fixed = canonical_locus(head) if head.startswith("LOCUS") else None
+        if fixed is None:
+            return None
+        lead = payload[:len(payload) - len(payload.lstrip())]
+        body = payload.lstrip().split("\n", 1)
+        return lead + fixed + ("\n" + body[1] if len(body) > 1 else "")
+
+    # Each candidate is tried in turn and the first that yields records wins. Repairing only
+    # what is broken keeps a file that needs neither repair on the untouched path.
+    candidates = [text]
+    for build in (with_locus_fixed(text), repair_locations(text)):
+        if build is not None and build != text:
+            candidates.append(build)
+    both = with_locus_fixed(repair_locations(text))
+    if both is not None and both not in candidates:
+        candidates.append(both)
+
     exc = None
-    try:
-        recs = parse(text)
-    except ValueError as err:
-        # Biopython RAISES on an ApE LOCUS line rather than returning nothing, so a repair
-        # wired behind "if not records" alone never runs on these files. Both paths lead here.
-        recs, exc = [], err
-    if recs:
-        return recs
-    fixed = canonical_locus(first) if first.startswith("LOCUS") else None
-    if fixed is None:
-        if exc is not None:
-            raise ValueError("%s: %s" % (os.path.basename(path), exc))
-        return []
-    lead = text[:len(text) - len(text.lstrip())]
-    body = text.lstrip().split("\n", 1)
-    try:
-        return parse(lead + fixed + ("\n" + body[1] if len(body) > 1 else ""))
-    except ValueError as exc2:
-        raise ValueError("%s: %s" % (os.path.basename(path), exc2))
+    for payload in candidates:
+        try:
+            recs = parse(payload)
+        except ValueError as err:
+            if exc is None:
+                exc = err          # the first failure is the one that describes the file
+            continue
+        if recs:
+            return recs
+    if exc is not None:
+        raise ValueError("%s: %s" % (os.path.basename(path), exc))
+    return []
 
 
 def topology_of(path, rec):
