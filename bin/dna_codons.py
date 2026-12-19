@@ -40,9 +40,12 @@ def read(path):
     recs = []
     head = text.lstrip()[:1000]
     if "LOCUS " in head.split("\n")[0] or head.startswith(("LOCUS", "ORIGIN")):
+        # Through _genbank, not bare SeqIO: ApE's LOCUS line makes Biopython refuse the record
+        # outright, so the CDSs of 190 of this group's 919 maps could not be scored at all.
+        from _genbank import parse_genbank
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            for rec in SeqIO.parse(path, "genbank"):
+            for rec in parse_genbank(path):
                 for feat in rec.features:
                     if feat.type != "CDS":
                         continue

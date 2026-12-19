@@ -46,10 +46,20 @@ def read_map(path, topology):
         sys.exit(f"dna_digest: no such file: {path}")
     text = open(path, errors="replace").read()
     if text.startswith("LOCUS"):
-        rec = SeqIO.read(path, "genbank")
-        circ = rec.annotations.get("topology", "") == "circular"
+        # Through _genbank, not bare SeqIO: ApE's LOCUS line makes Biopython REFUSE the record,
+        # which crashed this capability with a traceback on 190 of the 919 GenBank maps in this
+        # group's worlds -- ordinary plasmids somebody wants a diagnostic digest of.
+        from _genbank import read_genbank
+        try:
+            rec, circ = read_genbank(path)
+        except ValueError as exc:
+            sys.exit(f"dna_digest: {exc}")
         name, seq, feats = rec.name, rec.seq, rec.features
-        if topology is None and "topology" not in rec.annotations:
+        # Unstated topology still means "assume a plasmid", as before -- but the LOCUS line is
+        # now part of "stated", so an ApE map that says `linear` is no longer read as circular.
+        first = text.split("\n", 1)[0].lower()
+        if topology is None and "topology" not in rec.annotations \
+                and " circular" not in first and " linear" not in first:
             circ = True
     elif text.lstrip().startswith(">"):
         recs = list(SeqIO.parse(path, "fasta"))

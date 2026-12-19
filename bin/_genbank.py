@@ -79,37 +79,61 @@ def canonical_locus(line):
                topology.ljust(8), division, date))
 
 
-def read_genbank(path):
-    """Return (record, circular). Raises ValueError with the file named when it cannot be read."""
+def parse_genbank(path):
+    """Return every GenBank record in the file, with the LOCUS line repaired if it needs it.
+
+    A file may hold several molecules -- a folder of parts saved as one file, a multi-record
+    export -- so this is the entry point for a capability that reads a SET. `read_genbank`
+    below is the one-molecule case built on top of it. The repair lives here ONLY, so a map
+    that opens for one capability opens for all of them.
+    """
     with open(path, "r", errors="replace") as fh:
         text = fh.read()
-    circular = None
     first = text.lstrip().split("\n", 1)[0] if text.strip() else ""
-    if first.startswith("LOCUS"):
-        low = first.lower()
-        circular = (" circular" in low) if (" circular" in low or " linear" in low) else None
 
     def parse(payload):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            recs = list(SeqIO.parse(io.StringIO(payload), "genbank"))
-        if len(recs) != 1:
-            raise ValueError("%s holds %d GenBank records; expected one molecule"
-                             % (os.path.basename(path), len(recs)))
-        return recs[0]
+            return list(SeqIO.parse(io.StringIO(payload), "genbank"))
 
+    exc = None
     try:
-        rec = parse(text)
-    except ValueError as exc:
-        fixed = canonical_locus(first) if first.startswith("LOCUS") else None
-        if fixed is None:
+        recs = parse(text)
+    except ValueError as err:
+        # Biopython RAISES on an ApE LOCUS line rather than returning nothing, so a repair
+        # wired behind "if not records" alone never runs on these files. Both paths lead here.
+        recs, exc = [], err
+    if recs:
+        return recs
+    fixed = canonical_locus(first) if first.startswith("LOCUS") else None
+    if fixed is None:
+        if exc is not None:
             raise ValueError("%s: %s" % (os.path.basename(path), exc))
-        lead = text[:len(text) - len(text.lstrip())]
-        body = text.lstrip().split("\n", 1)
-        try:
-            rec = parse(lead + fixed + ("\n" + body[1] if len(body) > 1 else ""))
-        except ValueError as exc2:
-            raise ValueError("%s: %s" % (os.path.basename(path), exc2))
-    if circular is None:
-        circular = rec.annotations.get("topology", "").lower() == "circular"
-    return rec, circular
+        return []
+    lead = text[:len(text) - len(text.lstrip())]
+    body = text.lstrip().split("\n", 1)
+    try:
+        return parse(lead + fixed + ("\n" + body[1] if len(body) > 1 else ""))
+    except ValueError as exc2:
+        raise ValueError("%s: %s" % (os.path.basename(path), exc2))
+
+
+def topology_of(path, rec):
+    """Circular or not, reading the LOCUS line first: ApE puts the word in a column of its own,
+    and Biopython drops it when it cannot parse the line it sits on."""
+    with open(path, "r", errors="replace") as fh:
+        first = fh.readline()
+    if first.startswith("LOCUS"):
+        low = first.lower()
+        if " circular" in low or " linear" in low:
+            return " circular" in low
+    return rec.annotations.get("topology", "").lower() == "circular"
+
+
+def read_genbank(path):
+    """Return (record, circular). Raises ValueError with the file named when it cannot be read."""
+    recs = parse_genbank(path)
+    if len(recs) != 1:
+        raise ValueError("%s holds %d GenBank records; expected one molecule"
+                         % (os.path.basename(path), len(recs)))
+    return recs[0], topology_of(path, recs[0])

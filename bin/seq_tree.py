@@ -59,9 +59,19 @@ def read_sequences(path, a):
         return out
 
     from Bio import SeqIO
-    fmt = "genbank" if low.endswith((".gb", ".gbk", ".genbank", ".ape")) else "fasta"
+    # By the first line, not the extension: ApE saves GenBank as `.seq`, which is the commonest
+    # map extension in this group's worlds, and reading one as FASTA finds no sequence at all.
+    with open(path, "r", errors="replace") as fh:
+        is_locus = fh.readline().startswith("LOCUS")
+    fmt = "genbank" if (is_locus or low.endswith((".gb", ".gbk", ".genbank", ".ape"))) else "fasta"
     out = []
-    for rec in SeqIO.parse(path, fmt):
+    if fmt == "genbank":
+        # Through _genbank: ApE's LOCUS line makes Biopython refuse the record outright.
+        from _genbank import parse_genbank
+        records = parse_genbank(path)
+    else:
+        records = SeqIO.parse(path, fmt)
+    for rec in records:
         name = rec.id or rec.name
         if fmt == "fasta" and name.count("|") >= 2:      # sp|P24205|LPXM_ECOLI -> LPXM_ECOLI
             name = name.split("|")[2]
