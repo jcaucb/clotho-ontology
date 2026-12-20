@@ -1,0 +1,38 @@
+{
+  "id": "dna.map-audit",
+  "type": "function",
+  "name": "A map library audited: which maps open, which only open after repair, which refuse",
+  "description": "walk a folder, a project or a whole repository and say what the toolkit can actually DO with every plasmid map file in it: READS (a standard GenBank reader opens it), REPAIRED (it opens only after this repository's repair of what the ApE plasmid editor writes wrong, naming which defect - the LOCUS line's columns or a complement location closed with a brace), REFUSED (it looks like GenBank and cannot be read, with the parser's own reason), or NOT GENBANK (what it really is: raw Sanger sequence text saved as .seq, FASTA, FASTQ, binary, an empty file); counts them by reason, reports each readable map's length, topology and feature count, and names the maps that open but carry NO features at all, which are the ones that look fine and annotate nothing",
+  "phrases": [
+    "which of these plasmid maps can actually be opened",
+    "audit the map library in this repository",
+    "why does this map fail to load",
+    "how many of our .seq files are real maps and how many are Sanger reads",
+    "which maps need the ApE repair",
+    "find the maps with no features"
+  ],
+  "noun": "dna",
+  "verb": "audit",
+  "entry": "python3 bin/map_audit.py",
+  "returns": "a line counting the files found and the extensions searched; one line per file that is not plainly readable (or per file with --all) giving its verdict, its path, the reason and, for a readable map, its length, topology and feature count; then a line counting GenBank files against readable, repaired and refused; then a count of each distinct reason; then the maps that open with no features",
+  "examples": [
+    {
+      "input": ["examples/map-library", "--all"],
+      "output": "5 file(s) with a map extension (.seq, .gb, .gbk, .ape, .genbank) under examples/map-library\n  REFUSED     broken-locus.gb: the file holds no GenBank record\n  REPAIRED    IS1-region-ape-locus.seq: LOCUS line  [2501 bp linear, 13 feature(s)]\n  REPAIRED    pUC19-brace-location.seq: brace location  [2686 bp circular, 3 feature(s)]\n  NOT GENBANK sanger-read.seq: raw sequence text\n  READS       pUC19-annotated.gb  [2686 bp circular, 3 feature(s)]\n4 of 5 are GenBank; 1 open with a standard reader, 2 only after repair, 1 refuse\n  REPAIRED: 1 x LOCUS line\n  REPAIRED: 1 x brace location\n  REFUSED: 1 x the file holds no GenBank record\n  NOT GENBANK: 1 x raw sequence text\n"
+    }
+  ],
+  "notes": "By default only the files that are NOT plainly readable are listed, because the list a person wants is the problems; --all lists everything. Folders are walked recursively and .git is skipped. The extensions searched are .seq, .gb, .gbk, .ape and .genbank; --ext replaces that list. NOT GENBANK IS NOT A COMPLAINT: in a real lab repository most .seq files are raw Sanger reads saved by the sequencing facility, and calling them broken maps would be the wrong answer - the verdict says what each file actually is instead. REPAIRED means the file is readable by every capability in this repository (they all read through bin/_genbank.py) but NOT by other software that uses a standard GenBank reader, so it is a real finding about the file rather than about this toolkit; which of the two defects it carries is decided by trying each repair ON ITS OWN, not by which one changes the text, because normalising a valid LOCUS line also changes it. 'Open but no features' is counted separately because such a map loads perfectly and tells you nothing; it is usually a sequence saved from a sequence, not a mistake in the file. The audit exits 0 even when files refuse - an audit that finds problems has succeeded - and --strict exits 2 instead, for using it as a gate. Feature counting opens every readable record and is the slow part; --no-features skips it (1,115 files in about 18 seconds with it on).",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "numpy==2.5.5"
+      ]
+    },
+    "entry": "python3 bin/map_audit.py"
+  },
+  "upstream": {"project": "none - DIY on this repository's own bin/_genbank.py", "package": "biopython==1.88", "licence": "BSD-3-Clause (Biopython, by its dual licence)"},
+  "created": "2026-12-20"
+}

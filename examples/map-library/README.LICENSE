@@ -1,0 +1,28 @@
+The worked example of dna.map-audit is a small map library CONSTRUCTED IN THIS REPOSITORY, so
+that every verdict the audit can give is exercised by a file whose defect is known. No
+laboratory data of any installation is published here; no map was copied from any lab world.
+
+    pUC19-annotated.gb        unchanged copy of examples/puc19-annotated.gb (public GenBank
+                              L09137.2, annotated here; see examples/puc19-is1-clone.gb.LICENSE)
+                              -> READS
+
+    IS1-region-ape-locus.seq  examples/ecoli-is1-region.gb (public GenBank U00096 region) with
+                              its LOCUS line rewritten into the ApE plasmid editor's column
+                              layout, which a standard GenBank reader refuses outright:
+                              "LOCUS line does not contain valid entry (linear, circular, ...)"
+                              -> REPAIRED: LOCUS line
+
+    pUC19-brace-location.seq  the same pUC19 map with one feature's location written
+                              complement(1626..2486}  -- ApE's closing brace for a parenthesis
+                              -> REPAIRED: brace location
+
+    sanger-read.seq           two lines of raw sequence text saved with a .seq extension, which
+                              is what most .seq files in a real lab repository actually are
+                              -> NOT GENBANK: raw sequence text
+
+    broken-locus.gb           a GenBank file with a LOCUS keyword and nothing on the line
+                              -> REFUSED
+
+Both ApE defects are real and measured: across the fifteen worlds this installation mounts,
+145 files in one project alone need the LOCUS repair and 31 need the brace repair. They are
+reproduced here on public sequence rather than shown on a lab's own maps.
