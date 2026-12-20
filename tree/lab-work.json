@@ -208,6 +208,30 @@
     "fit a dose response curve and give me the EC50",
     "how much weaker is this preparation"
    ]
+  },
+  {
+   "id": "group-comparison",
+   "name": "Group comparison",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "Several groups - constructs, strains, conditions, treatments - each measured more than once, compared against one of them taken as the control: how far apart they are, how certain that is, and whether the experiment tells them apart at all.",
+   "question": null,
+   "includes": "a screen of constructs against an empty vector, treated against untreated, a mutant series against the parent; effect size, confidence interval, significance test, correction for testing several groups at once, and the plot that shows every reading beside the difference",
+   "excludes": "fitting a curve through one group's own series - a calibration (see standard-curve), a titration (see dose-response), growth over time (see growth-curve), an enzyme's rate (see enzyme-kinetics) - and a plasmid's loss rate (see stability-assay); this node is about the gap BETWEEN groups, not the shape within one",
+   "synonyms": [
+    "statistical comparison",
+    "measurement comparison",
+    "effect size",
+    "significance test",
+    "control comparison",
+    "estimation statistics",
+    "comparison against a control"
+   ],
+   "phrases": [
+    "is this construct actually different from the control",
+    "compare these strains with their replicates"
+   ]
   }
  ]
 }

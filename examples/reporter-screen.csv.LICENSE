@@ -1,0 +1,27 @@
+The worked example of assay.compare is SYNTHETIC. No laboratory data of any installation is
+published here, and these are nobody's wells.
+
+examples/reporter-screen.csv
+    Built by examples/reporter-screen.BUILD.py (seeded, so it rebuilds byte for byte): a
+    reporter screen read on a plate reader, six constructs in replicate wells. Each group is
+    drawn from a normal distribution and then rescaled to exactly the mean and standard
+    deviation written in the BUILD file, so the differences in the table are exactly the
+    differences stated there:
+
+        empty vector   400 RFU, sd 45, n=12   the control
+        promoter A    4200 RFU, sd 260, n=12  true difference +3800
+        promoter B    1500 RFU, sd 120, n=12  true difference +1100
+        promoter C     620 RFU, sd 60,  n=12  true difference  +220
+        no promoter    400 RFU, sd 45,  n=12  true difference     0
+        promoter D    1800 RFU, sd 150, n=2   too few wells to resample
+
+    It is synthetic on purpose, and rescaled on purpose. A comparison tool is judged on whether
+    it recovers a difference that is really there and declines to claim one that is not, and
+    only invented data knows which is which. On this file the worked example recovers +3800,
+    +1100 and +220 exactly, reports the true null as -0.0167 with an interval spanning zero,
+    and leaves promoter D out by name. One block of twelve from this seed came out at a quarter
+    of its stated spread before the rescaling was added, which is what an unrescaled example
+    would have documented: the draw, not the tool.
+
+    The construct names are deliberately generic. They are not parts, and the numbers are not
+    measurements of anything.

@@ -1,0 +1,66 @@
+{
+  "id": "assay.compare",
+  "type": "function",
+  "name": "Measured groups compared against a control, with the difference and every reading",
+  "description": "compare several groups measured in replicate - constructs against an empty vector, strains against the parent, treated against untreated - with one of them taken as the control: for every other group the difference from the control, a bias-corrected and accelerated bootstrap 95% confidence interval on it, and a two-sided permutation test, Holm-corrected across the whole family of comparisons so testing six constructs at once does not manufacture a result; mean difference, median difference, Hedges' g or Cohen's d, paired when the same colony or subject was measured in both groups; a group with too few readings to resample is NAMED and left out rather than given an interval, and a comparison whose interval spans zero is reported as the experiment failing to tell the groups apart rather than as a demonstration that they are the same; writes a PNG with every single reading drawn above the differences and their bootstrap distributions",
+  "phrases": [
+    "is this construct actually different from the control",
+    "compare these strains against the parent with their replicates",
+    "do these plasmids lyse more than the control",
+    "effect size and confidence interval for my screen",
+    "I have six conditions and six replicates each, which ones moved",
+    "draw the comparison with all the points, not just the bars"
+  ],
+  "noun": "group-comparison",
+  "verb": "compare",
+  "entry": "python3 bin/assay_compare.py",
+  "returns": "a line counting readings and groups, naming the columns used and which group was taken as the control and why; a LEFT OUT line for each group with too few readings; a line naming the effect size and the interval, and a line naming the test and the correction; one line per comparison with the difference, its 95% interval, the two n, the permutation p and the Holm-adjusted p; then flag lines for INTERVAL SPANS ZERO and FEW READINGS; then the path of the PNG written",
+  "examples": [
+    {
+      "input": ["examples/reporter-screen.csv", "--control", "empty vector", "--value-label", "GFP (RFU)", "--out", "/tmp/reporter-screen-example.png"],
+      "output": "62 readings, 6 group(s), columns construct, fluorescence (RFU); control group \"empty vector\" (named with --control)\n  LEFT OUT: promoter D has 2 reading(s); under 3 there is nothing to resample, so an interval would be decoration\neffect size: mean difference, with a bias-corrected and accelerated bootstrap 95% interval from 5000 resamples (seed 12345)\ntest: two-sided permutation test, 5000 reshuffles, Holm-corrected across 4 comparison(s)\npromoter A vs empty vector: mean difference 3800 (95% CI 3633 to 3924), n 12 vs 12; permutation p <0.0002, Holm-adjusted <0.0008\npromoter B vs empty vector: mean difference 1100 (95% CI 1045 to 1186), n 12 vs 12; permutation p <0.0002, Holm-adjusted <0.0008\npromoter C vs empty vector: mean difference 220 (95% CI 176 to 257), n 12 vs 12; permutation p <0.0002, Holm-adjusted <0.0008\nno promoter vs empty vector: mean difference -0.0167 (95% CI -32.8 to 34.8), n 12 vs 12; permutation p 0.9994, Holm-adjusted 0.9994\n  INTERVAL SPANS ZERO: no promoter and empty vector are not told apart by this experiment; that is not a demonstration that they are the same\n/tmp/reporter-screen-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. The table is CSV or TSV with a header, ONE ROW PER READING - not a plate grid and not one row per group with a mean in it; a table of means cannot be compared, because the spread is the part that was thrown away. Columns are found by name (group/sample/strain/plasmid/construct/condition/treatment/name, value/response/signal/od/od600/fluorescence/reading/measurement/count) or given with --group and --value; a missing column refuses (exit 1). THE CONTROL IS CHOSEN AND THE CHOICE IS PRINTED: --control names it, otherwise a group whose name says it is one (control, negative control, wt, parent, untreated, vector, mock), otherwise the first group in the file - so a wrong control is visible in the first line of output rather than silent. A group with fewer than 3 readings is left out, named, because an interval from two numbers is decoration; the control having fewer than 3 refuses outright. The permutation test uses 5000 reshuffles, so it cannot resolve a p below 1/5000 and prints that floor as <0.0002 rather than as 0. Holm's correction is applied across the comparisons MADE IN THIS RUN: splitting one screen into two runs weakens it, and that is a property of the correction, not a bug. An interval spanning zero means this experiment did not tell the groups apart - it is not evidence that they are equal, and the flag says so because reading it the other way is the commonest mistake made with these numbers. --paired needs --id naming the column that identifies the subject (isolate, colony, well, clone) measured in every group, and is the right mode ONLY when the pairing is real; using it on independent samples invents precision. Readings pooled from different days, plates or operators are compared as though they were one experiment, which the tool cannot detect: if a group's rows come from two assay dates, that confound is inside the number it reports. The bootstrap is seeded (12345), so a rerun on the same table gives the same interval.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "DateTime==6.0",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "dabest==2025.10.20",
+        "fastcore==2.3.27",
+        "fonttools==4.69.1",
+        "formulaic==1.2.2",
+        "interface_meta==2.0.1",
+        "kiwisolver==1.5.1",
+        "llvmlite==0.44.0",
+        "lqrt==0.3.3",
+        "matplotlib==3.10.9",
+        "narwhals==2.31.0",
+        "numba==0.61.2",
+        "numpy==2.1.3",
+        "packaging==26.4",
+        "pandas==2.2.3",
+        "patsy==1.0.3",
+        "pillow==13.0.0",
+        "pyparsing==3.3.4",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "scipy==1.15.3",
+        "seaborn==0.13.2",
+        "statsmodels==0.15.0",
+        "tqdm==4.70.2",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "wrapt==2.5.2",
+        "zope.interface==8.7"
+      ]
+    },
+    "entry": "python3 bin/assay_compare.py"
+  },
+  "upstream": {"project": "https://github.com/ACCLAB/DABEST-python", "package": "dabest==2025.10.20", "licence": "Apache-2.0"},
+  "created": "2026-12-20"
+}
