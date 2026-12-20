@@ -66,8 +66,13 @@ def classify(path, want_features):
     plain = None
     try:
         plain = parse(text)
-    except ValueError as err:
-        plain_err = str(err)
+    # Not just ValueError: a malformed header makes Biopython raise AttributeError from inside
+    # its own scanner (seen on a real map while auditing all fifteen worlds). A reader that
+    # crashes and a file that cannot be read mean the same thing here -- the file is refused --
+    # and an audit that dies on one file in 1,614 has failed at the one job it has.
+    except Exception as err:                                       # noqa: BLE001
+        plain_err = "%s: %s" % (type(err).__name__, err) if not isinstance(err, ValueError) \
+            else str(err)
     else:
         plain_err = None if plain else "the file holds no GenBank record"
 
@@ -89,8 +94,9 @@ def classify(path, want_features):
 
     try:
         recs = _genbank.parse_genbank(path)
-    except ValueError as err:
-        return "REFUSED", str(err).split(": ", 1)[-1], {}
+    except Exception as err:                                       # noqa: BLE001
+        detail = str(err) if isinstance(err, ValueError) else "%s: %s" % (type(err).__name__, err)
+        return "REFUSED", detail.split(": ", 1)[-1] if isinstance(err, ValueError) else detail, {}
     if not recs:
         return "REFUSED", plain_err or "no GenBank record in the file", {}
 
@@ -112,7 +118,7 @@ def classify(path, want_features):
         try:
             if parse(payload):
                 return "REPAIRED", label, facts_of(recs)
-        except ValueError:
+        except Exception:                                          # noqa: BLE001
             pass
         needed.append(label)
     which = " and ".join(needed) if needed else "repair"
