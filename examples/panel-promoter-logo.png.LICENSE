@@ -1,0 +1,21 @@
+The three worked-example panels of image.figure-panels were DRAWN BY THIS REPOSITORY, from data
+already published here. No laboratory data of any installation is in them.
+
+examples/panel-crt-map.png
+    bin/c11 run jcaucb/clotho-ontology:dna/map examples/pantoea-crt-cluster.gb --out <here>
+    The source is public GenBank M87280.1, the Pantoea agglomerans carotenoid cluster; see
+    examples/lycopene-crt-genes.fasta.LICENSE for its provenance.
+
+examples/panel-promoter-logo.png
+    bin/c11 run jcaucb/clotho-ontology:dna/logo examples/anderson-promoters.fasta --out <here>
+    The source is the public Anderson constitutive promoter collection, J23100-J23119; see
+    examples/anderson-promoters.fasta.LICENSE.
+
+examples/panel-reporter-screen.png
+    bin/c11 run jcaucb/clotho-ontology:assay/compare examples/reporter-screen.csv
+        --control "empty vector" --value-label "GFP (RFU)" --out <here>
+    The source is SYNTHETIC; see examples/reporter-screen.csv.LICENSE. These are nobody's wells.
+
+They are committed as PNGs, rather than rebuilt by a BUILD script, because rebuilding them means
+installing three separate pinned environments; the commands above are the whole provenance and
+re-running any of them reproduces its panel.

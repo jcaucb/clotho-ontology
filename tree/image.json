@@ -81,6 +81,29 @@
         "draw the plate reader read as a plate",
         "which wells are empty on this plate"
       ]
+    },
+    {
+      "id": "figure",
+      "name": "Figure",
+      "parents": [
+        "image"
+      ],
+      "definition": "Several pictures put together as one: the panels of a paper figure, a poster block or a slide, lettered A, B, C and captioned.",
+      "question": null,
+      "includes": "assembling panels into a grid, panel lettering, per-panel captions and a figure caption, a finished width for a journal page or a poster",
+      "excludes": "making any one panel in the first place (every drawing capability in this repository writes one) and converting a photograph's format (see image.heic-convert)",
+      "synonyms": [
+        "multi-panel figure",
+        "figure panels",
+        "composite figure",
+        "panel layout",
+        "plate of figures",
+        "montage"
+      ],
+      "phrases": [
+        "put these four plots together as one figure with A B C D",
+        "make a poster figure out of these PNGs"
+      ]
     }
   ]
 }

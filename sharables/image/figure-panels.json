@@ -1,0 +1,47 @@
+{
+  "id": "image.figure-panels",
+  "type": "function",
+  "name": "Several pictures assembled into one labelled figure",
+  "description": "assemble pictures - the PNGs this repository's drawing capabilities write, gel and plate photographs, a schematic exported from anything - into ONE figure laid out as a grid: panels lettered A, B, C in reading order, an optional caption under each and under the whole, and a finished width in millimetres so the result is the size a journal page, a poster block or a slide actually wants; no panel is ever stretched, each keeps its own aspect ratio and a row is as tall as its tallest panel, and any panel whose pixels are being enlarged past their resolution is named as SOFT with the two widths rather than quietly blurred; writes a PNG",
+  "phrases": [
+    "put these four plots together as one figure with A B C D",
+    "make a poster figure out of these PNGs",
+    "assemble the map, the logo and the assay into one picture",
+    "combine these panels into a publication figure 180 mm wide",
+    "label these images A B C and caption them",
+    "one figure out of these gel photos"
+  ],
+  "noun": "figure",
+  "verb": "assemble",
+  "entry": "python3 bin/figure_panels.py",
+  "returns": "a line giving the panel count, the grid, the finished width and the dpi; one line per panel with its label, its file name and its pixel size; a SOFT line for each panel being enlarged past its resolution; then the path of the PNG written and its pixel size",
+  "examples": [
+    {
+      "input": ["examples/panel-crt-map.png", "examples/panel-promoter-logo.png", "examples/panel-reporter-screen.png", "--cols", "2", "--title", "Carotenoid cluster, promoter family and reporter screen", "--captions", "the cluster as a map;the family's variable positions;the screen against its empty vector", "--out", "/tmp/figure-panels-example.png"],
+      "output": "3 panel(s) in 2 row(s) x 2 column(s), 180 mm wide at 300 dpi\n  A  panel-crt-map.png  1431x440 px\n  B  panel-promoter-logo.png  1905x420 px\n  C  panel-reporter-screen.png  1227x882 px\n/tmp/figure-panels-example.png  (2126x1488 px)\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. Panels are placed in the ORDER GIVEN, left to right then top to bottom; --cols sets the columns and defaults to a near-square grid, so the order on the command line is the order in the figure. A missing or unreadable panel REFUSES by name (exit 1) rather than leaving a hole, and --labels or --captions of the wrong length refuses too, because a figure silently missing panel C is worse than no figure. Labels are A, B, C ... Z, AA, AB for long supplements; --label-style gives a, (A), A. and --no-labels turns them off; --labels names them yourself. --captions is SEMICOLON-separated, because captions contain commas. The last row of an incomplete grid is left-aligned and the empty cells stay empty. SOFT means the panel's own pixels are being enlarged more than about 10% past their resolution: enlarging cannot add detail, so the fix is to remake that panel larger, which every drawing capability here can do. Reads whatever Pillow reads (PNG, JPEG, TIFF, BMP, GIF); it does NOT read PDF or SVG - a vector panel has to be rasterised first, and that is a real limitation of assembling rasters rather than composing vectors. Text inside a panel is scaled with the panel, so panels made at very different sizes end up with different-sized labels in the finished figure; matching them means remaking the panels at matching widths, which this tool cannot do for you. --background none writes a transparent PNG for a dark poster.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.4",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/figure_panels.py"
+  },
+  "upstream": {"project": "https://github.com/yy/figquilt", "package": "none - DIY, inspired by figquilt (MIT); its own engine is PyMuPDF, AGPL-3.0-or-commercial, so it could not be wrapped. No upstream code copied.", "licence": "MIT (the idea only)"},
+  "created": "2026-12-20"
+}
