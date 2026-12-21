@@ -1,0 +1,47 @@
+{
+  "id": "dna.annotate",
+  "type": "function",
+  "name": "A bare sequence annotated against a library of known parts, and written out as a map",
+  "description": "take a sequence that carries no annotation - a raw Sanger read as the facility returns it, a FASTA, or a map that opens and says nothing - and find the known parts in it: every part of one or more libraries searched on both strands, placed with its coordinates, strand and type, exactly or allowing a given number of mismatched bases so a part carrying a sequencing error is still recognised; reports how much of the sequence is accounted for and names the longest stretches that match nothing, and writes the result as an annotated GenBank that ApE and every other editor opens. A library is the plasmid editor's own feature file (headerless, tab separated, which is what this group's 633-part libraries are in), a FASTA, a part table with name and sequence columns, or GenBank maps whose annotated features are used as the parts",
+  "phrases": [
+    "annotate this raw sequence against our parts library",
+    "what known parts are in this read",
+    "turn this bare .seq into an annotated map",
+    "which features does this unannotated plasmid carry",
+    "label this sequence with our feature library",
+    "write a GenBank map from a FASTA and a parts list"
+  ],
+  "noun": "dna",
+  "verb": "annotate",
+  "entry": "python3 bin/dna_annotate.py",
+  "requires": [
+    {"path": "bin/dna_search.py", "note": "reads the query and the libraries: ApE feature libraries, FASTA, GenBank/ApE maps, part tables and plain sequence text"},
+    {"path": "bin/_genbank.py", "note": "the one definition of the ApE repairs, so a map handed in as a parts source actually opens"}
+  ],
+  "returns": "a line naming the sequence and its length; a line saying how many parts were searched, from how many libraries, and whether mismatches were allowed; a table of one line per placement (part, type, start..end, strand, length, mismatches); the count of placements and how many bases of the sequence they cover; and the stretches of 20 bp or more that match no part, with the longest named. --out writes the annotated GenBank",
+  "examples": [
+    {
+      "input": ["examples/puc19-is1-clone.fasta", "examples/common-parts.txt", "--mismatches", "1"],
+      "output": "pUC19-IS1: 3454 bp\nsearched 9 part(s) from 1 librar(y/ies) on both strands, up to 1 mismatch(es)\n\n  part                          type               start..end  str  bp  mism\n  insB1                         CDS                  412..915   -    504      \n  insA1                         CDS                 834..1109   -    276      \n  MCS                           misc_feature       1164..1220   +     57     1\n  bla                           CDS                2394..3254   -    861     1\n\n4 feature(s) placed, covering 1616 of 3454 bp (46.8%)\n4 stretch(es) match no part in the library; the longest is 1173 bp at 1221..2393. dna/search will say whether it is something known elsewhere, and dna/orfs what it would encode.\n"
+    }
+  ],
+  "notes": "WHY THE WORKED EXAMPLE NEEDS --mismatches, which is the lesson. The query is a pUC19 carrying an IS1 insert, as a bare FASTA with every annotation stripped; the library is the parts of its two public parents. An EXACT search finds only insB1 and insA1 - it identifies the unknown insert, which is the main job. It does NOT find bla, because this construct carries one silent third-base change in it, and it does not find the MCS, because the insert went into the EcoRI site in the middle of it. One mismatch finds both, and the single mismatch on the MCS is at base 1 of GAATTC - the cut site itself. A real part differing from the library by one base is the normal case, not an edge case, and an exact-only annotator quietly under-reports it.\n\nWHAT A PLACEMENT IS AND IS NOT. It is a sequence match, nothing more. It is NOT evidence that the part is intact, in frame, or expressed: a bla that matches over its whole length may still carry the one change that kills the protein, and this tool will not say so. Use dna/orfs to see whether a coding part is actually an uninterrupted reading frame, and dna/search when the question is which larger reference an unexplained stretch came from. The GenBank written out says this in its COMMENT rather than leaving the next reader to assume.\n\nOVERLAPS ARE REPORTED, NOT RESOLVED. Every placement of every part is listed, so a part contained inside a longer one appears as well as the longer one, and a repeated part appears once per copy. That is deliberate: choosing which of two overlapping annotations is 'right' is a judgement about the construct, not about the sequence. The coverage figure counts each base once however many parts cover it.\n\nSHORT PARTS. A real library holds parts of a few bases - restriction sites, scars, tags - and those match everywhere and bury the annotation. Anything under --min-length (default 12) is ignored and the count of what was ignored is printed, so the omission is visible rather than silent.\n\nCOST. Exact matching is effectively free: the lab's real 631-part library against a 3.4 kb plasmid takes about 0.6 s. --mismatches is a full scan of every position for every part and is roughly ten times slower per mismatch allowed (6.7 s for the same case at --mismatches 1). For a whole genome as the query, use exact matching, or dna/search.\n\nA SEQUENCE THAT ALREADY HAS FEATURES is annotated anyway and its existing features are left exactly as they are, with a note saying so - this answers 'what does my library say is in here', which is a different question from what the file already claims. A file holding several sequences is annotated on its first; --which picks another.\n\nNOTHING FOUND IS A REAL ANSWER and says so, naming the two flags that would change it, rather than writing an empty map."
+  ,
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "numpy==2.5.5"
+      ]
+    },
+    "entry": "python3 bin/dna_annotate.py"
+  },
+  "upstream": {
+    "project": "none - DIY. pLannotate (Barrick lab, NAR 2021) is the established annotator and is GPL-3.0, so it could not be wrapped or copied; it also needs downloaded BLAST databases, which a sharable's script may not fetch",
+    "package": "biopython==1.88",
+    "licence": "BSD-3-Clause (Biopython, by its dual licence)"
+  },
+  "created": "2026-12-21"
+}

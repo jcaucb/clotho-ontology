@@ -1,0 +1,28 @@
+The worked-example files of dna.annotate hold only public sequence. No laboratory data of any
+installation is published here.
+
+examples/common-parts.txt
+    A parts library in ApE's own format (headerless, tab separated: name, sequence, type),
+    CONSTRUCTED by examples/common-parts.BUILD.py from the annotated features of two public
+    GenBank records already in this directory:
+
+      - examples/map-library/pUC19-annotated.gb — GenBank L09137.2, cloning vector pUC19c,
+        published by Yanisch-Perron, Vieira & Messing, Gene 33:103-119 (1985): bla,
+        lacZ-alpha and the multiple cloning site.
+      - examples/ecoli-is1-region.gb — GenBank U00096, E. coli K-12 MG1655: the IS1 genes
+        insA1 and insB1, and their neighbours nhaR, rpsT, yaaY and ribF.
+
+    The file is in ApE's format deliberately: that is the format the group's own libraries are
+    kept in (633 parts in one of them), and reading it is half of what this capability is for.
+
+examples/puc19-is1-clone.fasta
+    The sequence of examples/puc19-is1-clone.gb with every annotation stripped — the same
+    molecule as a sequencing facility would hand it back. Its provenance is given in full in
+    examples/puc19-is1-clone.gb.LICENSE: pUC19 (L09137.2) carrying the IS1 element of U00096
+    dropped into the EcoRI site, plus one silent third-base change in bla.
+
+    It is the query precisely because the right answer is known: whatever the .gb records is
+    what an annotator should find.
+
+Sequence records in GenBank are not copyrighted by NCBI; the underlying sequences above were
+published by their authors and are freely redistributable.

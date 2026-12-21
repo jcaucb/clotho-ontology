@@ -46,6 +46,46 @@ def read_plain(path):
     return [(os.path.basename(path), "", seq, [])]
 
 
+def read_ape_feature_library(path):
+    """ApE's own feature library. -> [(name, description, seq, [])], or [] when it is not one.
+
+    The plasmid editor most of this group's maps are drawn in keeps its known parts in a
+    HEADERLESS tab-separated file -- `name <tab> sequence <tab> type <tab> fwdcolour <tab>
+    revcolour <tab> n <tab> n` -- and the lab's own libraries are exactly that
+    (cloning-tutorials/sequences/Default_Features.txt holds 633 parts: pMB1 ori, bla, KnR,
+    F1 ori, TP_lpp and the rest; Pimar/feature_libs/Features likewise). They are saved as
+    .txt, which made them fall through to `read_plain` and read as one non-sequence, so the
+    lab's own parts list was unreadable by every capability in this repository.
+
+    Recognised by SHAPE, not by extension, because the file carries no header naming its
+    columns and no magic first line: at least three tab-separated columns and a second column
+    that is DNA, holding for most of the rows. The type column is kept as the description, so
+    a caller can say a hit is a promoter rather than only a name.
+    """
+    try:
+        with open(path, "r", errors="replace") as fh:
+            lines = [l.rstrip("\n") for l in fh if l.strip()]
+    except OSError:
+        return []
+    out, looked = [], 0
+    for line in lines:
+        cells = line.split("\t")
+        if len(cells) < 3:
+            continue
+        looked += 1
+        name, seq = cells[0].strip(), "".join(cells[1].split()).upper()
+        if not name or not seq or set(seq) - set("ACGTURYKMSWBDHVN"):
+            continue
+        kind = cells[2].strip()
+        out.append((name, "type=%s" % kind if kind else "", seq, []))
+    # Some other three-column table could have one DNA-looking cell by accident. Demanding
+    # that MOST candidate rows parse keeps this from claiming a spreadsheet, while a library
+    # carrying a few comment or header lines still reads.
+    if looked == 0 or len(out) < max(2, looked * 0.6):
+        return []
+    return out
+
+
 def read_table(path):
     """A CSV or TSV with a name column and a sequence column. -> [(name, description, seq, [])].
 
@@ -136,8 +176,15 @@ def read_sequences(path):
         elif ext in GENBANK_EXT:
             fmt = "genbank"
         elif ext in TABLE_EXT:
-            return read_table(path)
+            return read_table(path) or read_ape_feature_library(path)
         else:
+            # An ApE feature library is tried BEFORE the plain reader, because it is normally
+            # saved as .txt and the plain reader would call the whole file one bad sequence.
+            # It recognises itself by shape and returns [] for anything else, so a genuinely
+            # plain .seq still reaches read_plain untouched.
+            library = read_ape_feature_library(path)
+            if library:
+                return library
             return read_plain(path) if ext in PLAIN_EXT else []
     if fmt == "genbank":
         # One definition of what ApE writes wrong, in _genbank: the LOCUS line's columns and a
