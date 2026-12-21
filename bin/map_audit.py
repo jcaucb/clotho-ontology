@@ -110,9 +110,12 @@ def classify(path, want_features):
     locus_only = (text.replace(head, fixed_head, 1)
                   if fixed_head and fixed_head != head else None)
     brace_only = _genbank.repair_locations(text)
+    comment_only = _genbank.repair_structured_comment(text)
     needed = []
     for label, payload in (("LOCUS line", locus_only),
-                           ("brace location", brace_only if brace_only != text else None)):
+                           ("brace location", brace_only if brace_only != text else None),
+                           ("re-wrapped structured COMMENT",
+                            comment_only if comment_only != text else None)):
         if payload is None:
             continue
         try:
