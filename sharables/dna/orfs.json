@@ -1,0 +1,50 @@
+{
+  "id": "dna.orfs",
+  "type": "function",
+  "name": "Open reading frames found in a stretch of DNA, translated and drawn along it",
+  "description": "ask a piece of DNA what it would encode: every open reading frame on both strands above a length you set, with its frame, its start codon, its length in codons and its translated protein, drawn as arrows in all six reading frames along the molecule; a CIRCULAR plasmid is searched across its origin so a gene that straddles base 1 is found whole instead of cut in two, a gene running off the end of a sequencing read is reported as partial rather than missed, and where the file already annotates coding sequences each ORF is matched to the one it corresponds to so the ORFs that match NOTHING - the ones actually worth looking at - are named; reads FASTA, GenBank or an ApE map, and writes the proteins as FASTA",
+  "phrases": [
+    "what does this block of DNA encode",
+    "find the open reading frames in this sequence",
+    "six frame translation of a sequencing read",
+    "what protein would this unknown insert make",
+    "is there a gene in this fragment",
+    "translate every ORF in this plasmid",
+    "which parts of this map are coding and not annotated"
+  ],
+  "noun": "dna",
+  "verb": "translate",
+  "entry": "python3 bin/orf_find.py",
+  "requires": [
+    {"path": "bin/dna_search.py", "note": "reads FASTA, GenBank, ApE maps, tables and plain sequence text, and pulls out the features"},
+    {"path": "bin/_genbank.py", "note": "the one definition of the ApE repairs (LOCUS line, brace-closed location) and of a molecule's topology; without it the lab's own maps refuse to open"}
+  ],
+  "returns": "a line naming the molecule, its length and its topology; a line saying exactly what was searched for; a table of one line per ORF (number, frame, start..end, codons, start codon, the first residues of the protein, and the annotated CDS it corresponds to or '-'); a count; and, where the file annotates any CDS, how many of them were recovered, which were not, and which ORFs match no annotation. --draw writes a six-frame PNG and --protein writes the translations as FASTA",
+  "examples": [
+    {
+      "input": ["examples/puc19-is1-clone.gb", "--min-codons", "80"],
+      "output": "pUC19-IS1: 3454 bp circular\nsearched both strands, at least 80 codons, start codon(s) ATG/GTG/TTG, genetic code 11 (bacterial/plant plastid)\n\n    #  frame     start..end  codons  start  protein                   annotated as\n    1     -2       412..915     167  ATG    MPGNSPHYGRWPQHDFTSLKK...  -\n    2     +2       446..736      96  ATG    MTLSCSSTDFENDSDFRPSRA...  -\n    3     -3      834..1109      91  GTG    MASVSISCPSCSATDGVVRNG...  -\n    4     +1     1888..2142      84  GTG    MHEPPVQPDRCALSGNYRLES...  -\n    5     -2     1969..2223      84  TTG    MRSFFSARNLLLANKKTTATS...  -\n    6     -3     2394..3254     286  ATG    MSIQHFRVALIPFFAAFCLPV...  bla\n    7     +1     2524..2790      88  ATG    MIPRDPRSPAPDLSAINQPAG...  -\n\n7 ORF(s) of at least 80 codons\nthe file annotates 1 CDS; 1 of them recovered\nORFs matching no annotated CDS (the ones worth looking at): 1, 2, 3, 4, 5, 7\n"
+    }
+  ],
+  "notes": "WHAT THE WORKED EXAMPLE SHOWS. examples/puc19-is1-clone.gb is pUC19 carrying an IS1 element that the file does NOT annotate; only bla is annotated. ORF 1 (167 codons, MPGNSPHYGRWPQHDFTSLKK...) and ORF 3 (91 codons, MASVSISCPSCSATDGVVRNG...) are InsB and InsA, and their translations are identical to the ones this capability finds in the annotated copy in examples/ecoli-is1-region.gb, where they carry the names insB1 and insA1. That is the whole point of the tool: the insert matched nothing and could still be asked what it would make. The two sit in DIFFERENT frames (-2 and -3) and overlap, which is IS1's programmed frameshift and is what the six-frame picture is for.\n\nCIRCULARITY IS NOT COSMETIC. A plasmid searched as linear loses any gene crossing base 1. Measured on pUC19 rotated so bla straddles the origin: searched as linear, bla comes back as a 107-codon fragment with a protein that is not beta-lactamase; searched as circular it is the whole 286-codon gene starting MSIQHFRVALIPFFAAFCLPVFA. The topology is taken from the LOCUS line (through bin/_genbank.py, so an ApE map is read correctly), and --circular/--linear override it. A FASTA states no topology, so it is searched as LINEAR and SAYS SO on its own line; pass --circular when it is a plasmid.\n\nSTART CODONS CHANGE THE ANSWER AND THE DEFAULT IS DELIBERATE. The default ATG,GTG,TTG is the bacterial reality, and restricting to ATG fails in two different ways rather than one. Measured on the worked example's parent region, examples/ecoli-is1-region.gb, where 3 of the 5 complete annotated genes do not begin with ATG: --starts ATG LOSES insA1 (GTG) entirely, and silently TRUNCATES the other two at a downstream in-frame ATG - nhaR comes back 167 codons instead of 206 and rpsT 61 instead of 87, and rpsT's protein then reads MMRTFIKKVYAAIEAGDKAAA where the real ribosomal protein S20 is MANIKSAKKRAIQSEKARKHN. A truncated ORF is the dangerous case, because it is still reported and still matches the annotation on its stop codon. Alternative starts cost specificity - more short spurious ORFs - so --starts ATG is there for when the question is which ORFs are most believable, not for when the protein sequence matters. A GTG or TTG initiator is translated as M, because that is what the ribosome makes of it; the plain codon table would read V or L, which is right mid-gene and wrong at a start.\n\nWHAT IT DOES NOT DO. It finds ORFs; it does not predict GENES. There is no ribosome binding site model, no coding-potential score and no training on the organism, so a long ORF here is a candidate, not a called gene - on a random 3 kb of DNA several ORFs of 50+ codons will appear by chance alone. Prodigal is the tool that calls genes properly and its Python binding pyrodigal is GPL-3.0, so it could not be used here. Two cheap checks that the ORFs are real: run dna/search to see whether the block matches something known, and look at whether the ORF is one of the few long ones rather than one of many short ones.\n\nPARTIAL MEANS ONE THING. --partial reports an ORF with no stop codon, running off the 3' end of the sequence - the gene caught by the end of a sequencing read. It does NOT report ORFs with no start codon: upstream orfipy calls those '5-prime-partial' and emits them for stop-to-stop blocks all through the middle of a sequence, which would be a different promise; --between-stops is the flag for those. A read that BEGINS inside a gene therefore has no start codon and is only found with --between-stops.\n\nMATCHING TO ANNOTATION IS ON THE STOP CODON, not the start, because two annotations of one gene routinely disagree about which in-frame ATG is the real start and never about where the gene ends. An annotated CDS reported as NOT recovered is usually either shorter than --min-codons or partial at the end of the sequence (ribF in the parent region is both, and --partial --min-codons 25 recovers all 6 of 6).\n\nA file holding several sequences is reported on its FIRST sequence, with a note on stderr naming how many there were. A file that holds no readable DNA is REFUSED by name, and dna/map-audit will say what the file actually is.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "orfipy==0.0.4",
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5"
+      ]
+    },
+    "entry": "python3 bin/orf_find.py"
+  },
+  "upstream": {
+    "project": "orfipy (Singh U & Wurtele ES, Bioinformatics 37:3019-3020, 2021)",
+    "url": "https://github.com/urmi-21/orfipy",
+    "package": "orfipy==0.0.4",
+    "licence": "MIT"
+  },
+  "created": "2026-12-21"
+}
