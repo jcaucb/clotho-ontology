@@ -1,0 +1,56 @@
+{
+  "id": "assembly.overhangs",
+  "type": "function",
+  "name": "Golden Gate overhangs checked as a set before the assembly is built",
+  "description": "check the four-base overhangs a multi-fragment Golden Gate assembly will ligate through AGAINST EACH OTHER, before anybody sets the reaction up: the set scored for ligation fidelity over NEB's measured ligation counts for the actual enzyme and reaction conditions, the PAIRS that misanneal named with the counts behind them so the two fragments to redesign are known rather than just that the reaction will fail, and each way a set goes wrong named as itself -- a palindromic overhang that ligates to its own copies, the same overhang used at two junctions, two junctions that are reverse complements. Reads the overhangs out of the real part maps (GenBank, ApE .seq, FASTA) so the set checked is the one the enzyme will actually make, and finds the type IIS sites sitting INSIDE the parts, attributed to the annotated feature each falls in, because a part cut in the middle is destroyed by the same reaction that assembles it",
+  "phrases": [
+    "will these Golden Gate overhangs work together",
+    "check my overhang set for misannealing",
+    "why did my Golden Gate assembly give chimeras",
+    "are these four base overhangs orthogonal",
+    "does this part have an internal BsaI site",
+    "pick between two overhang sets for a multipart assembly",
+    "is this overhang palindromic"
+  ],
+  "noun": "assembly-junction",
+  "verb": "check",
+  "entry": "python3 bin/dna_overhangs.py",
+  "returns": "the enzyme and reaction conditions, every overhang in the set with where it came from (given, or the part and position and the feature it sits in); the set fidelity as the fraction of ligation events expected to be correct; each failure mode present named in full (PALINDROME, DUPLICATE, COLLISION); the misannealing pairs ranked, each as a percentage of the correct pairing with the raw measured counts; each junction's own share of correct ligation with the weakest marked; then, when parts were given, every internal type IIS site with its position, the overhang it would make and the feature it falls in; and a closing statement of what the check does not cover",
+  "examples": [
+    {
+      "input": [
+        "--overhang",
+        "GCTT",
+        "--overhang",
+        "TACT",
+        "--part",
+        "examples/pantoea-crt-cluster.gb"
+      ],
+      "output": "Golden Gate junction check -- BsaI, 37C, 01h\nNEB empirical ligation data via seqgate; 6 overhang(s) in the set\n\n  GCTT  given on the command line\n  TACT  given on the command line\n  ATAC  pantoea-crt-cluster @6516 in gene crtX\n  GCGA  pantoea-crt-cluster @7490 in gene crtY\n  ACCC  pantoea-crt-cluster @11637 in CDS unknown\n  ACCT  pantoea-crt-cluster @12411 in CDS unknown\n\nSET FIDELITY 0.8764\n  the fraction of ligation events expected to be the CORRECT ones, over the\n  measured counts for BsaI, 37C. 1.0000 is every junction joining only its own partner.\n\n  pairs that misanneal (at or above 1% of the correct pairing):\n    ACCT with the partner of ACCC  7.6% (41 against 539 counts)\n    ACCC with the partner of ACCT  5.1% (20 against 393 counts)\n    -- a fragment ending ACCT joining where ACCC should have gone is a chimera\n\n  per junction (its own share of correct ligation):\n    ACCC  0.9269  <-- the weakest\n    ACCT  0.9464\n    ATAC  0.9990\n    GCGA  1.0000\n    GCTT  1.0000\n    TACT  1.0000\n\nINTERNAL BsaI SITES\n  a type IIS site inside a part is cut out along with the ends, so the part\n  is destroyed in the same reaction that assembles it.\n  pantoea-crt-cluster (12753 bp, linear): 4 site(s)\n      @6516   overhang ATAC  in gene crtX\n      @7490   overhang GCGA  in gene crtY\n      @11637  overhang ACCC  in CDS unknown\n      @12411  overhang ACCT  in CDS unknown\n  Every site listed above is a site in the part AS GIVEN. Two of them are\n  the designed ends if you built the part with tails; the rest must be\n  removed (see dna/optimise, which takes sites out with the protein held).\n\nWhat this does NOT check: recombination between parts that share long stretches\nof identical sequence, which is a different mechanism from overhang misannealing\nand is not visible in a ligation matrix; whether the parts are the right length,\nin frame, or expressed; methylation; and partial digestion.\n"
+    }
+  ],
+  "notes": "The fidelity number is only as good as the dataset it is read from, and the dataset is chosen by --enzyme, --temperature and --time: BsaI-HFv2, BsmBI-v2, Esp3I, BbsI-HF and SapI at 37C, and T4 ligase alone at 25C or 37C, 1 h or 18 h. A set that scores well at 1 h is not thereby good at 18 h and the run always prints which dataset answered. SapI leaves a THREE-base overhang and --overhang refuses a four-base string for it, which is the common way to check the wrong set. Overhangs read out of a part with --part are the sites in the part AS GIVEN: if the part was drawn with its assembly tails already on, two of those sites are the designed ends and the rest are internal; the tool cannot tell which is which and says so rather than guessing. A site so close to the end of a LINEAR part that its overhang runs off is reported as '(runs off the end)' and left out of the fidelity set rather than padded. Maps are read through bin/_genbank.py, so ApE's non-standard LOCUS line, its brace locations and its re-flowed structured comments do not refuse the record; a file that cannot be read refuses with the file named rather than being silently skipped. A bad set exits 0, not 1 -- the report is the answer and a non-zero exit would hide it from a pipeline; read the SET FIDELITY line, do not test the exit code. The biggest thing it does not do is the one that raised it: Pimar's Tlib3 chimeras came from recombination across a 42 bp block of perfect homology every library member shares, and this check scores those junctions at 1.0000, correctly -- overhang misannealing and recombination between homologous parts are different mechanisms and a ligation matrix cannot see the second. It does not design a set either; for choosing fresh orthogonal overhangs GoldenHinges (MIT) is the established tool, and it is not wrapped here because it needs the Numberjack solver.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "networkx==3.6.1",
+        "numpy==2.4.6",
+        "pandas==3.1.2",
+        "python-dateutil==4.0.0",
+        "seqgate==0.1.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/dna_overhangs.py"
+  },
+  "upstream": {
+    "project": "https://github.com/bramantebio/seqgate",
+    "package": "seqgate==0.1.0",
+    "licence": "MIT (seqgate, Bramante Biologics), with Biopython BSD-3-Clause, NumPy BSD-3-Clause, pandas BSD-3-Clause and networkx BSD-3-Clause; no upstream code copied. The ligation counts seqgate ships are NEB's published fidelity datasets (Potapov et al., ACS Synth Biol 2018; Pryor et al. 2020) and are installed by the runner, never redistributed here. Worked example input is public GenBank M87280.1, whose provenance is recorded in examples/lycopene-crt-genes.fasta.LICENSE"
+  },
+  "considered": "Decision (a), wrap. The hard part is not the bookkeeping, it is the 256x256 matrix of MEASURED ligation counts per enzyme and reaction: re-deriving fidelity from a base-pairing model would be a second, unchecked answer to a question somebody has already answered experimentally, and copying the tables would mean maintaining NEB's data in this repository. seqgate was checked rather than trusted, being version 0.1.0 from an unfamiliar vendor: its matrices were verified to be genuine by confirming independently that each row's maximum sits at that overhang's reverse complement (TTTT x AAAA 1120, GTTT x AAAC 4172, CTTT x AAAG 3327), and its per-overhang fidelity was cross-checked against this wrapper's own pair arithmetic, which is computed from the raw counts by a different route and agrees on which junction is weakest. GoldenHinges (Edinburgh Genome Foundry, MIT) solves the INVERSE problem -- it designs a fresh orthogonal set subject to constraints -- which is not the question asked when the overhangs already exist in a built part; it also depends on Numberjack, a solver that does not install cleanly. NEB's own Ligase Fidelity Viewer and the Bramante web tool are WEB SERVICES, which a sharable's script may not call (the containment rule that closed need 2). Not (d) on dna/survey: that counts a restriction enzyme's sites across many maps and this scores a set of overhangs against each other -- the same call need 40 made against dna/digest and need 27 against table/plot. Not (d) on dna/optimise either, which REMOVES a site from one part and is pointed at from this record's output rather than merged with it.",
+  "created": "2026-12-22"
+}
