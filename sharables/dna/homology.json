@@ -1,0 +1,51 @@
+{
+  "id": "dna.homology",
+  "type": "function",
+  "name": "Perfect-identity blocks shared between assembly parts, which let them recombine",
+  "description": "find the stretches of PERFECT identity that the parts of an assembly share with each other, on both strands, because two parts holding the same long block can recombine across it and give a chimera even when every junction in the design is correct -- a different mechanism from overhang misannealing and one no ligation matrix can see. Reports the block shared by EVERY member as its own finding, which is the library case and the worst one: when all members carry a constant block, a crossover inside it is invisible in the sequencing read, since the block reads the same whichever parent it came from. Each block is placed in both parts, attributed to the annotated feature it falls in, and read against the lengths at which homologous recombination is actually known to be efficient. Takes maps, a FASTA of many members, or a part table",
+  "phrases": [
+    "why is my library coming back chimeric when the overhangs are fine",
+    "what sequence do these parts share that could recombine",
+    "do all the members of this library carry the same constant block",
+    "find repeated identical stretches between my plasmid parts",
+    "is there enough homology between these fragments to recombine",
+    "check an assembly for recombination risk"
+  ],
+  "noun": "dna",
+  "verb": "homology",
+  "entry": "python3 bin/dna_homology.py",
+  "returns": "the sequences compared with their lengths and source files; the longest block shared by ALL of them with its sequence, position and risk band, or a statement that none is shared above the threshold; then the pairwise blocks longest first, each with both positions, the strand and the annotated feature it falls in; the longest block's risk band in words; and a closing statement of what perfect homology does and does not mean",
+  "examples": [
+    {
+      "input": [
+        "examples/anderson-promoters.fasta",
+        "--min",
+        "10",
+        "--top",
+        "5"
+      ],
+      "output": "Shared homology between 20 sequence(s) from 1 file(s), blocks of 10 bp or more\nsearching both strands\n\n  BBa_J23100                       35 bp  [anderson-promoters.fasta]\n  BBa_J23101                       35 bp  [anderson-promoters.fasta]\n  BBa_J23102                       35 bp  [anderson-promoters.fasta]\n  BBa_J23103                       35 bp  [anderson-promoters.fasta]\n  BBa_J23104                       35 bp  [anderson-promoters.fasta]\n  BBa_J23105                       35 bp  [anderson-promoters.fasta]\n  BBa_J23106                       35 bp  [anderson-promoters.fasta]\n  BBa_J23107                       35 bp  [anderson-promoters.fasta]\n  BBa_J23108                       35 bp  [anderson-promoters.fasta]\n  BBa_J23109                       35 bp  [anderson-promoters.fasta]\n  BBa_J23110                       35 bp  [anderson-promoters.fasta]\n  BBa_J23111                       35 bp  [anderson-promoters.fasta]\n  BBa_J23112                       35 bp  [anderson-promoters.fasta]\n  BBa_J23113                       35 bp  [anderson-promoters.fasta]\n  BBa_J23114                       35 bp  [anderson-promoters.fasta]\n  BBa_J23115                       35 bp  [anderson-promoters.fasta]\n  BBa_J23116                       35 bp  [anderson-promoters.fasta]\n  BBa_J23117                       35 bp  [anderson-promoters.fasta]\n  BBa_J23118                       35 bp  [anderson-promoters.fasta]\n  BBa_J23119                       35 bp  [anderson-promoters.fasta]\n\nCONSTANT BLOCK SHARED BY ALL 20: 10 bp  -- LOW\n  in BBa_J23100 at 7..16\n    GCTAGCTCAG\n  Every member carries this. A crossover inside it is INVISIBLE in the\n  sequencing read, because the block reads the same whichever parent it came\n  from -- so a chimera here is not merely possible, it is unreportable by\n  sequencing the block itself. This is the Tlib3 shape.\n\nPairwise blocks, longest first (5 of 205 shown):\n     35 bp  MODERATE  BBa_J23103 @1  x  BBa_J23112 @1  (+ strand)\n     34 bp  MODERATE  BBa_J23108 @2  x  BBa_J23119 @2  (+ strand)\n     32 bp  MODERATE  BBa_J23106 @4  x  BBa_J23111 @4  (+ strand)\n     30 bp  MODERATE  BBa_J23110 @6  x  BBa_J23114 @6  (+ strand)\n     29 bp  MODERATE  BBa_J23103 @7  x  BBa_J23113 @7  (+ strand)\n  ... and 200 more at or above 10 bp (--top to see them)\n\nLongest shared block is 35 bp, MODERATE: above the minimum efficient processing segment for RecA.\n\nWhat this does NOT mean: perfect homology is the OPPORTUNITY for recombination,\nnot a prediction that it happened. Whether it does depends on the host (a recA-\ncloning strain is far less prone than a recA+ one), on copy number and on how long\nthe molecules sit together. And the converse matters more: finding nothing here\ndoes not clear an assembly, because misannealing overhangs cause chimeras by a\ndifferent route entirely -- that is assembly/overhangs, and the two checks are\ncomplementary rather than alternatives. Only PERFECT identity is reported; near-\nidentical repeats recombine too and are not found here.\n"
+    }
+  ],
+  "notes": "Only PERFECT identity is found. Near-identical repeats recombine too and are invisible here, which is the main thing this does not do; for near matches use dna/search, which aligns. The risk bands (VERY HIGH 200 bp and up, HIGH 50, MODERATE 20, LOW below) are bands and not a threshold on purpose: the length at which homologous recombination becomes efficient depends on the host -- a recA- cloning strain is far less prone than a recA+ one -- on copy number and on how long the molecules sit together, so the number is reported and the judgement is left with the reader. --min below 8 refuses, because a block that short occurs by chance in any pair of sequences and reporting it would be noise. Finding nothing does NOT clear an assembly: misannealing overhangs cause chimeras by a different route, which is assembly/overhangs, and the two checks are complementary rather than alternatives. The constant-block search is a FOLD across every member, not candidates taken from the first pair and tested whole -- the block all members share is very often a substring of a longer block that two of them happen to share, and the first draft written the other way missed the Anderson promoters' own constant core; the fold's answer was checked against an independent brute-force search of every substring, which agrees at 10 bp (GCTAGCTCAG). The field of surviving candidates is capped at the 40 longest per fold step, so an enormous and highly repetitive set could in principle lose a shorter universal block. Comparison is every pair, so cost grows with the square of the number of parts and with the product of their lengths: twenty 35 bp promoters are instant, but a dozen whole plasmids is a different matter. Sequence is read through this repository's shared reader (bin/dna_search.py), so GenBank, ApE .seq with its non-standard LOCUS line and brace locations, FASTA, part tables and plain text all work; a file that cannot be read refuses with the file named rather than being skipped.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "biopython==1.88",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pydivsufsort==0.0.23"
+      ]
+    },
+    "entry": "python3 bin/dna_homology.py"
+  },
+  "upstream": {
+    "project": "https://github.com/louisabraham/pydivsufsort",
+    "package": "pydivsufsort==0.0.23",
+    "licence": "MIT (pydivsufsort, Louis Abraham and Jonathan Riou, wrapping Yuta Mori's libdivsufsort, MIT), with Biopython BSD-3-Clause and NumPy BSD-3-Clause; no upstream code copied. Worked example input is the public Anderson promoter collection (see examples/anderson-promoters.fasta.LICENSE)"
+  },
+  "considered": "Decision (a), wrap -- but NOT the obvious upstream. pydna 5.5.16 (BSD-3-Clause, already vetted for need 45) ships common_sub_strings, which is the function this needs and was the first candidate; reading it showed a 392-line self-contained module derived from Py-rstr-max (MIT) whose fast path is an inner import of pydivsufsort. Wrapping pydna would have pinned TWENTY packages -- pydantic, pyfiglet, opencloning-linkml among them -- to reach one function, so the engine itself was wrapped instead: 3 packages, MIT, and the two were checked to return identical matches before switching, then the whole worked example was regenerated on pydivsufsort and diffed byte for byte against the pydna-backed run. Copying the module under (b) was considered and rejected for the same reason the wrap was preferred elsewhere: it would put 392 lines of somebody else's suffix-array code under our maintenance to save one small MIT dependency. Not (d) on dna/search: that attributes runs of a query to big reference sequences and leaves the rest UNEXPLAINED, a segmentation of one sequence against references, where this is an all-against-all search for identity BETWEEN the parts with no reference at all -- the same call need 40 made against dna/digest and need 27 against table/plot. Not (d) on dna/family either, which is (dna, compare): that aligns members to a chosen reference and draws per-base differences, and answers nothing about which blocks are shared by every member. C6's generated sim.selfclosurerepeat was the closest thing found anywhere and is genuinely adjacent -- it finds the longest direct repeat between ONE linear fragment's own two ends, to predict self-closure -- but it takes one molecule and this takes a set. c11 ontology abstains on (part, compare), (assembly, risk), (dna, homology) and (sequence, compare).",
+  "created": "2026-12-22"
+}
