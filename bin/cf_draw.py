@@ -43,12 +43,19 @@ OPS = {
 # Fields that are settings wherever they turn up, so an "all" operation does not take the
 # enzyme it is named for as if it were a fragment.
 ENZYMES = {"bsai", "bsmbi", "esp3i", "bbsi", "bpii", "sapi", "aari", "btgzi", "bsmi", "bfuai"}
+# A type IIS enzyme this list has not heard of still has the shape of one (BseRI, which this
+# lab's Tlib3 assemblies run on, was not in the list above and was drawn as a fragment until
+# a sweep of the mounted worlds showed it). A field is only demoted to a setting by its shape
+# when nothing else in the file makes or declares it, so a part really called AscI is safe.
+ENZYME_SHAPED = re.compile(r"^[A-Za-z]{2,4}\d*[IV]+(?:-\w+)?$")
 
 RESOURCES = {"oligo": "oligo", "plasmid": "plasmid", "dsdna": "dsDNA", "ssdna": "ssDNA"}
 
 
 def fields(line):
     """The line's cells: tabs when it has them, runs of spaces when it does not."""
+    if line.lstrip().startswith("#"):
+        return []                      # a comment line; the lab's files carry whole paragraphs
     body = line.split("//")[0].rstrip()
     cells = body.split("\t") if "\t" in body else re.split(r" {2,}|\t", body.strip())
     if len(cells) == 1:
@@ -95,12 +102,29 @@ def parse(path):
             mats = middles[:1]            # unknown operation: decided again below
         params = [m for m in middles if m not in mats]
         steps.append([n, cells[0], mats, params, product])
+    # A page of prose has lines of three words or more too, and every one of them would parse
+    # as a step whose product is the last word of the sentence. A construction file is mostly
+    # known operations; anything else is refused by name rather than drawn as if it were one.
+    # Found by running this over every *construction*.txt in the mounted worlds: five files of
+    # exam prose and lab notes drew without complaint before this.
+    known = [s for s in steps if s[1].lower() in OPS]
+    if steps and len(known) * 2 < len(steps):
+        first = ", ".join(dict.fromkeys(s[1] for s in steps))[:70]
+        sys.exit(f"cf_draw: {path} does not read as a construction file: {len(known)} of "
+                 f"{len(steps)} lines start with an operation this knows "
+                 f"({', '.join(sorted(OPS))}). The lines start with: {first}")
     made = {s[4] for s in steps}
-    for s in steps:                       # an unknown operation's middle fields, now that the
-        if OPS.get(s[1].lower()) is None:  # file's own names are known
+    for s in steps:                       # the decisions that need the file's own names, now
+        spec = OPS.get(s[1].lower())      # that they are all known
+        if spec is None:                  # an unknown operation: promote what the file makes
             extra = [m for m in s[3] if m in made or m in declared]
             s[2] = s[2] + extra
             s[3] = [p for p in s[3] if p not in extra]
+        elif spec == "all":               # demote an enzyme nothing makes or declares
+            drop = [m for m in s[2]
+                    if m not in made and m not in declared and ENZYME_SHAPED.match(m)]
+            s[2] = [m for m in s[2] if m not in drop]
+            s[3] = s[3] + drop
     return steps, declared
 
 
