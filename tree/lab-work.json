@@ -49,6 +49,23 @@
    "phrases": []
   },
   {
+   "id": "construction-file",
+   "name": "Construction file",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "A cloning plan written as a table: one line per step, the operation first and the product it makes last, with the oligos and plasmids it is built from declared beside it.",
+   "question": null,
+   "includes": "the plan and its steps",
+   "excludes": "the sequences the steps would actually produce (see dna)",
+   "synonyms": [
+    "cloning plan",
+    "construction plan",
+    "assembly plan"
+   ],
+   "phrases": []
+  },
+  {
    "id": "thermocycler-program",
    "name": "Thermocycler program",
    "parents": [

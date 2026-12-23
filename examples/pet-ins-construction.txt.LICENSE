@@ -1,0 +1,15 @@
+The worked example of cf.draw holds only public teaching material. No laboratory data of any
+installation is published here.
+
+examples/pet-ins-construction.txt
+    The pET-INS construction file (cloning human insulin cDNA into pET28a across NcoI and XhoI),
+    taken from the public cloning tutorial "Basic Cloning", step 4, at
+    https://github.com/UCB-BioE-Anderson-Lab/cloning-tutorials
+    (docs/construction/basic_cloning.md, read 2026-12-23 at commit
+    8491e6d21949c7cf3164718e9e87e8c30ea9e004). The five steps and the two oligo sequences are
+    exactly as that page gives them; the only change is that the columns, which the page lays
+    out with spaces, are separated by tabs here.
+
+    cloning-tutorials is licensed Apache License 2.0
+    (https://www.apache.org/licenses/LICENSE-2.0). Attribution: UC Berkeley Bioengineering,
+    Anderson Lab, cloning-tutorials.

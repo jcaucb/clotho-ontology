@@ -1,0 +1,47 @@
+{
+  "id": "cf.draw",
+  "type": "function",
+  "name": "A construction file drawn as its assembly flow",
+  "description": "draw a construction file - the plain table a cloning plan is written as, one step per line with the operation first and the product it makes last - as the flow it describes: every supplied oligo, template and plasmid, every operation (PCR, Digest, Ligate, GoldenGate, Gibson, Assemble, Transform) with the enzymes, host and temperature it runs under, every intermediate, and the arrows that say what feeds what, laid out left to right so the scheme can be read at a glance and put in a labsheet, a slide or a figure. Says in words what the picture says: which inputs nothing in the file supplies, which product is the final one, anything made twice, and anything made and never used; writes a PNG",
+  "phrases": [
+    "draw this construction file",
+    "diagram of the cloning steps",
+    "show the assembly flow of the construction file",
+    "picture of how this plasmid gets built",
+    "construction file as a flowchart"
+  ],
+  "noun": "construction-file",
+  "verb": "draw",
+  "entry": "python3 bin/cf_draw.py",
+  "returns": "the path of the PNG written, then the step and input counts, each supplied input with its kind and length where the file declares one, each step as 'N OP a + b -> product [settings]', the final product, and any product made more than once or made and never used",
+  "examples": [
+    {
+      "input": ["examples/pet-ins-construction.txt", "--out", "/tmp/cf-draw-example.png"],
+      "output": "/tmp/cf-draw-example.png\n5 steps, 4 supplied inputs, 4 intermediates, 1 final product\nsupplied:\n  ins-F: oligo, 31 nt\n  ins-R: oligo, 32 nt\n  insulin_cDNA: nothing in this file declares it\n  pET28a: nothing in this file declares it\nsteps:\n  1 PCR ins-F + ins-R + insulin_cDNA -> pcr_ins\n  2 Digest pcr_ins -> pcr_dig  [NcoI,XhoI 1]\n  3 Digest pET28a -> vec_dig  [NcoI,XhoI 1]\n  4 Ligate pcr_dig + vec_dig -> lig\n  5 Transform lig -> pET-INS  [Mach1 Kan 37]\nfinal: pET-INS\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. THIS DRAWS THE PLAN, IT DOES NOT SIMULATE IT: no sequence is read except the length of a declared oligo, so a step that would fail at the bench is drawn exactly as confidently as one that works, and a picture is not evidence the construction is correct. The grammar is positional - the last field of a step is the product, the first is a material - and which middle fields are materials depends on the operation: PCR takes forward oligo, reverse oligo and template; Digest and Transform take one material and then settings (enzymes and which fragment; host, drug, temperature); Ligate, GoldenGate, Gibson and Assemble take every middle field as a fragment except a type IIS enzyme name. An operation it does not know keeps its first field as a material and takes a middle field as a material only when some other line of the file makes or declares it, so an unfamiliar operation draws with its inputs attached but its settings possibly shown as inputs. Columns may be tabs or runs of two or more spaces; '//' starts a comment; oligo, plasmid, dsDNA and ssDNA lines declare a material and its sequence. The OLDER PARENTHETICAL FORM ('PCR a/b on T (3583bp, P6)') is refused by name rather than guessed at, because reading it positionally would draw something confidently wrong - rewrite it in the tab form first. A file whose steps never become reachable (a loop, or an input made after it is used) refuses and names the steps. Only matplotlib's bundled fonts are used (MPL_IGNORE_SYSTEM_FONTS), because the macOS system-font scan hangs on a machine with nobody logged in; the font cache goes to a temporary folder deleted on exit, so each call takes a few seconds.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/cf_draw.py"
+  },
+  "upstream": {"project": "https://github.com/matplotlib/matplotlib", "package": "matplotlib==3.11.2", "licence": "Matplotlib licence (PSF-based)"},
+  "inspired_by": ["https://pypi.org/project/DnaWeaver/", "https://pypi.org/project/caravagene/", "https://github.com/VoigtLab/dnaplotlib"],
+  "created": "2026-12-23"
+}
