@@ -1,0 +1,63 @@
+{
+  "id": "assembly.overhang-design",
+  "type": "function",
+  "name": "A Golden Gate overhang set designed, so a failing one can be replaced",
+  "description": "propose the four-base overhangs a multi-fragment Golden Gate assembly should ligate through, instead of only condemning the ones it has: chosen OUT OF THE REAL PARTS one per junction window, so the overhang is one the enzyme can actually make at a position the parts already fix and the assembly stays scarless, each reported at its coordinate in the part; or a set that fails handed in and REPAIRED, keeping every overhang not implicated in a misannealing pair so the smallest possible number of junctions has to be redesigned, with the fidelity before and after; or a free set of N mutually orthogonal overhangs when nothing is fixed yet. The proposal is scored over NEB's measured ligation counts for the actual enzyme and reaction and is judged by exactly the rules dna/overhangs checks by",
+  "phrases": [
+    "design a set of Golden Gate overhangs",
+    "my overhang set fails, what should I use instead",
+    "pick orthogonal overhangs for a multi-fragment assembly",
+    "choose the overhang inside this junction window",
+    "replace the overhangs that misanneal"
+  ],
+  "noun": "assembly-junction",
+  "verb": "design",
+  "entry": "python3 bin/dna_overhang_design.py",
+  "returns": "the dataset that answered, then: for --replace, the set given with its fidelity and misannealing pairs, which overhangs are kept and which replaced, the proposed set with its fidelity, and the before -> after; for --junction, each window with its coordinates, the overhang chosen in it and where it falls in the part, then the set's fidelity; for --junctions, the proposed set and its fidelity. Always ends with what a designed set does NOT establish",
+  "examples": [
+    {
+      "input": [
+        "--replace",
+        "ACCC,ACCT,GCTT,TACT"
+      ],
+      "output": "Golden Gate overhang DESIGN -- BsaI, 37C\nNEB empirical ligation data via seqgate; seed 1\n\nTHE SET YOU HAVE: ACCC ACCT GCTT TACT\n     SET FIDELITY 0.8783\n    pairs that misanneal (at or above 1% of the correct pairing):\n      ACCT with the partner of ACCC  7.6% (41 against 539 counts)\n      ACCC with the partner of ACCT  5.1% (20 against 393 counts)\n\n  keeping   GCTT TACT\n  replacing ACCC ACCT\n\nTHE SET PROPOSED: GCTT TACT TCCA CTGA\n     SET FIDELITY 1.0000\n    no pair misanneals above 1% in the measured data.\n\n  0.8783 -> 1.0000, 2 of 4 junctions changed\n  the junctions to redesign carry TCCA CTGA instead\n\nA DESIGNED SET IS A PREDICTION OVER MEASURED LIGATION COUNTS, NOT A RESULT.\nIt says nothing about: type IIS sites sitting inside the parts, which destroy a\npart in the same reaction that assembles it (dna/overhangs --part finds those);\nrecombination between parts sharing long identical stretches, a different\nmechanism no ligation matrix can see (dna/homology); whether the overhangs can be\nbuilt into the oligos at all; methylation; and partial digestion.\n"
+    },
+    {
+      "input": [
+        "--junction",
+        "examples/lycopene-crt-genes.fasta:crtE:895-924",
+        "--junction",
+        "examples/lycopene-crt-genes.fasta:crtX:1213-1242",
+        "--junction",
+        "examples/lycopene-crt-genes.fasta:crtY:1132-1161"
+      ],
+      "output": "Golden Gate overhang DESIGN -- BsaI, 37C\nNEB empirical ligation data via seqgate; seed 1\n\nJUNCTION WINDOWS\n  crtE                   lycopene-crt-genes.fasta:895-924  30 bases\n  crtX                   lycopene-crt-genes.fasta:1213-1242  30 bases\n  crtY                   lycopene-crt-genes.fasta:1132-1161  30 bases\n\nCHOSEN, one per window\n  ATGA   crtE at 910  (15 bases into the window)\n  GAGA   crtX at 1228  (15 bases into the window)\n  CGAG   crtY at 1147  (15 bases into the window)\n\nTHE SET PROPOSED (ATGA GAGA CGAG)  SET FIDELITY 0.9978\n    no pair misanneals above 1% in the measured data.\n\nA DESIGNED SET IS A PREDICTION OVER MEASURED LIGATION COUNTS, NOT A RESULT.\nIt says nothing about: type IIS sites sitting inside the parts, which destroy a\npart in the same reaction that assembles it (dna/overhangs --part finds those);\nrecombination between parts sharing long identical stretches, a different\nmechanism no ligation matrix can see (dna/homology); whether the overhangs can be\nbuilt into the oligos at all; methylation; and partial digestion.\n"
+    }
+  ],
+  "notes": "A DESIGNED SET IS A PREDICTION OVER MEASURED LIGATION COUNTS, NOT A RESULT, and the run says so every time: it establishes nothing about type IIS sites sitting inside the parts (dna/overhangs --part finds those), nothing about recombination between parts sharing long identical stretches (dna/homology, a mechanism no ligation matrix can see), nothing about whether the overhangs can be built into the oligos, and nothing about methylation or partial digestion. Exactly one of --junctions, --junction and --replace: designing with no constraint and repairing a set you have are different questions and silently merging them would hide which was answered. --seed fixes the simulated annealing, so the same seed gives the same set and a different seed may give an equally good different one; the set is not unique and the run does not pretend it is. --replace leaves a set that is already clean alone and says so rather than proposing a different one. A --junction window is FILE[:RECORD]:START-END, 1-based and inclusive, read through the same reader the other sequence capabilities use (FASTA, GenBank, ApE, a part table, a plain sequence); a file of several records must name the one meant, and the records are listed when it does not. A window of W bases offers only W-3 cut positions, so narrow windows can make the problem unsolvable: the refusal says so and says what to relax. SapI leaves a THREE-base overhang and a four-base string is refused for it. The enzyme and reaction choose the dataset (BsaI-HFv2, BsmBI-v2, Esp3I, BbsI-HF, SapI at 37C; T4 ligase alone at 25C or 37C), and a set good at one is not thereby good at another.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "biopython==1.88",
+        "networkx==3.6.1",
+        "numpy==2.4.6",
+        "pandas==3.1.2",
+        "python-dateutil==4.0.0",
+        "seqgate==0.1.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/dna_overhang_design.py"
+  },
+  "upstream": {
+    "project": "https://github.com/BramanteBiologics/seqgate",
+    "package": "seqgate==0.1.0",
+    "licence": "MIT"
+  },
+  "inspired_by": [
+    "https://github.com/Edinburgh-Genome-Foundry/GoldenHinges"
+  ],
+  "created": "2026-12-23"
+}

@@ -87,6 +87,63 @@ def feature_at(rec, pos):
     return best[1] if best else None
 
 
+def set_problems(named):
+    """The ways a SET goes wrong that are true of the overhangs alone, each named as itself.
+
+    `named` is [(label, overhang, where)]. Shared with the designer
+    (dna_overhang_design.py) so a set PROPOSED there is judged by exactly the rules it is
+    CHECKED by here; two copies of this list would drift, and a designed set would start
+    passing a check the checker fails.
+    """
+    problems = []
+    for _, a, _ in named:
+        if a == revcomp(a):
+            problems.append("PALINDROME  %s reads the same on both strands, so a fragment "
+                            "carrying it ligates to ITSELF and to every other copy of that "
+                            "junction, in either orientation." % a)
+    seen = {}
+    for _, a, where in named:
+        seen.setdefault(a, []).append(where)
+    for a, wheres in seen.items():
+        if len(wheres) > 1:
+            problems.append("DUPLICATE   %s is used at %d junctions (%s): they compete, and "
+                            "the assembly can close with parts in the wrong order or left out."
+                            % (a, len(wheres), "; ".join(wheres)))
+    for i in range(len(named)):
+        for j in range(i + 1, len(named)):
+            a, b = named[i][1], named[j][1]
+            if a != b and b == revcomp(a):
+                problems.append("COLLISION   %s and %s are reverse complements, so the two "
+                                "junctions anneal to each other exactly." % (a, b))
+    return problems
+
+
+def misannealing_pairs(matrix, distinct, threshold):
+    """(ratio, a, b, off_counts, correct_counts) per misannealing pair, worst first.
+
+    Junction a's overhang taking junction b's partner, as a fraction of a joining its own
+    partner, over the measured counts. Shared with the designer, as `set_problems` is.
+    """
+    pairs = []
+    for i in range(len(distinct)):
+        for j in range(len(distinct)):
+            if i == j:
+                continue
+            a, b = distinct[i], distinct[j]
+            try:
+                off = float(matrix.loc[a, revcomp(b)])
+                right = float(matrix.loc[a, revcomp(a)])
+            except KeyError:
+                continue
+            if right <= 0:
+                continue
+            ratio = off / right
+            if ratio >= threshold:
+                pairs.append((ratio, a, b, off, right))
+    pairs.sort(reverse=True)
+    return pairs
+
+
 def matrix_for(enzyme, temperature, time):
     import seqgate
     if enzyme == "T4":
@@ -153,26 +210,7 @@ def main():
     print()
 
     # ---- failure modes named as themselves -------------------------------------
-    problems = []
-    for i, (li, a, _) in enumerate(named):
-        if a == revcomp(a):
-            problems.append("PALINDROME  %s reads the same on both strands, so a fragment "
-                            "carrying it ligates to ITSELF and to every other copy of that "
-                            "junction, in either orientation." % a)
-    seen = {}
-    for li, a, where in named:
-        seen.setdefault(a, []).append(where)
-    for a, wheres in seen.items():
-        if len(wheres) > 1:
-            problems.append("DUPLICATE   %s is used at %d junctions (%s): they compete, and "
-                            "the assembly can close with parts in the wrong order or left out."
-                            % (a, len(wheres), "; ".join(wheres)))
-    for i in range(len(named)):
-        for j in range(i + 1, len(named)):
-            a, b = named[i][1], named[j][1]
-            if a != b and b == revcomp(a):
-                problems.append("COLLISION   %s and %s are reverse complements, so the two "
-                                "junctions anneal to each other exactly." % (a, b))
+    problems = set_problems(named)
 
     # ---- fidelity over the NEB matrix ------------------------------------------
     import seqgate
@@ -185,23 +223,7 @@ def main():
     fidelity, per = seqgate.calculate_set_fidelity(matrix, distinct)
 
     # the offending PAIRS: junction i's overhang taking junction j's partner
-    pairs = []
-    for i in range(len(distinct)):
-        for j in range(len(distinct)):
-            if i == j:
-                continue
-            a, b = distinct[i], distinct[j]
-            try:
-                off = float(matrix.loc[a, revcomp(b)])
-                right = float(matrix.loc[a, revcomp(a)])
-            except KeyError:
-                continue
-            if right <= 0:
-                continue
-            ratio = off / right
-            if ratio >= args.threshold:
-                pairs.append((ratio, a, b, off, right))
-    pairs.sort(reverse=True)
+    pairs = misannealing_pairs(matrix, distinct, args.threshold)
 
     print("SET FIDELITY %.4f" % fidelity)
     print("  the fraction of ligation events expected to be the CORRECT ones, over the")
