@@ -1,0 +1,62 @@
+{
+  "id": "protein.family",
+  "type": "function",
+  "name": "A family of related protein sequences aligned and drawn with its conservation",
+  "description": "align a family of related protein sequences (the homologues of one enzyme, the mutants or designed variants of a protein, the members of a library over a domain) to one reference and draw them stacked with every residue that differs from the reference coloured by what kind of residue it is and every INVARIANT column marked; prints the Clustal conservation row (* identical, : strongly similar, . weakly similar) under the reference, the positions the family never varies, and each member's percent identity and differences (M1L, ins 9^10 LTARVG, del 1-7) in the reference's coordinates; writes a PNG; reads FASTA (UniProt headers shortened to their name), GenBank or a table",
+  "phrases": [
+    "align these protein homologues and show what is conserved",
+    "which residues does this family never change",
+    "compare my protein mutants against the wild type",
+    "coloured multiple sequence alignment of proteins with conservation",
+    "what did my design actually change in this protein",
+    "stack these enzyme variants and mark the invariant positions"
+  ],
+  "noun": "protein",
+  "verb": "compare",
+  "entry": "python3 bin/protein_family.py",
+  "returns": "a line naming the count, the reference, its length in amino acids, how the family was aligned and how many columns vary; a conservation line counting the identical, strongly similar and weakly similar columns; the invariant positions in the reference's coordinates, as runs; the reference laid out over its Clustal conservation row in blocks; one line per member with its identity to the reference and its differences, capped at --max-differences with the total said; then the path of the PNG written",
+  "examples": [
+    {
+      "input": [
+        "examples/lipid-a-acyltransferases.fasta",
+        "--ref",
+        "LPXM_ECOLI",
+        "--out",
+        "/tmp/protein-family-example.png"
+      ],
+      "output": "7 sequence(s); reference LPXM_ECOLI (323 aa), aligned pairwise to it (BLOSUM62); 345 column(s), 305 varied\nconservation: 40 column(s) identical in every member, 64 strongly similar, 32 weakly similar\ninvariant positions (reference coordinates): 14, 21, 23-24, 27, 40, 52, 56, 65-66, 69-70, 73-75, 82, 121, 139, 166-167, 170, 177, 187, 206, 208-209, 211, 213, 219, 223, 229, 246, 249, 281-282, 286, 296, 298, 305-306\nalignment (reference over * identical, : strongly similar, . weakly similar):\n      1  METKKNNSE------YIPEFDKSFRHPRYWGAWLGVAAMAGIALTPPKFRDPILARLGRF\n                          ..*.     * **  *: :     :   *      :  ::*  \n     55  AGRLG---KSSRRRALI---NLSLCFPERSEAEREAIVDEMFATAPQAMAMMAELAIRGP\n          *      :  . **     **. ***. .: :*. :: : :  .   :           \n    109  E-KIQPRVDWQGLEIIEEMRRNNEKVIFLV-PHGWAVDIPAMLMASQGQKMAAMFHNQGN\n         . ::        :* :.  : : .  :.:   *  :::  .  :  :     .::. : *\n    167  PVFDYVWNTVRRRFGGRLHARNDGIKPFIQSVRQGYWGYYLPDQDHGPEHSEFVDFFATY\n         *:.*:: .  * : .  :  *:: :: ::. :::    :* **.*.* . : *. :*.. \n    227  K--ATLPAIGRLMKVCRARVVPLFPIY--DGKTHRLTI---QVRPPMDD-LLEADDHTIA\n         .  :*      :     : ::*: *    : .     :   .  ..::            \n    279  RRMNEEVEIFVGPRPEQYTWILKLLKTRKPGEIQPYKRKDLYPIK\n           **: :*  :      * *: : ::**  .              \nLPXM_ECOLI   reference\nLPXM2_SHIFL  67.2% identical (217/323)  99 differences, first 20: del 1-2 T3M N6Y N7K Y10F D15K S17N F18Y R19L H20S R22V G25F A26T L28F G29V V30L A31G A32M M33I A37S\nLPXM1_SHIFL  99.4% identical (321/323)  D116G A278E\nLPXM_HAEIN   43.7% identical (141/323)  175 differences, first 20: E2S T3D K4N K5Q N6Q S8L E9R ins 9^10 LTARVG I11E P12A E13H D15S K16W F18Y R19L H20K R22Q A26I V30I A31F\nLPXL_ECOLI   29.7% identical (96/323)  212 differences, first 20: del 1-7 S8M E9T Y10N I11L E13K D15S K16T S17A F18L R19L G25L A26T V30I A31G A32V M33L A34W G35L I36V\nLPXL_ECO57   29.7% identical (96/323)  212 differences, first 20: del 1-7 S8M E9T Y10N I11L E13K D15S K16T S17A F18L R19L G25L A26T V30I A31G A32V M33L A34W G35L I36V\nLPXL_HAEIN   28.5% identical (92/323)  222 differences, first 20: del 1-5 N6M N7K S8N Y10K I11L E13Q D15Q K16P S17H R19L H20A R22K G25L A26F A32I M33W A34R G35S A37L\n/tmp/protein-family-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten; the runner's copy of the repository is read-only, so name a path outside it. THE ALIGNMENT IS PAIRWISE TO THE REFERENCE, NOT A TRUE MULTIPLE ALIGNMENT: each member is aligned to the reference alone (Biopython PairwiseAligner, BLOSUM62, gap open -11 extend -1, end gaps free) and two members' insertions at the same reference position are left-justified into a shared column rather than aligned to each other. For a set of mutants or close homologues this is exact; for a divergent family it is approximate, and at the worked example's 28-30% identity between the two subfamilies the alignment is in the twilight zone where any pairwise method may misplace a gap, so an invariant column is evidence and not proof. Every multiple aligner on PyPI (pyfamsa, pymuscle5) is GPL-3.0 and so may not be depended on by a published wrapper, which is why the reference-anchored route is used; it is a limitation, not a shortcut. A protein has one strand, so unlike dna/family no reverse complement is tried and no member is reported flipped. The conservation row uses Clustal's own strong and weak groups, so a column is ':' only when every residue falls in one of them; a column where any member has a gap is blank, never '*'. X, B, Z and J are ambiguity codes and are reported as 'X at 7', never as a substitution. --max-differences caps the differences named per member (default 20, 0 for all) because a 29%-identical homologue has over 200 and listing them buries the close members; the total is always printed. The figure marks INVARIANT columns, the opposite of dna/family's varied-column markers, because homologues vary at most columns. A FASTA whose records all carry '-' and are one length is taken as already aligned and drawn as it is. Two sequences with the same name refuse, as does a --ref that names none of them, fewer than two sequences, or an unreadable file (COULD NOT READ, exit 1). Only matplotlib's bundled fonts are used, because the macOS system-font scan hangs with nobody logged in.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "pyMSAviz==0.5.0",
+        "biopython==1.88",
+        "matplotlib==3.11.2",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/protein_family.py"
+  },
+  "upstream": {
+    "project": "https://github.com/moshi4/pyMSAviz and https://github.com/biopython/biopython",
+    "package": "pyMSAviz==0.5.0, biopython==1.88",
+    "licence": "MIT (pyMSAviz); BSD-3-Clause (Biopython, by its dual licence)"
+  },
+  "not_used": [
+    "pyfamsa and pymuscle5 (GPL-3.0: a published wrapper may not depend on them)"
+  ],
+  "created": "2026-12-24"
+}

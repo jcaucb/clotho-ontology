@@ -42,13 +42,23 @@ def revcomp(s):
     return s.translate(COMP)[::-1]
 
 
-def aligner():
+def aligner(kind="dna"):
+    """The pairwise aligner for one alphabet: DNA scores match/mismatch, protein uses BLOSUM62.
+
+    Protein's -11/-1 are BLASTP's own defaults for BLOSUM62, and are the same scores seq_tree.py
+    builds its distances with. Both leave end gaps free, so a member shorter or longer at its
+    ends is not penalised for it.
+    """
     from Bio import Align
     al = Align.PairwiseAligner()
     al.mode = "global"
-    al.match_score, al.mismatch_score = 2, -3
-    al.open_gap_score, al.extend_gap_score = -5, -2
-    # a member shorter or longer at its ends is not penalised for it
+    if kind == "protein":
+        from Bio.Align import substitution_matrices
+        al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+        al.open_gap_score, al.extend_gap_score = -11, -1
+    else:
+        al.match_score, al.mismatch_score = 2, -3
+        al.open_gap_score, al.extend_gap_score = -5, -2
     al.end_gap_score = 0
     return al
 
@@ -67,9 +77,14 @@ def pairwise(al, ref, seq):
     return a.score, out
 
 
-def build(names, seqs, ref_i):
-    """Reference-anchored alignment. -> (rows, ref_col_of, strands)."""
-    al = aligner()
+def build(names, seqs, ref_i, kind="dna"):
+    """Reference-anchored alignment. -> (rows, ref_col_of, strands).
+
+    A protein family is aligned on the one strand it has: there is no reverse complement of a
+    peptide, so every strand comes back '+' and the both-strands choice is not made.
+    """
+    al = aligner(kind)
+    both_strands = kind != "protein"
     ref = seqs[ref_i]
     L = len(ref)
     per = []            # per member: (bases at ref positions, insertions after each ref position)
@@ -80,9 +95,10 @@ def build(names, seqs, ref_i):
             strands.append("+")
             continue
         fwd = pairwise(al, ref, s)
-        rev = pairwise(al, ref, revcomp(s))
-        score, path = fwd if fwd[0] >= rev[0] else rev
-        strands.append("+" if fwd[0] >= rev[0] else "-")
+        rev = pairwise(al, ref, revcomp(s)) if both_strands else None
+        on_fwd = rev is None or fwd[0] >= rev[0]
+        score, path = fwd if on_fwd else rev
+        strands.append("+" if on_fwd else "-")
         at = ["-"] * L
         ins = {}
         last = -1                       # insertions before ref position 0 are keyed -1
@@ -112,8 +128,13 @@ def build(names, seqs, ref_i):
     return rows, ref_col_of, strands
 
 
-def differences(row, ref_row, ref_col_of):
-    """Named in reference coordinates: A6G, ins 12^13 AT, del 14-15, N at 7."""
+def differences(row, ref_row, ref_col_of, definite="ACGT"):
+    """Named in reference coordinates: A6G, ins 12^13 AT, del 14-15, N at 7.
+
+    `definite` is the alphabet's unambiguous letters; anything else is reported as 'X at 7'
+    rather than as a substitution, because an ambiguity code is a failure to read a position,
+    not a difference at it. For protein that is X, B and Z.
+    """
     out, c, n = [], 0, len(row)
     while c < n:
         r, m, p = ref_row[c], row[c], ref_col_of[c]
@@ -137,7 +158,7 @@ def differences(row, ref_row, ref_col_of):
             c = j
         else:
             if m != r:
-                out.append(f"{m} at {p}" if m not in "ACGT" else f"{r}{p}{m}")
+                out.append(f"{m} at {p}" if m not in definite else f"{r}{p}{m}")
             c += 1
     return out
 
@@ -152,6 +173,48 @@ def consensus(rows):
     return "".join(out)
 
 
+def read_family(files, ref_name, prog="dna_family"):
+    """Read every member of a family and settle which is the reference.
+
+    -> (names, seqs, raw, ref_i); `raw` holds the FASTA records' sequences with their gaps
+    kept, which is how an already-aligned FASTA is recognised. Shared with protein_family.py,
+    so a family of peptides is read, named and refused by exactly the rules a family of DNA is.
+    """
+    names, seqs, raw = [], [], []
+    for path in files:
+        if not os.path.isfile(path):
+            sys.exit(f"{prog}: COULD NOT READ {path}: no such file")
+        got = dna_search.read_sequences(path)
+        if not got:
+            sys.exit(f"{prog}: COULD NOT READ {path}: no sequence in it")
+        for name, _desc, seq, _feats in got:
+            names.append(name)
+            seqs.append(seq)
+        if dna_search.sniff(path) == "fasta":   # keep the gaps the reader may have dropped
+            from Bio import SeqIO
+            raw.extend(str(r.seq).upper() for r in SeqIO.parse(path, "fasta"))
+    if len(seqs) < 2:
+        sys.exit(f"{prog}: need at least two sequences to compare; read {len(seqs)}")
+    if len(set(names)) != len(names):
+        dup = [n for n, k in Counter(names).items() if k > 1][0]
+        sys.exit(f"{prog}: two sequences are both named {dup!r}; rename one")
+    if ref_name and ref_name not in names:
+        sys.exit(f"{prog}: no sequence named {ref_name!r}; read: {', '.join(names)}")
+    return names, seqs, raw, (names.index(ref_name) if ref_name else 0)
+
+
+def anchor(rows, ref_i):
+    """Column -> reference position (1-based), or None in a column the reference gaps."""
+    out, p = [], 0
+    for b in rows[ref_i]:
+        if b == "-":
+            out.append(None)
+        else:
+            p += 1
+            out.append(p)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="+")
@@ -160,40 +223,13 @@ def main():
     ap.add_argument("--wrap", type=int, default=60, help="columns per row of the figure")
     a = ap.parse_args()
 
-    names, seqs, raw = [], [], []
-    for path in a.files:
-        if not os.path.isfile(path):
-            sys.exit(f"dna_family: COULD NOT READ {path}: no such file")
-        got = dna_search.read_sequences(path)
-        if not got:
-            sys.exit(f"dna_family: COULD NOT READ {path}: no sequence in it")
-        for name, _desc, seq, _feats in got:
-            names.append(name)
-            seqs.append(seq)
-        if dna_search.sniff(path) == "fasta":   # keep the gaps the reader may have dropped
-            from Bio import SeqIO
-            raw.extend(str(r.seq).upper() for r in SeqIO.parse(path, "fasta"))
-    if len(seqs) < 2:
-        sys.exit("dna_family: need at least two sequences to compare; read "
-                 f"{len(seqs)}")
-    if len(set(names)) != len(names):
-        dup = [n for n, k in Counter(names).items() if k > 1][0]
-        sys.exit(f"dna_family: two sequences are both named {dup!r}; rename one")
-    if a.ref and a.ref not in names:
-        sys.exit(f"dna_family: no sequence named {a.ref!r}; read: {', '.join(names)}")
-    ref_i = names.index(a.ref) if a.ref else 0
+    names, seqs, raw, ref_i = read_family(a.files, a.ref)
 
     prealigned = (len(raw) == len(seqs) and any("-" in s for s in raw)
                   and len({len(s) for s in raw}) == 1)
     if prealigned:
         rows = raw
-        ref_col_of, p = [], 0
-        for b in rows[ref_i]:
-            if b == "-":
-                ref_col_of.append(None)
-            else:
-                p += 1
-                ref_col_of.append(p)
+        ref_col_of = anchor(rows, ref_i)
         strands = ["+"] * len(rows)
     else:
         seqs = [x.replace("-", "") for x in seqs]
@@ -229,7 +265,7 @@ def main():
     print(a.out)
 
 
-def draw(out, names, rows, ref_i, varied, wrap):
+def draw(out, names, rows, ref_i, varied, wrap, colours=None):
     os.environ["MPLCONFIGDIR"] = tempfile.mkdtemp(prefix="dna-family-")
     # the macOS system-font scan hangs with nobody logged in; bundled fonts only
     os.environ["MPL_IGNORE_SYSTEM_FONTS"] = "1"
@@ -240,6 +276,7 @@ def draw(out, names, rows, ref_i, varied, wrap):
     from Bio.SeqRecord import SeqRecord
     from pymsaviz import MsaViz
 
+    colours = BASE_COLOURS if colours is None else colours
     label = [n + ("  (ref)" if k == ref_i else "") for k, n in enumerate(names)]
     msa = MultipleSeqAlignment([SeqRecord(Seq(r), id=label[k], description="")
                                 for k, r in enumerate(rows)])
@@ -252,7 +289,7 @@ def draw(out, names, rows, ref_i, varied, wrap):
             return REF_ROW
         if ch == ref_row[col]:
             return SAME
-        return BASE_COLOURS.get(ch, OTHER)
+        return colours.get(ch, OTHER)
 
     mv = MsaViz(msa, wrap_length=min(wrap, len(ref_row)), show_count=False, show_grid=True)
     mv.set_custom_color_func(colour)

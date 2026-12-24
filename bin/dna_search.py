@@ -164,6 +164,19 @@ def sniff(path):
     return None
 
 
+def short_name(name):
+    """A database FASTA header's usable label: `sp|P24205|LPXM_ECOLI` -> `LPXM_ECOLI`.
+
+    UniProt, RefSeq and the NCBI nr headers all put the readable name third, behind two
+    pipe-separated accessions, and the whole header is what every figure would otherwise be
+    labelled with. One definition, because there were three: seq_tree.py split on `>= 2` pipes
+    and protein_hydropathy.py on `== 2`, so a header carrying three pipes was already being
+    labelled differently by two capabilities in this repository (found 2026-12-24).
+    """
+    parts = (name or "").split("|")
+    return parts[2].strip() or name if len(parts) >= 3 and parts[2].strip() else name
+
+
 def read_sequences(path):
     """-> [(name, description, sequence, features)] for one file; [] when it holds no sequence."""
     import io
@@ -207,7 +220,8 @@ def read_sequences(path):
         seq = str(r.seq).upper()
         if not seq or seq.strip("N") == "":
             continue
-        out.append((r.id or os.path.basename(path), r.description or "", seq,
+        name = short_name(r.id) if fmt == "fasta" else r.id
+        out.append((name or os.path.basename(path), r.description or "", seq,
                     features_of(r) if fmt == "genbank" else []))
     return out
 

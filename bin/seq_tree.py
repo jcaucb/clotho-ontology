@@ -73,8 +73,9 @@ def read_sequences(path, a):
         records = SeqIO.parse(path, fmt)
     for rec in records:
         name = rec.id or rec.name
-        if fmt == "fasta" and name.count("|") >= 2:      # sp|P24205|LPXM_ECOLI -> LPXM_ECOLI
-            name = name.split("|")[2]
+        if fmt == "fasta":              # sp|P24205|LPXM_ECOLI -> LPXM_ECOLI, one definition
+            from dna_search import short_name
+            name = short_name(name)
         out.append((name, str(rec.seq).upper()))
     if not out:
         sys.exit(f"seq_tree: no sequences read from {path} (tried {fmt})")

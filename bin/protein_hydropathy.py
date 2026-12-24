@@ -39,8 +39,8 @@ def read(path):
     if text.lstrip().startswith(">"):
         out = []
         for r in SeqIO.parse(path, "fasta"):
-            name = r.id.split("|")[2] if r.id.count("|") == 2 else r.id   # sp|P06808|HOLIN_BPT4
-            out.append((name, str(r.seq).upper().rstrip("*")))
+            from dna_search import short_name          # sp|P06808|HOLIN_BPT4, one definition
+            out.append((short_name(r.id), str(r.seq).upper().rstrip("*")))
         return out
     seq = "".join(text.split()).upper().rstrip("*")
     return [(os.path.basename(path), seq)] if seq else []
