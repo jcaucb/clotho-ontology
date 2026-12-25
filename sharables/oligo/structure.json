@@ -1,0 +1,50 @@
+{
+  "id": "oligo.structure",
+  "type": "function",
+  "name": "Primers checked for the structures that make a PCR fail, before they are ordered",
+  "description": "check a set of primers for the reasons a PCR fails that can be seen on a screen and cost a week when they are found at the bench: the hairpin each oligo folds into at the annealing temperature, said together with the fact that decides whether it matters -- whether the hairpin pairs the 3' END, which is what stops the polymerase extending; the worst self-dimer; the composition of the last five bases, the 3' clamp; and every cross-dimer between two oligos, scored on the length of the complementary run and on whether that run holds either oligo's own 3' terminal base. Reads a construction file's oligo lines, a FASTA, or an oligo order table, and from a construction file judges only the pairs that are actually in one PCR together -- so a Gibson or SOE pair, which is complementary across its junction BY DESIGN, is reported as the design rather than condemned as a dimer. It reports NO melting temperature on purpose: C6-Multiplatform owns the Tm model, and this answers only the half C6 says it does not model",
+  "phrases": [
+    "will these primers form hairpins or dimers",
+    "check my primers before I order the oligos",
+    "why did this PCR fail: primer dimer or hairpin",
+    "are these two primers complementary at their 3' ends",
+    "check the oligos in this construction file",
+    "primer dimer check for a set of oligos"
+  ],
+  "noun": "oligo",
+  "verb": "check",
+  "entry": "python3 bin/oligo_structure.py",
+  "requires": [],
+  "returns": "a header saying how many oligos were read, from what kind of file, at what temperature, and that no Tm is reported here; then per oligo its length and GC, its sequence, its hairpin (dG and dot-bracket when one is stable enough to report, and whether it pairs the 3' end), its worst self-dimer, its 3' clamp, and a verdict of ok, WATCH or FAIL; then the cross-dimers, split into pairs that share a PCR (judged) and pairs that never do (reported, never counted against an oligo); then a summary separating oligos whose OWN structure fails from PAIRS that would prime off each other",
+  "examples": [
+    {
+      "input": [
+        "examples/gibson-pet-ins-oligos.txt"
+      ],
+      "output": "4 oligo(s) read from examples/gibson-pet-ins-oligos.txt (construction file)\nstructures judged at 60.0 C; no salt or strand-concentration model, so a dimer is counted in base pairs, not in dG\nNO MELTING TEMPERATURE IS REPORTED HERE: C6-Multiplatform owns the Tm model (src/C6-Tm.js). This answers only what C6 says it does not model.\n\nfor_ins  41 nt  51.2% GC\n  sequence   5'-CTTTAAGAAGGAGATATACCATGGCCCTGTGGATGCGCCTC-3'\n  hairpin    none at or below -2.0 kcal/mol (folds at +1.5)\n  self-dimer none worth reporting (longest run 6 bp, longest reaching a 3' end 3 bp)\n  3' clamp   GCCTC, 4/5 G or C -- 4 of the last 5 bases are G or C: a 3' end strong enough to prime in the wrong place\n  WATCH\n\nrev_ins  42 nt  57.1% GC\n  sequence   5'-GTGGTGGTGGTGGTGCTCGAGCTAGTTGCAGTAGTTCTCCAG-3'\n  hairpin    none at or below -2.0 kcal/mol (folds at +1.2)\n  self-dimer 8 bp internal run (8 bp paired in all)  WATCH\n  3' clamp   TCCAG, 3/5 G or C\n  WATCH\n\nfor_pet  42 nt  57.1% GC\n  sequence   5'-CTGGAGAACTACTGCAACTAGCTCGAGCACCACCACCACCAC-3'\n  hairpin    none at or below -2.0 kcal/mol (folds at +0.9)\n  self-dimer 8 bp internal run (8 bp paired in all)  WATCH\n  3' clamp   ACCAC, 3/5 G or C\n  WATCH\n\nrev_pet  41 nt  51.2% GC\n  sequence   5'-GAGGCGCATCCACAGGGCCATGGTATATCTCCTTCTTAAAG-3'\n  hairpin    none at or below -2.0 kcal/mol (folds at +1.4)\n  self-dimer none worth reporting (longest run 6 bp, longest reaching a 3' end 3 bp)\n  3' clamp   TAAAG, 1/5 G or C\n  ok\n\ncross-dimers between oligos the file puts in the same PCR:\n  for_ins / rev_ins (in ins_pcr)  none worth reporting (longest run 5 bp, longest reaching a 3' end 3 bp)\n  for_pet / rev_pet (in pet_pcr)  none worth reporting (longest run 5 bp, longest reaching a 3' end 2 bp)\n\npairs this file never puts in the same reaction (complementarity here is the design, not a dimer):\n  for_ins / for_pet  longest run 4 bp, longest reaching a 3' end 4 bp\n  for_ins / rev_pet  longest run 41 bp, longest reaching a 3' end 41 bp\n  rev_ins / for_pet  longest run 42 bp, longest reaching a 3' end 42 bp\n  rev_ins / rev_pet  longest run 4 bp, longest reaching a 3' end 2 bp\n\n3 oligo(s) whose own structure is worth a second look: for_ins, rev_ins, for_pet\n"
+    }
+  ],
+  "notes": "It reports no melting temperature, deliberately and permanently: the Tm model for this group is decided and implemented in C6-Multiplatform (src/C6-Tm.js, src/C6-Anneal.js, docs/PCR-ANNEAL-SPEC.md), and a second implementation here would be a second answer to a settled question. What it fills is the gap C6 names itself in docs/QUICKCHANGE-SPEC.md: 'Primer dimers, template secondary structure, extension efficiency. Nothing in C6 models' them. A dimer is counted in BASE PAIRS, not in free energy: there is no salt or strand-concentration model here, so a 5 bp 3'-anchored run is a flag to look at, not a prediction. The thresholds are stated and adjustable (--hairpin-dg -2.0 kcal/mol, --dimer-end 5 bp, --dimer-internal 8 bp) and are rules of thumb, not measurements. A hairpin is folded by seqfold on ONE strand, which is what an oligo in a tube does; a dimer between two strands is found by complementary-run alignment instead, because the 3' end is what gets extended and an alignment says exactly where it sits. Handed a plain oligo list it judges EVERY pair, because a list says nothing about which oligos share a tube, and it says so at the end; handed a construction file it judges only the pairs in one PCR, and the file's oligo lines must carry sequences. A degenerate or ambiguous oligo (N, R, Y and the rest) is REFUSED by name rather than folded, because it is not one sequence. The 5' tail of a tailed primer (a BsaI site, a Gibson overlap) is folded along with the rest, which is right for the tube and wrong for the first cycle's annealing -- the tail is not yet in a duplex; read a hairpin that lives entirely in the tail with that in mind. A file that is neither a construction file nor a readable oligo table reports both reasons it could not be read.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.12",
+      "install": [
+        "seqfold==0.10.2",
+        "biopython==1.88",
+        "numpy==2.5.5"
+      ]
+    },
+    "entry": "python3 bin/oligo_structure.py"
+  },
+  "upstream": {
+    "project": "https://github.com/Lattice-Automation/seqfold",
+    "package": "seqfold==0.10.2",
+    "licence": "MIT (seqfold, Lattice Automation; Biopython BSD-3-Clause by its dual licence)"
+  },
+  "not_used": [
+    "primer3 and primer3-py (GPL-2.0-or-later: a published wrapper here may not depend on them), which is why the dimer half is an alignment over complementary runs rather than primer3's thermodynamic alignment",
+    "a melting temperature of any kind: C6-Multiplatform owns that model"
+  ],
+  "created": "2026-12-25"
+}

@@ -42,15 +42,17 @@
       ],
       "definition": "A short synthetic DNA oligonucleotide as ordered: name, sequence, purpose.",
       "question": null,
-      "includes": null,
-      "excludes": null,
+      "includes": "what can be read off the oligo's own sequence before it is ordered: the structures it folds into, the dimers it makes with itself or with another oligo, its 3' end, and which oligo in stock to use",
+      "excludes": "its melting temperature and annealing behaviour, which C6-Multiplatform models (src/C6-Tm.js, src/C6-Anneal.js) and nothing here duplicates",
       "synonyms": [
         "primer",
         "oligonucleotide"
       ],
       "phrases": [
         "design primers",
-        "where is this oligo"
+        "where is this oligo",
+        "will these primers form hairpins or dimers",
+        "check my primers before I order them"
       ]
     },
     {

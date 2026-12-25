@@ -1,0 +1,9 @@
+PCR	for_ins	rev_ins	insulin_cdna	ins_pcr
+PCR	for_pet	rev_pet	pET28a	pet_pcr
+Gibson	ins_pcr	pet_pcr	gibs
+Transform	gibs	Mach1	Kan	37	pET-INS
+
+oligo	for_ins	CTTTAAGAAGGAGATATACCATGGCCCTGTGGATGCGCCTC
+oligo	rev_ins	GTGGTGGTGGTGGTGCTCGAGctagttgcagtagttctccag
+oligo	for_pet	ctggagaactactgcaactagCTCGAGCACCACCACCACCAC
+oligo	rev_pet	GAGGCGCATCCACAGGGCCATGGTATATCTCCTTCTTAAAG

@@ -1,0 +1,16 @@
+The worked example of oligo.structure holds only public teaching material. No laboratory data
+of any installation is published here.
+
+examples/gibson-pet-ins-oligos.txt
+    The Gibson assembly of human insulin cDNA into pET28a, taken from the public cloning
+    tutorial "Gibson Assembly" at
+    https://github.com/UCB-BioE-Anderson-Lab/cloning-tutorials
+    (docs/construction/gibson.md, read 2026-12-25 at commit
+    ed09dc8c). The four steps and the four oligo sequences are exactly as that page gives
+    them. Two changes, both subtractions: the columns are separated by tabs here, and the
+    `dsdna insulin_cdna` and `plasmid pET28a` declarations, which carry several kilobases of
+    sequence this capability does not read, are left out. The oligos are what it checks.
+
+    cloning-tutorials is licensed Apache License 2.0
+    (https://www.apache.org/licenses/LICENSE-2.0). Attribution: UC Berkeley Bioengineering,
+    Anderson Lab, cloning-tutorials.
