@@ -249,6 +249,29 @@
     "is this construct actually different from the control",
     "compare these strains with their replicates"
    ]
+  },
+  {
+   "id": "plate-layout",
+   "name": "Plate layout",
+   "parents": [
+    "lab-work"
+   ],
+   "definition": "The plan of what goes in each well of a multi-well plate: samples, their replicates, a standard series, blanks and the wells deliberately left empty.",
+   "question": null,
+   "includes": "designing a layout before the plate is pipetted, randomising it against position effects, and the map file the reader's export is matched against afterwards",
+   "excludes": "the reads that come back off the plate, drawn as the plate (see plate-heatmap), and the curve fitted from them (see standard-curve)",
+   "synonyms": [
+    "plate map",
+    "plate layout",
+    "well assignment",
+    "plate design",
+    "randomised plate"
+   ],
+   "phrases": [
+    "lay out my samples on a 96-well plate",
+    "which well does each sample go in",
+    "randomise the plate so the edge does not look like an effect"
+   ]
   }
  ]
 }

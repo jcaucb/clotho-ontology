@@ -1,0 +1,64 @@
+{
+  "id": "plate.layout",
+  "type": "function",
+  "name": "A plate layout designed and drawn before the plate is pipetted",
+  "description": "lay out a 96- or 384-well plate before it is pipetted: every sample at its replicates, a standard series at its concentrations, blanks, and the wells deliberately left empty, scattered at random so that a gradient across the plate - the edge drying, the corner that sits over the warm spot - cannot be read as an effect, and so that no two touching wells hold the same sample; writes the MAP as a CSV of well, row, column, role, sample, concentration and replicate, which is the file the reader's export is matched against afterwards, and draws the plate as a picture to carry to the bench. A layout that does not fit is refused with the number of wells it is short, never silently truncated",
+  "phrases": [
+    "lay out my samples on a 96-well plate",
+    "which well does each sample go in",
+    "randomise the plate so the edge does not look like an effect",
+    "plan a plate with standards blanks and triplicates",
+    "make a plate map before the experiment",
+    "design a 384-well layout for these strains"
+  ],
+  "noun": "plate",
+  "verb": "design",
+  "entry": "python3 bin/plate_design.py",
+  "requires": [],
+  "returns": "a line naming the plate format, the samples and their replicates and the standard series; the count of wells by role; how it was filled, whether it was randomised, whether the edge was left free and the seed; whether any two touching wells hold the same sample; the prefix the picture's labels drop, when every sample name shares one; then the path of the CSV map, and of the PNG when one was asked for",
+  "examples": [
+    {
+      "input": [
+        "examples/anderson-promoters.csv",
+        "--out",
+        "/tmp/plate-layout-example.csv",
+        "--png",
+        "/tmp/plate-layout-example.png",
+        "--standards",
+        "0,2.5,5,10,20,40"
+      ],
+      "output": "96-well plate, 8 rows by 12 columns; 20 sample(s) at 3 replicate(s), 6 standard(s) at 2\n  sample 60, standard 12, blank 4, empty 20\n  standard series: 0, 2.5, 5, 10, 20, 40\n  filled across rows, randomised, seed 1\n  no two touching wells hold the same sample\n  the picture's labels drop the prefix every sample name shares, 'BBa_J231'\n/tmp/plate-layout-example.csv\n/tmp/plate-layout-example.png\n"
+    }
+  ],
+  "notes": "--out is required and is overwritten, as is --png; the runner's copy of the repository is read-only, so name paths outside it. The randomisation is SEEDED (--seed, default 1), so the same inputs give the same plate and a layout can be reproduced months later from the line the summary prints; change the seed to get another. It tries --tries (default 200) shuffles and keeps the one with fewest touching wells holding the same sample, reporting how many remain rather than claiming none; on a full plate some are unavoidable. Empty wells are whatever is left after the content is placed, which is the END of the fill order -- use --edge-free to put the outer ring, which evaporates fastest, out of the experiment instead, and the summary says when there were spare wells to do that with. A samples table must have a name column (name/id/sample/part/identifier/construct/strain): a table without one is refused naming what it looked for, rather than taking the first column and inventing sample names out of data. Optional columns are used when present: role (sample/standard/blank/empty), concentration, replicates (which overrides --replicates for that row), group. Standard concentrations are strings carried through to the map unchanged, so the units are whatever you work in; nothing here converts or checks them. The map's role and concentration columns are what a fitter needs afterwards, but nothing joins them to a reader export for you -- that join is yours to make. The picture drops the prefix every sample name shares when there is one, because twenty wells labelled 'BBa_J231...' carry no information; the MAP always carries the full name.",
+  "execution": {
+    "env": {
+      "kind": "python",
+      "python": ">=3.10",
+      "install": [
+        "matplotlib==3.11.2",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "kiwisolver==1.5.1",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "tzdata==2026.6"
+      ]
+    },
+    "entry": "python3 bin/plate_design.py"
+  },
+  "upstream": {
+    "project": "DIY, no upstream package wrapped beyond matplotlib",
+    "package": "matplotlib==3.11.2",
+    "licence": "Matplotlib licence (PSF-based)"
+  },
+  "not_used": [
+    "plate-layout 1.6.1 (MIT) and plate-planner 0.2.0 (MIT), read and run before deciding: both model CLINICAL QC interleaving (a QC round every n specimens) rather than a standard series with concentrations and named replicate groups, neither writes a map a fitter can be matched against, and plate-planner draws through plotly, whose PNG export needs a downloaded browser binary",
+    "wellmap (no licence in its wheel at all, found when need 33 examined it), and plateo (MIT itself but depending on fuzzywuzzy, GPL-2.0)"
+  ],
+  "created": "2026-12-25"
+}
